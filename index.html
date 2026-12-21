@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tawhid — Developer & Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090e',
+                        cardDark: '#0d111a',
+                        cyanNeon: '#00f0ff',
+                        emeraldNeon: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-mileast {
+            font-family: 'Playfair Display', serif;
+            color: #f8fafc;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .font-mileast:hover { transform: scale(1.04); color: #00f0ff; }
+
+        .hero-name-glow {
+            color: #facc15;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+            animation: yellowFlashSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes yellowFlashSlow {
+            0%, 100% { opacity: 1; color: #fef08a; text-shadow: 0 0 22px rgba(250, 204, 21, 0.95), 0 0 40px rgba(234, 179, 8, 0.6); }
+            50% { opacity: 0.35; color: #ca8a04; text-shadow: 0 0 4px rgba(250, 204, 21, 0.2); }
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07090e; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+        /* Custom Range Slider (Dark & Light Mode Friendly) */
+        input[type="range"].custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #00f0ff;
+            border: 2px solid #07090e;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].custom-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #00f0ff;
+            border: 2px solid #07090e;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+            cursor: pointer;
+        }
+        html.light-theme input[type="range"].custom-slider {
+            background: #cbd5e1 !important;
+        }
+        html.light-theme input[type="range"].custom-slider::-webkit-slider-thumb {
+            background: #0284c7 !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35) !important;
+        }
+        html.light-theme input[type="range"].custom-slider::-moz-range-thumb {
+            background: #0284c7 !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35) !important;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #334155 0%, #00f0ff 40%, #10b981 55%, #ffffff 60%, #334155 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 2.2s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .glass {
+            background: rgba(13, 17, 26, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .loader-grid {
+            background-image:
+                linear-gradient(to right, rgba(6, 182, 212, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+            background-size: 42px 42px;
+            animation: gridMove 14s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 42px 42px; }
+        }
+        @keyframes floatOrbTop {
+            0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.45; }
+            50% { transform: translate(-45%, 24px) scale(1.12); opacity: 0.7; }
+        }
+        @keyframes floatOrbBottom {
+            0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.4; }
+            50% { transform: translate(-55%, -24px) scale(1.15); opacity: 0.65; }
+        }
+        .orb-top { animation: floatOrbTop 6s ease-in-out infinite; }
+        .orb-bottom { animation: floatOrbBottom 7s ease-in-out infinite; }
+
+        /* Hide Google Translate chrome */
+        body { top: 0 !important; position: static !important; }
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-gadget-icon,
+        #google_translate_element,
+        .skiptranslate > iframe,
+        .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+        .VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+        .VIpgJd-ZVi9od-ORHb-OEVmcd,
+        .goog-te-spinner-pos,
+        .goog-te-balloon-frame,
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-tooltip:hover,
+        .goog-te-gadget {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+            width: 0 !important;
+            pointer-events: none !important;
+        }
+        .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+
+        .lang-item {
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; padding: 8px 10px; border-radius: 10px; font-size: 13px;
+            color: #e2e8f0; transition: all 0.15s ease; text-align: left;
+        }
+        .lang-item:hover { background: rgba(0, 240, 255, 0.12); color: #00f0ff; }
+        html.light-theme .lang-item { color: #0f172a; }
+        html.light-theme .lang-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
+
+        /* Light Mode - Improved Dynamic Contrast */
+        html.light-theme body { background-color: #f0f4f8 !important; color: #0f172a !important; }
+        html.light-theme .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+        }
+        html.light-theme .glass {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: rgba(15, 23, 42, 0.1) !important;
+            box-shadow: 0 12px 32px -12px rgba(2, 132, 199, 0.15);
+        }
+        html.light-theme .bg-cardDark { background-color: #ffffff !important; }
+        html.light-theme .text-slate-200 { color: #0f172a !important; }
+        html.light-theme .text-slate-300,
+        html.light-theme .text-slate-400 { color: #334155 !important; }
+        html.light-theme .text-slate-500 { color: #475569 !important; }
+        html.light-theme .border-slate-800,
+        html.light-theme .border-slate-800\/70,
+        html.light-theme .border-slate-800\/80 { border-color: #cbd5e1 !important; }
+        html.light-theme .font-mileast { color: #0f172a !important; }
+        html.light-theme a[href="#contact"].border {
+            color: #0f172a !important; border-color: #94a3b8 !important; background-color: #ffffff !important;
+        }
+        html.light-theme .hero-name-glow {
+            background: linear-gradient(90deg, #0284c7, #059669);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+            text-shadow: none !important;
+            animation: none !important;
+        }
+        html.light-theme .text-cyanNeon { color: #0284c7 !important; }
+        html.light-theme .text-emeraldNeon { color: #059669 !important; }
+        html.light-theme .text-amber-300 { color: #b45309 !important; }
+        html.light-theme .text-purple-400 { color: #7c3aed !important; }
+        html.light-theme .bg-slate-900,
+        html.light-theme .bg-slate-900\/50,
+        html.light-theme .bg-slate-900\/60,
+        html.light-theme .bg-slate-900\/70,
+        html.light-theme .bg-slate-900\/80 {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light-theme .bg-slate-800,
+        html.light-theme .bg-slate-800\/80 { background-color: #e2e8f0 !important; color: #0f172a !important; }
+        html.light-theme .bg-slate-800:hover { background-color: #0284c7 !important; color: #ffffff !important; }
+        html.light-theme #terminal-shell { background-color: #0f172a !important; border-color: #94a3b8 !important; }
+        html.light-theme #terminal-shell .text-cyanNeon { color: #38bdf8 !important; }
+        html.light-theme #terminal-shell .text-emeraldNeon { color: #34d399 !important; }
+        html.light-theme #terminal-shell .text-slate-300,
+        html.light-theme #terminal-shell .text-slate-400 { color: #cbd5e1 !important; }
+        html.light-theme .skill-track { background-color: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+        html.light-theme input.tool-input,
+        html.light-theme select.tool-input,
+        html.light-theme textarea.tool-input,
+        html.light-theme #contact-form input,
+        html.light-theme #contact-form textarea {
+            background-color: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+        }
+        html.light-theme input.tool-input::placeholder,
+        html.light-theme textarea.tool-input::placeholder,
+        html.light-theme #contact-form input::placeholder,
+        html.light-theme #contact-form textarea::placeholder { color: #64748b !important; }
+        html.light-theme .tool-result {
+            background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+        }
+        html.light-theme #mobile-menu { background-color: rgba(255, 255, 255, 0.98) !important; }
+        html.light-theme #project-modal .bg-slate-900 {
+            background-color: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+        }
+        html.light-theme #modal-close-btn { color: #0f172a !important; border-color: #cbd5e1 !important; }
+        html.light-theme .filter-btn.bg-cyanNeon,
+        html.light-theme .tool-tab.active {
+            background: linear-gradient(90deg, #0284c7, #059669) !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
+        }
+        html.light-theme .from-cyanNeon.to-emeraldNeon {
+            background: linear-gradient(90deg, #0284c7, #059669) !important;
+            color: #ffffff !important;
+        }
+        html.light-theme #translate-popover { background: rgba(255, 255, 255, 0.98) !important; border-color: #cbd5e1 !important; }
+
+        #home { padding-bottom: 12px !important; gap: 16px !important; }
+        #stats { padding-top: 4px !important; padding-bottom: 4px !important; }
+        #terminal { padding-top: 16px !important; }
+    </style>
+  </head>
+  <body class="bg-obsidian text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-cyanNeon/30 selection:text-cyanNeon">
+    <!-- Shimmer Preloader -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian overflow-hidden transition-opacity duration-700">
+      <div class="absolute inset-0 loader-grid pointer-events-none">
+      </div>
+      <div class="orb-top absolute -top-20 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-cyan-500/25 blur-3xl pointer-events-none">
+      </div>
+      <div class="orb-bottom absolute -bottom-24 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-emerald-500/20 blur-3xl pointer-events-none">
+      </div>
+      <canvas id="loader-particles" class="absolute inset-0 w-full h-full pointer-events-none">
+      </canvas>
+      <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 w-full max-w-xs sm:max-w-sm">
+        <div class="w-full text-center text-4xl sm:text-6xl font-mono font-bold tracking-widest pl-[0.1em] shimmer-text mb-3">TAWHID</div>
+        <div class="w-full text-center text-xs sm:text-sm font-mono tracking-[0.35em] pl-[0.35em] text-emeraldNeon/90 shimmer-text mb-6">loading...</div>
+        <div class="w-full h-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 overflow-hidden shadow-inner">
+          <div id="loader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-cyanNeon to-emeraldNeon shadow-[0_0_12px_rgba(6,182,212,0.85)] transition-all duration-75 ease-linear">
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between w-full font-mono text-xs">
+          <span class="text-slate-400 tracking-wider">INITIALIZING</span>
+          <span id="loader-percent" class="text-cyanNeon font-bold tabular-nums">0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="fixed inset-0 -z-10 bg-grid pointer-events-none">
+    </div>
+    <div class="fixed top-20 -left-32 w-96 h-96 bg-cyanNeon/10 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
+    <div class="fixed bottom-20 -right-32 w-96 h-96 bg-emeraldNeon/10 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#home" class="font-mileast font-extrabold text-base sm:text-lg tracking-[0.14em]">...</a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#home" class="nav-link text-cyanNeon transition-colors hover:text-cyanNeon">Home</a>
+          <a href="#tools" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Tools</a>
+          <a href="#terminal" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Terminal</a>
+          <a href="#projects" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Projects</a>
+          <a href="#skills" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Skills</a>
+          <a href="#contact" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2 sm:gap-3 relative">
+          <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/70 border border-slate-800 text-xs font-mono text-emeraldNeon">
+            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse">
+            </span>
+            <span id="nav-clock">--:--:-- --</span>
+            <span class="text-slate-500">BST</span>
+          </div>
+          <button id="translate-toggle" aria-label="Translate Page" title="Language" class="p-2.5 rounded-xl border border-slate-800 hover:border-emeraldNeon/50 text-emeraldNeon transition-all hover:bg-emeraldNeon/10">
+            <i class="fa-solid fa-globe">
+            </i>
+          </button>
+          <div id="translate-popover" class="hidden absolute right-0 top-14 w-64 glass rounded-2xl p-3 border border-slate-700/80 shadow-2xl shadow-black/50 z-50">
+            <div class="text-[11px] font-mono text-slate-400 mb-2 px-1 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-language text-cyanNeon">
+                </i> LANGUAGE</span>
+                <span id="current-lang-badge" class="text-emeraldNeon">EN</span>
+              </div>
+              <input id="lang-search" type="text" placeholder="Search language..." class="tool-input w-full mb-2 px-3 py-1.5 rounded-lg bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs text-slate-200 placeholder-slate-500">
+              <div id="lang-list" class="max-h-60 overflow-y-auto space-y-0.5 pr-1">
+              </div>
+              <div id="google_translate_element" class="hidden">
+              </div>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-slate-800 hover:border-cyanNeon/50 text-cyanNeon transition-all hover:bg-cyanNeon/10">
+              <i class="fa-solid fa-sun hidden" id="theme-icon-sun">
+              </i>
+              <i class="fa-solid fa-moon" id="theme-icon-moon">
+              </i>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-slate-800 text-slate-300 hover:text-cyanNeon hover:border-cyanNeon/50 transition-all">
+              <i class="fa-solid fa-bars text-lg">
+              </i>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-800/70 px-4 py-4 space-y-2">
+          <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-cyanNeon bg-cyanNeon/10">Home</a>
+          <a href="#tools" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Tools</a>
+          <a href="#terminal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Terminal Sandbox</a>
+          <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Projects</a>
+          <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Skills &amp; Stack</a>
+          <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Contact</a>
+        </div>
+      </header>
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero -->
+        <section id="home" class="pt-12 pb-8 md:pt-20 md:pb-12 flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div class="w-full lg:w-3/5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono">
+              <i class="fa-solid fa-terminal">
+              </i>
+              <span>SYSTEM ONLINE</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+              Hi, I'm <span class="hero-name-glow">Tawhid</span>
+            </h1>
+            <div class="h-9 flex items-center font-mono text-lg sm:text-xl text-emeraldNeon">
+              <span class="text-slate-500 mr-2">$</span>
+              <span id="typed-text">
+              </span>
+              <span class="cursor-blink text-cyanNeon font-bold ml-1">_</span>
+            </div>
+            <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Python developer building Security &amp; CLI tools (Termux &amp; Kali Linux) | Digital Content &amp; Video Creator since 2019
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#tools" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench">
+                </i>
+                Open Tools
+              </a>
+              <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane">
+                </i>
+                Contact Me
+              </a>
+            </div>
+            <div class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardDark border border-slate-800 text-xs font-mono text-emeraldNeon">
+              <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse">
+              </span>
+              <span id="hero-clock-mobile">--:--:-- --</span>
+              <span class="text-slate-500">(Bangladesh Time)</span>
+            </div>
+          </div>
+          <div class="w-full lg:w-2/5 flex justify-center">
+            <div class="relative w-full max-w-sm rounded-2xl glass p-6 border border-cyanNeon/20 shadow-2xl shadow-cyanNeon/5">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500">
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-500">
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-emeraldNeon">
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slate-500">tawhid_profile.py</span>
+              </div>
+              <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto text-left">
+                <code>
+                  <span class="text-cyanNeon">class</span> <span class="text-emeraldNeon">Developer</span>:
+                  name = <span class="text-amber-300">"Tawhid"</span>
+                  location = <span class="text-amber-300">"Bangladesh"</span>
+                  since = <span class="text-purple-400">2019</span>
+                  stack = [
+                  <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Termux"</span>,
+                  <span class="text-amber-300">"Kali Linux"</span>, <span class="text-amber-300">"Bash"</span>
+                  ]
+                  focus = <span class="text-amber-300">"CLI Security Tools"</span>
+                </code>
+              </pre>
+              <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-400">STATUS</span>
+                <span class="text-emeraldNeon flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping">
+                  </span>
+                  Available for Collabs
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Stats -->
+        <section id="stats" class="py-4 md:py-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="40" data-decimals="0" data-suffix="M+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Views breakdown</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="7" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Years Active (Since 2019)</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="15" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">CLI &amp; GitHub Scripts</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="30" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[11px] sm:text-sm text-slate-400 mt-1 leading-snug break-words">handled about 30+ page with successful growth</div>
+            </div>
+          </div>
+        </section>
+        <!-- Tools -->
+        <section id="tools" class="py-12 md:py-16">
+          <div class="mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+              <i class="fa-solid fa-screwdriver-wrench text-cyanNeon text-xl">
+              </i> Tools
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6" id="tool-tabs">
+            <button data-tool="gen" class="tool-tab active px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">Card Generator</button>
+            <button data-tool="bin" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">BIN Checker</button>
+            <button data-tool="luhn" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Card Validator</button>
+            <button data-tool="addr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Fake Address</button>
+            <button data-tool="age" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Age Calculator</button>
+            <button data-tool="pass" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Password Gen</button>
+            <button data-tool="qr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">QR Generator</button>
+            <button data-tool="ip" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">IP &amp; Device</button>
+            <button data-tool="img" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Image Tool</button>
+            <button data-tool="text" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Text &amp; Words</button>
+            <button data-tool="temp" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Temp Mail</button>
+          </div>
+          <div class="glass rounded-2xl p-6 sm:p-8 border border-slate-800">
+            <!-- 1. Card Generator -->
+            <div id="tool-gen" class="tool-panel space-y-5">
+              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                <i class="fa-regular fa-credit-card text-emeraldNeon">
+                </i> Card Generator
+              </h3>
+              <div>
+                <label for="gen-bin" class="block text-xs font-mono text-slate-400 mb-2">BIN</label>
+                <input id="gen-bin" type="text" inputmode="text" maxlength="16" placeholder="556338" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="gen-month" class="block text-xs font-mono text-slate-400 mb-2">Month</label>
+                  <select id="gen-month" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                    <option value="random">Random</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="gen-year" class="block text-xs font-mono text-slate-400 mb-2">Year</label>
+                  <select id="gen-year" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                    <option value="random">Random</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="gen-cvv" class="block text-xs font-mono text-slate-400 mb-2">CVV</label>
+                  <input id="gen-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="Leave blank to random" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                </div>
+                <div>
+                  <label for="gen-qty" class="block text-xs font-mono text-slate-400 mb-2">Quantity</label>
+                  <input id="gen-qty" type="number" min="1" max="100" value="10" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="generateCards()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs sm:text-sm tracking-wider uppercase hover:opacity-90 transition-all">Generate</button>
+                <button onclick="copyGenerated()" id="gen-copy-btn" class="hidden px-5 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-mono font-semibold text-xs sm:text-sm transition-all items-center gap-2">
+                  <i class="fa-regular fa-copy">
+                  </i> Copy All</button>
+                </div>
+                <div id="gen-result-wrap" class="hidden pt-2">
+                  <label for="gen-output" class="block text-xs font-mono text-slate-400 mb-2">Result</label>
+                  <textarea id="gen-output" readonly rows="8" class="tool-result w-full p-4 rounded-xl bg-obsidian/60 border border-slate-800 outline-none font-mono text-xs sm:text-sm leading-relaxed text-emeraldNeon resize-y">
+                  </textarea>
+                </div>
+              </div>
+              <!-- 2. BIN Checker -->
+              <div id="tool-bin" class="tool-panel hidden space-y-5">
+                <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                  <i class="fa-solid fa-magnifying-glass text-cyanNeon">
+                  </i> BIN Checker</h3>
+                  <div class="flex flex-col sm:flex-row gap-4 items-end">
+                    <div class="w-full sm:w-2/3">
+                      <label for="bin-input" class="block text-xs font-mono text-slate-400 mb-2">Enter First 6–8 Digits (BIN)</label>
+                      <input id="bin-input" type="text" inputmode="numeric" maxlength="8" placeholder="e.g. 42322321" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono transition-colors">
+                    </div>
+                    <button onclick="checkBIN()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Lookup BIN</button>
+                  </div>
+                  <div id="bin-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-2">
+                  </div>
+                </div>
+                <!-- 3. Card Validator (Bulk + Pipe Supported) -->
+                <div id="tool-luhn" class="tool-panel hidden space-y-5">
+                  <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                    <i class="fa-solid fa-shield-halved text-emeraldNeon">
+                    </i> Card Validator (Luhn)</h3>
+                    <div class="space-y-3">
+                      <label for="luhn-input" class="block text-xs font-mono text-slate-400">Card Number(s) — Single or Bulk (supports <code class="text-cyanNeon">num|mm|yyyy|cvv</code>)</label>
+                      <textarea id="luhn-input" rows="5" placeholder="Paste single or multiple cards here:&#10;4532015112830366|09|2030|123&#10;2583692510284354|09|2038|651" class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs sm:text-sm font-mono leading-relaxed transition-colors resize-y">
+                      </textarea>
+                      <div class="flex flex-wrap gap-3">
+                        <button onclick="checkLuhn()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Validate</button>
+                        <button onclick="document.getElementById('luhn-input').value='';document.getElementById('luhn-result').classList.add('hidden');" class="px-5 py-3 rounded-xl border border-slate-700 hover:border-red-400 text-slate-300 hover:text-red-400 font-mono text-xs transition-all">Clear</button>
+                      </div>
+                    </div>
+                    <div id="luhn-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-3 max-h-80 overflow-y-auto">
+                    </div>
+                  </div>
+                  <!-- 4. Fake Address Generator -->
+                  <div id="tool-addr" class="tool-panel hidden space-y-5">
+                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                      <i class="fa-solid fa-location-dot text-cyanNeon">
+                      </i> Fake Address Generator</h3>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                          <label for="addr-country" class="block text-xs font-mono text-slate-400 mb-2">Select Country</label>
+                          <select id="addr-country" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                            <option value="US">United States (USA)</option>
+                            <option value="GB">United Kingdom (UK)</option>
+                            <option value="BD">Bangladesh (BD)</option>
+                            <option value="IN">India (IN)</option>
+                            <option value="CA">Canada (CA)</option>
+                            <option value="AU">Australia (AU)</option>
+                            <option value="DE">Germany (DE)</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="addr-gender" class="block text-xs font-mono text-slate-400 mb-2">Gender</label>
+                          <select id="addr-gender" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                            <option value="random">Random</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                          </select>
+                        </div>
+                        <button onclick="generateFakeAddress()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Generate Address</button>
+                      </div>
+                      <div id="addr-result" class="hidden space-y-4">
+                        <div id="addr-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs sm:text-sm">
+                        </div>
+                        <button onclick="copyAllAddress()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono font-semibold text-xs transition-colors flex items-center gap-2">
+                          <i class="fa-regular fa-copy">
+                          </i> Copy Full Profile</button>
+                        </div>
+                      </div>
+                      <!-- 5. Age Calculator -->
+                      <div id="tool-age" class="tool-panel hidden space-y-5">
+                        <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                          <i class="fa-solid fa-cake-candles text-cyanNeon">
+                          </i> Age Calculator</h3>
+                          <div class="flex flex-col sm:flex-row gap-4 items-end">
+                            <div class="w-full sm:w-2/3">
+                              <label for="age-dob" class="block text-xs font-mono text-slate-400 mb-2">Select Date of Birth</label>
+                              <input id="age-dob" type="date" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm transition-colors">
+                            </div>
+                            <button onclick="calcAge()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Calculate Age</button>
+                          </div>
+                          <div id="age-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-sm">
+                          </div>
+                        </div>
+                        <!-- 6. Password Generator -->
+                        <div id="tool-pass" class="tool-panel hidden space-y-5">
+                          <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                            <i class="fa-solid fa-key text-emeraldNeon">
+                            </i> Password Generator</h3>
+                            <div class="flex items-center gap-3">
+                              <input id="pass-output" type="text" readonly placeholder="Click Generate..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 font-mono text-sm text-cyanNeon">
+                              <button onclick="copyText(document.getElementById('pass-output').value, 'Password copied!')" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono text-xs transition-colors">Copy</button>
+                            </div>
+                            <div>
+                              <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                                <span>Length</span>
+                                <span id="pass-len-val" class="text-cyanNeon font-bold">16</span>
+                              </div>
+                              <input id="pass-len" type="range" min="6" max="64" value="16" oninput="document.getElementById('pass-len-val').textContent=this.value" class="custom-slider">
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-slate-300">
+                              <label class="flex items-center gap-2 cursor-pointer">
+                                <input id="pass-upper" type="checkbox" checked class="accent-emerald-500"> Uppercase</label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                  <input id="pass-lower" type="checkbox" checked class="accent-emerald-500"> Lowercase</label>
+                                  <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="pass-num" type="checkbox" checked class="accent-emerald-500"> Numbers</label>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                      <input id="pass-sym" type="checkbox" checked class="accent-emerald-500"> Symbols</label>
+                                    </div>
+                                    <button onclick="generatePassword()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Generate Password</button>
+                                  </div>
+                                  <!-- 7. QR Generator -->
+                                  <div id="tool-qr" class="tool-panel hidden space-y-5">
+                                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                      <i class="fa-solid fa-qrcode text-emeraldNeon">
+                                      </i> QR Code Generator</h3>
+                                      <div class="flex flex-col sm:flex-row gap-3">
+                                        <input id="qr-input" type="text" placeholder="Enter URL, text, or phone number..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                                        <button onclick="generateQR()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap">Generate QR</button>
+                                      </div>
+                                      <div id="qr-result" class="hidden flex flex-col items-center gap-4 pt-2">
+                                        <img id="qr-img" src="" alt="QR Code" class="rounded-xl border border-slate-700 bg-white p-3 w-52 h-52">
+                                        <a id="qr-download" href="#" download="qrcode.png" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian font-mono text-xs transition-colors">
+                                          <i class="fa-solid fa-download mr-1">
+                                          </i> Open / Download QR</a>
+                                        </div>
+                                      </div>
+                                      <!-- 8. IP & Device -->
+                                      <div id="tool-ip" class="tool-panel hidden space-y-5">
+                                        <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                          <i class="fa-solid fa-network-wired text-cyanNeon">
+                                          </i> IP Lookup &amp; Device Info</h3>
+                                          <div class="flex flex-col sm:flex-row gap-3">
+                                            <input id="ip-search-input" type="text" placeholder="Enter IPv4 (e.g. 36.255.83.184) or leave blank" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                                            <button onclick="fetchIPInfo()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap">Lookup IP &amp; Device</button>
+                                          </div>
+                                          <div id="ip-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-2 leading-relaxed">
+                                          </div>
+                                        </div>
+                                        <!-- 9. Image Compressor -->
+                                        <div id="tool-img" class="tool-panel hidden space-y-5">
+                                          <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                            <i class="fa-regular fa-image text-emeraldNeon">
+                                            </i> Image Compressor</h3>
+                                            <input id="img-file" type="file" accept="image/*" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-xs font-mono">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                              <div>
+                                                <label for="img-format" class="block text-xs font-mono text-slate-400 mb-2">Output Format</label>
+                                                <select id="img-format" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                                  <option value="image/webp">.webp</option>
+                                                  <option value="image/jpeg">.jpg</option>
+                                                  <option value="image/png">.png</option>
+                                                </select>
+                                              </div>
+                                              <div>
+                                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                                                  <span>Quality</span>
+                                                  <span id="img-qual-val" class="text-cyanNeon font-bold">80%</span>
+                                                </div>
+                                                <input id="img-quality" type="range" min="10" max="100" value="80" oninput="document.getElementById('img-qual-val').textContent=this.value+'%'" class="custom-slider mt-3">
+                                              </div>
+                                            </div>
+                                            <button onclick="compressImage()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Compress</button>
+                                            <div id="img-result" class="hidden tool-result rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs space-y-3">
+                                            </div>
+                                          </div>
+                                          <!-- 10. Text & Words -->
+                                          <div id="tool-text" class="tool-panel hidden space-y-5">
+                                            <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                              <i class="fa-solid fa-font text-emeraldNeon">
+                                              </i> Text Case &amp; Word Counter</h3>
+                                              <textarea id="txt-input" rows="5" oninput="updateTextStats()" placeholder="Paste or type your text here..." class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm">
+                                              </textarea>
+                                              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-words" class="text-xl font-bold text-cyanNeon">0</div>
+                                                  <div class="text-slate-400">Words</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-chars" class="text-xl font-bold text-emeraldNeon">0</div>
+                                                  <div class="text-slate-400">Chars</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-sents" class="text-xl font-bold text-cyanNeon">0</div>
+                                                  <div class="text-slate-400">Sentences</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-lines" class="text-xl font-bold text-emeraldNeon">0</div>
+                                                  <div class="text-slate-400">Lines</div>
+                                                </div>
+                                              </div>
+                                              <div class="flex flex-wrap gap-2">
+                                                <button onclick="transformText('upper')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">UPPERCASE</button>
+                                                <button onclick="transformText('lower')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">lowercase</button>
+                                                <button onclick="transformText('title')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">Title Case</button>
+                                                <button onclick="copyText(document.getElementById('txt-input').value, 'Text copied!')" class="px-4 py-2 rounded-xl border border-slate-700 hover:border-emeraldNeon text-xs font-mono">Copy Text</button>
+                                              </div>
+                                            </div>
+                                            <!-- 11. Temp Mail -->
+                                            <div id="tool-temp" class="tool-panel hidden space-y-5">
+                                              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                                <i class="fa-solid fa-envelope-open-text text-cyanNeon">
+                                                </i> Temp Mail</h3>
+                                                <div class="flex flex-wrap gap-3">
+                                                  <button onclick="createTempMail()" id="tm-create-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Create New Temp Mail</button>
+                                                  <button onclick="checkTempInbox()" id="tm-refresh-btn" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-slate-200 font-mono font-semibold text-xs sm:text-sm transition-colors">
+                                                    <i class="fa-solid fa-rotate mr-1">
+                                                    </i> Check Inbox</button>
+                                                  </div>
+                                                  <div id="tm-address-box" class="hidden tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-3 font-mono">
+                                                    <div class="overflow-hidden">
+                                                      <div class="text-xs text-slate-400">Active Temp Email</div>
+                                                      <div id="tm-email" class="text-xs sm:text-sm font-semibold text-emeraldNeon break-all">
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText(document.getElementById('tm-email').textContent, 'Temp email copied!')" class="px-4 py-2 rounded-lg bg-cyanNeon text-obsidian font-bold text-xs shrink-0">Copy</button>
+                                                  </div>
+                                                  <div id="tm-status" class="hidden text-xs font-mono text-slate-400">
+                                                  </div>
+                                                  <div id="tm-inbox" class="space-y-3">
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </section>
+                                            <!-- Terminal -->
+                                            <section id="terminal" class="pt-4 pb-14 md:pt-8 md:pb-16">
+                                              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+                                                <div>
+                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                    <i class="fa-solid fa-terminal text-cyanNeon text-xl">
+                                                    </i> Interactive Terminal
+                                                  </h2>
+                                                  <p class="text-slate-400 text-sm mt-1">Check commands here — <code class="text-emeraldNeon font-mono">help</code>, <code class="text-emeraldNeon font-mono">whoami</code>, <code class="text-emeraldNeon font-mono">skills</code>, <code class="text-emeraldNeon font-mono">projects</code>, <code class="text-emeraldNeon font-mono">socials</code>, <code class="text-emeraldNeon font-mono">clear</code>
+                                                </p>
+                                              </div>
+                                              <div class="flex flex-wrap gap-2">
+                                                <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">help</button>
+                                                <button onclick="runQuickCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emeraldNeon text-xs font-mono text-emeraldNeon transition-colors">whoami</button>
+                                                <button onclick="runQuickCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">projects</button>
+                                                <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 text-xs font-mono text-red-400 transition-colors">clear</button>
+                                              </div>
+                                            </div>
+                                            <div id="terminal-shell" class="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#05070b]">
+                                              <div class="px-4 py-3 bg-[#0d111a] border-b border-slate-800 flex items-center justify-between">
+                                                <div class="flex items-center gap-2">
+                                                  <span class="w-3 h-3 rounded-full bg-red-500/80">
+                                                  </span>
+                                                  <span class="w-3 h-3 rounded-full bg-yellow-500/80">
+                                                  </span>
+                                                  <span class="w-3 h-3 rounded-full bg-emeraldNeon/80">
+                                                  </span>
+                                                </div>
+                                                <div class="text-xs font-mono text-slate-400">guest@t4wh1d-kali:~</div>
+                                                <div class="text-xs font-mono text-emeraldNeon">bash</div>
+                                              </div>
+                                              <div id="terminal-output" class="p-4 sm:p-6 font-mono text-xs sm:text-sm space-y-2 h-80 overflow-y-auto text-slate-300">
+                                                <div class="text-cyanNeon">Welcome to Interactive Shell v2.0</div>
+                                                <div class="text-slate-400">Type <span class="text-emeraldNeon">help</span> to see available commands.</div>
+                                                <div class="border-b border-slate-800/80 my-2">
+                                                </div>
+                                              </div>
+                                              <form id="terminal-form" class="px-4 sm:px-6 py-3 bg-[#090d14] border-t border-slate-800 flex items-center gap-2">
+                                                <span class="font-mono text-xs sm:text-sm text-emeraldNeon whitespace-nowrap">tawhid@termux:~$</span>
+                                                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm text-cyanNeon placeholder-slate-600">
+                                              </form>
+                                            </div>
+                                          </section>
+                                          <!-- Projects -->
+                                          <section id="projects" class="py-12 md:py-16">
+                                            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                                              <div>
+                                                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                  <i class="fa-solid fa-folder-open text-cyanNeon text-xl">
+                                                  </i> Projects &amp; Pages
+                                                </h2>
+                                                <p class="text-slate-400 text-sm mt-1">Click any card for details.</p>
+                                              </div>
+                                              <div id="project-filters" class="flex flex-wrap gap-2">
+                                                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">All</button>
+                                                <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Python/CLI</button>
+                                                <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Web</button>
+                                                <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Content</button>
+                                              </div>
+                                            </div>
+                                            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            </div>
+                                          </section>
+                                          <!-- Skills -->
+                                          <section id="skills" class="py-12 md:py-16">
+                                            <div class="mb-10">
+                                              <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                <i class="fa-solid fa-microchip text-cyanNeon text-xl">
+                                                </i> Skills &amp; Tech Stack
+                                              </h2>
+                                              <p class="text-slate-400 text-sm mt-1">Experienced in HTML, CSS, Python &amp; Social Media strategy.</p>
+                                            </div>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass rounded-2xl p-6 sm:p-8 border border-slate-800" id="skills-container">
+                                            </div>
+                                          </section>
+                                          <!-- Contact -->
+                                          <section id="contact" class="py-12 md:py-16">
+                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                                              <div class="space-y-6">
+                                                <div>
+                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                    <i class="fa-solid fa-paper-plane text-cyanNeon text-xl">
+                                                    </i> Get In Touch
+                                                  </h2>
+                                                  <p class="text-slate-400 text-sm sm:text-base mt-2">Reach out for Python/CLI tool collabs, web projects, or content ideas.</p>
+                                                </div>
+                                                <div class="space-y-3">
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
+                                                        <i class="fa-solid fa-envelope">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">Email</div>
+                                                        <div class="font-mono text-sm text-slate-200">contact@tawhid.com</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('contact@tawhid.com', 'Email copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-emeraldNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center">
+                                                        <i class="fa-brands fa-github">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">GitHub</div>
+                                                        <div class="font-mono text-sm text-slate-200">github.com/tawhid07</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('https://github.com/tawhid07', 'GitHub URL copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
+                                                        <i class="fa-brands fa-facebook">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">Social Media</div>
+                                                        <div class="font-mono text-sm text-slate-200">Content Creator | Growth specialist</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('Content Creator (T4WH1D BHAI)', 'Copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-cyanNeon/40 via-slate-800 to-emeraldNeon/40 shadow-2xl shadow-cyanNeon/10">
+                                                <form id="contact-form" class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+                                                  <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                                                    <div>
+                                                      <h3 class="text-lg font-bold text-slate-200">Send a Message</h3>
+                                                      <p class="text-xs text-slate-400 mt-0.5">Usually replies within 24 hours</p>
+                                                    </div>
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10b981] animate-pulse">
+                                                    </span>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                      </i>
+                                                      <input id="c-name" type="text" required placeholder="e.g. Rahim" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
+                                                    </div>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-email" class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                      </i>
+                                                      <input id="c-email" type="email" required placeholder="you@example.com" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
+                                                    </div>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-msg" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-comment-dots absolute left-4 top-4 text-slate-500 text-sm">
+                                                      </i>
+                                                      <textarea id="c-msg" rows="4" required placeholder="Write your message here..." class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon focus:ring-2 focus:ring-emeraldNeon/20 outline-none text-sm transition-all resize-none">
+                                                      </textarea>
+                                                    </div>
+                                                  </div>
+                                                  <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-95 hover:shadow-lg hover:shadow-cyanNeon/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                                    <i class="fa-solid fa-paper-plane">
+                                                    </i> Send Message
+                                                  </button>
+                                                </form>
+                                              </div>
+                                            </div>
+                                          </section>
+                                        </main>
+                                        <footer class="border-t border-slate-800/80 py-8 mt-10">
+                                          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                                            <div>&copy; <span id="year">2026</span> T4WH1D | ALL RIGHTS RESERVED</div>
+                                            <div class="flex items-center gap-2">
+                                              <span> Built with ♥️ Artist 🇧🇩</span>
+                                            </div>
+                                          </div>
+                                        </footer>
+                                        <!-- Modal -->
+                                        <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+                                          <div class="glass w-full max-w-lg rounded-2xl border border-cyanNeon/30 p-6 sm:p-8 relative shadow-2xl">
+                                            <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-colors">
+                                              <i class="fa-solid fa-xmark">
+                                              </i>
+                                            </button>
+                                            <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30 mb-3">
+                                            </div>
+                                            <h3 id="modal-title" class="text-2xl font-bold mb-3">
+                                            </h3>
+                                            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5">
+                                            </p>
+                                            <div class="mb-6">
+                                              <div class="text-xs font-mono text-slate-400 mb-2">TECH / PLATFORM</div>
+                                              <div id="modal-tags" class="flex flex-wrap gap-2">
+                                              </div>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                              <a id="modal-link" href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs font-mono hover:opacity-90 transition-all">Discuss / Request Demo</a>
+                                              <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors">Close</button>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <!-- Toast -->
+                                        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldNeon text-obsidian font-semibold text-sm shadow-xl transition-all">
+                                          <i class="fa-solid fa-circle-check">
+                                          </i>
+                                          <span id="toast-msg">Done!</span>
+                                        </div>
+                                        <script>
+        const PROJECTS = [
+            {
+                id: 'phish-hunter',
+                title: 'Premium Phishing link checker',
+                category: 'python',
+                categoryLabel: 'Python/CLI',
+                icon: 'fa-shield-halved',
+                shortDesc: 'Python CLI tool to detect suspicious and phishing URLs quickly from Termux or Kali Linux.',
+                fullDesc: 'A lightweight command-line security utility built in Python for analyzing URLs, checking suspicious patterns, redirects, and common phishing indicators directly inside Termux or Kali Linux.',
+                tags: ['Python', 'Cybersecurity', 'Termux', 'CLI']
+            },
+            {
+                id: 'tawhid-banner',
+                title: 'Customised terminal banner',
+                category: 'python',
+                categoryLabel: 'Python/CLI',
+                icon: 'fa-terminal',
+                shortDesc: 'Custom ASCII/Braille Kali-style live dashboard & banner with device stats.',
+                fullDesc: 'An interactive Termux & Linux terminal banner featuring animated intro effects, captcha verification, and real-time battery, RAM, storage, and time monitoring.',
+                tags: ['Python', 'ANSI UI', 'Termux', 'Linux']
+            },
+            {
+                id: 'content-creator',
+                title: 'Content Creator',
+                category: 'content',
+                categoryLabel: 'Content',
+                icon: 'fa-video',
+                shortDesc: 'Creating high-engagement contents including reels, photos and digital storytelling across social platforms',
+                fullDesc: 'Active digital content creator since 2019 focusing on short-form videos, reels, photos, editing workflows, and audience engagement strategies with over 40M+ views across social platforms.',
+                tags: ['Video Editing', 'Reels Creation', 'Content Strategy']
+            },
+            {
+                id: 'portfolio-web',
+                title: 'Personal Portfolio',
+                category: 'web',
+                categoryLabel: 'Web',
+                icon: 'fa-code',
+                shortDesc: 'A sleek, high-performance dark-mode digital identity crafted with glassmorphism, live terminal, and 11 tools.',
+                fullDesc: 'A bespoke single-file portfolio experience engineered for speed and visual impact—featuring a shimmer particle preloader, 11 built-in utility & security tools, interactive bash terminal sandbox, custom language switcher, and responsive dark/light aesthetics.',
+                tags: ['HTML5', 'Tailwind CSS', 'JavaScript']
+            }
+        ];
+
+        const SKILLS = [
+            { name: 'Python & CLI Tools', level: 86, color: 'from-cyanNeon to-emeraldNeon' },
+            { name: 'Termux & Kali Linux', level: 98, color: 'from-emeraldNeon to-cyanNeon' },
+            { name: 'Bash / Shell Scripting', level: 78, color: 'from-cyan-400 to-blue-500' },
+            { name: 'HTML / Tailwind / JS', level: 80, color: 'from-purple-400 to-cyanNeon' },
+            { name: 'Video Editing & Reels', level: 100, color: 'from-amber-400 to-emeraldNeon' },
+            { name: 'Git & GitHub', level: 76, color: 'from-cyanNeon to-purple-400' }
+        ];
+
+        // Preloader
+        (function initPreloader() {
+            const loader = document.getElementById('loader');
+            const bar = document.getElementById('loader-bar');
+            const pctEl = document.getElementById('loader-percent');
+            const canvas = document.getElementById('loader-particles');
+            let done = false, progress = 0;
+
+            function finishLoader() {
+                if (done) return;
+                done = true; progress = 100;
+                if (bar) bar.style.width = '100%';
+                if (pctEl) pctEl.textContent = '100%';
+                if (loader) {
+                    setTimeout(() => {
+                        loader.style.opacity = '0'; loader.style.pointerEvents = 'none';
+                        setTimeout(() => loader.remove(), 500);
+                    }, 180);
+                }
+            }
+            try {
+                if (canvas && canvas.getContext) {
+                    const ctx = canvas.getContext('2d');
+                    const w = (canvas.width = window.innerWidth || 360);
+                    const h = (canvas.height = window.innerHeight || 640);
+                    const particles = Array.from({ length: 24 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + 0.6, vy: -Math.random() * 0.4 - 0.15 }));
+                    const timer = setInterval(() => {
+                        if (done) return clearInterval(timer);
+                        ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(0, 240, 255, 0.35)';
+                        for (const p of particles) { p.y += p.vy; if (p.y < 0) p.y = h; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+                    }, 40);
+                }
+            } catch (_) {}
+            const stepTimer = setInterval(() => {
+                if (done) return clearInterval(stepTimer);
+                progress = Math.min(100, progress + 5);
+                if (bar) bar.style.width = progress + '%';
+                if (pctEl) pctEl.textContent = progress + '%';
+                if (progress >= 100) { clearInterval(stepTimer); finishLoader(); }
+            }, 70);
+            window.addEventListener('load', () => setTimeout(finishLoader, 450));
+            setTimeout(finishLoader, 2600);
+        })();
+
+        // Clock
+        function updateBDClock() {
+            const timeStr = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date());
+            const navClock = document.getElementById('nav-clock');
+            const mobClock = document.getElementById('hero-clock-mobile');
+            if (navClock) navClock.textContent = timeStr;
+            if (mobClock) mobClock.textContent = timeStr;
+        }
+        updateBDClock(); setInterval(updateBDClock, 1000);
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Typing
+        const roles = ['Python Tool Developer', 'CLI & Security Enthusiast', 'Digital Content Creator', 'Termux & Kali Linux Builder', 'Page growth strategists'];
+        let roleIdx = 0, charIdx = 0, isDeleting = false;
+        const typedEl = document.getElementById('typed-text');
+        function typeLoop() {
+            const current = roles[roleIdx];
+            typedEl.textContent = isDeleting ? current.substring(0, --charIdx) : current.substring(0, ++charIdx);
+            let speed = isDeleting ? 45 : 85;
+            if (!isDeleting && charIdx === current.length) { speed = 1600; isDeleting = true; }
+            else if (isDeleting && charIdx === 0) { isDeleting = false; roleIdx = (roleIdx + 1) % roles.length; speed = 400; }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // Tool tabs
+        document.querySelectorAll('.tool-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tool-tab').forEach(b => {
+                    b.classList.remove('active', 'bg-cyanNeon', 'text-obsidian');
+                    b.classList.add('bg-cardDark', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.add('active', 'bg-cyanNeon', 'text-obsidian');
+                btn.classList.remove('bg-cardDark', 'text-slate-300', 'border', 'border-slate-800');
+                document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById('tool-' + btn.dataset.tool).classList.remove('hidden');
+            });
+        });
+
+        // Card Generator
+        (function populateGenYears() {
+            const sel = document.getElementById('gen-year');
+            if (!sel) return;
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear; y <= currentYear + 12; y++) {
+                const opt = document.createElement('option'); opt.value = String(y); opt.textContent = String(y); sel.appendChild(opt);
+            }
+        })();
+        function calcLuhnCheckDigit(partial) {
+            let sum = 0, alt = true;
+            for (let i = partial.length - 1; i >= 0; i--) {
+                let n = parseInt(partial[i], 10);
+                if (alt) { n *= 2; if (n > 9) n -= 9; }
+                sum += n; alt = !alt;
+            }
+            return (10 - (sum % 10)) % 10;
+        }
+        window.generateCards = () => {
+            const rawBin = (document.getElementById('gen-bin').value || '556338').trim().replace(/[^0-9xX]/g, '');
+            const monthSel = document.getElementById('gen-month').value;
+            const yearSel = document.getElementById('gen-year').value;
+            const cvvInput = document.getElementById('gen-cvv').value.trim().replace(/\D/g, '');
+            let qty = parseInt(document.getElementById('gen-qty').value, 10);
+            if (isNaN(qty) || qty < 1) qty = 10; if (qty > 100) qty = 100;
+            const isAmex = /^3[47]/.test(rawBin);
+            const totalLen = isAmex ? 15 : 16, cvvLen = isAmex ? 4 : 3;
+            const currentYear = new Date().getFullYear(), lines = [];
+            for (let k = 0; k < qty; k++) {
+                let num = '';
+                for (let i = 0; i < totalLen - 1; i++) {
+                    const ch = rawBin[i]; num += (ch >= '0' && ch <= '9') ? ch : Math.floor(Math.random() * 10);
+                }
+                num += calcLuhnCheckDigit(num);
+                const mm = monthSel === 'random' ? String(Math.floor(Math.random() * 12) + 1).padStart(2, '0') : monthSel;
+                const yyyy = yearSel === 'random' ? String(currentYear + Math.floor(Math.random() * 7) + 1) : yearSel;
+                let cvv = cvvInput || String(Math.floor(Math.random() * (cvvLen === 4 ? 10000 : 1000))).padStart(cvvLen, '0');
+                lines.push(`${num}|${mm}|${yyyy}|${cvv}`);
+            }
+            document.getElementById('gen-output').value = lines.join('\n');
+            document.getElementById('gen-result-wrap').classList.remove('hidden');
+            const copyBtn = document.getElementById('gen-copy-btn');
+            copyBtn.classList.remove('hidden'); copyBtn.classList.add('inline-flex');
+        };
+        window.copyGenerated = () => { const v = document.getElementById('gen-output').value; if (v) copyText(v, 'Generated cards copied!'); };
+
+        // BIN Checker
+        function renderBinResult(out, info) {
+            out.innerHTML = `<div class="grid grid-cols-2 gap-2.5">
+                <div><span class="text-slate-400">BIN:</span> <span class="font-bold">${info.bin}</span></div>
+                <div><span class="text-slate-400">Scheme:</span> <span class="text-cyanNeon uppercase font-bold">${info.scheme}</span></div>
+                <div><span class="text-slate-400">Type:</span> <span class="text-emeraldNeon uppercase font-bold">${info.type}</span></div>
+                <div><span class="text-slate-400">Tier / Brand:</span> ${info.tier}</div>
+                <div class="col-span-2"><span class="text-slate-400">Bank / Issuer:</span> ${info.issuer}</div>
+                <div class="col-span-2"><span class="text-slate-400">Country:</span> ${info.country}</div>
+            </div>`;
+        }
+        window.checkBIN = async () => {
+            const raw = document.getElementById('bin-input').value.replace(/\D/g, '');
+            const bin6 = raw.slice(0, 6), bin8 = raw.slice(0, 8);
+            const out = document.getElementById('bin-result'); out.classList.remove('hidden');
+            if (raw.length < 6) { out.innerHTML = '<span class="text-red-400">Enter at least 6 digits.</span>'; return; }
+            out.innerHTML = `<span class="text-cyanNeon">Looking up BIN ${bin8}...</span>`;
+            try {
+                const res = await fetch(`https://data.handyapi.com/bin/${bin6}`);
+                if (res.ok) {
+                    const d = await res.json();
+                    if (d && (d.Status === 'SUCCESS' || d.Scheme)) {
+                        renderBinResult(out, { bin: bin8, scheme: d.Scheme || 'N/A', type: d.Type || 'N/A', tier: d.CardTier || 'N/A', issuer: d.Issuer || 'N/A', country: d.Country ? (d.Country.Name || d.Country.A2 || 'N/A') : 'N/A' });
+                        return;
+                    }
+                }
+            } catch (_) {}
+            try {
+                const res = await fetch(`https://lookup.binlist.net/${bin8}`);
+                if (res.ok) {
+                    const d = await res.json();
+                    renderBinResult(out, { bin: bin8, scheme: d.scheme || 'N/A', type: d.type || 'N/A', tier: d.brand || 'N/A', issuer: (d.bank && d.bank.name) || 'N/A', country: d.country ? `${d.country.emoji || ''} ${d.country.name || ''}`.trim() : 'N/A' });
+                    return;
+                }
+            } catch (_) {}
+            out.innerHTML = `<span class="text-red-400">Could not find BIN details right now. Try another BIN.</span>`;
+        };
+
+        // Card Validator (Bulk + Pipe Supported)
+        function detectNetwork(num) {
+            if (/^4/.test(num)) return 'Visa';
+            if (/^(5[1-5]|2[2-7])/.test(num)) return 'Mastercard';
+            if (/^3[47]/.test(num)) return 'American Express';
+            if (/^6(?:011|5)/.test(num)) return 'Discover';
+            return 'Unknown';
+        }
+        function isLuhnValid(num) {
+            let sum = 0, alt = false;
+            for (let i = num.length - 1; i >= 0; i--) {
+                let n = parseInt(num[i], 10);
+                if (alt) { n *= 2; if (n > 9) n -= 9; }
+                sum += n; alt = !alt;
+            }
+            return (sum % 10 === 0);
+        }
+        window.checkLuhn = () => {
+            const raw = document.getElementById('luhn-input').value.trim();
+            const out = document.getElementById('luhn-result');
+            out.classList.remove('hidden');
+            if (!raw) { out.innerHTML = '<span class="text-red-400">Please enter at least one card number.</span>'; return; }
+
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let validCount = 0, invalidCount = 0;
+
+            const rowsHtml = lines.map(line => {
+                const num = line.split('|')[0].replace(/\D/g, '');
+                if (num.length < 13 || num.length > 19) {
+                    invalidCount++;
+                    return `<div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/70">
+                        <span class="truncate text-slate-300">${line}</span>
+                        <span class="text-red-400 font-bold shrink-0">INVALID LEN</span>
+                    </div>`;
+                }
+                const valid = isLuhnValid(num);
+                if (valid) validCount++; else invalidCount++;
+                return `<div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/70">
+                    <div class="truncate">
+                        <span class="text-slate-200">${line}</span>
+                        <span class="text-cyanNeon text-[10px] ml-1.5">[${detectNetwork(num)}]</span>
+                    </div>
+                    <span class="font-bold shrink-0 ${valid ? 'text-emeraldNeon' : 'text-red-400'}">${valid ? 'VALID' : 'INVALID'}</span>
+                </div>`;
+            }).join('');
+
+            out.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-700 text-xs">
+                    <span>Total: <b class="text-cyanNeon">${lines.length}</b></span>
+                    <span>Valid: <b class="text-emeraldNeon">${validCount}</b></span>
+                    <span>Invalid: <b class="text-red-400">${invalidCount}</b></span>
+                </div>
+                <div class="space-y-2">${rowsHtml}</div>
+            `;
+        };
+
+        // Fake Address
+        const ADDR_DATA = {
+            US: { country: 'United States', tz: 'America/New_York', male: ['James','Michael','Robert','John','David','William'], female: ['Mary','Patricia','Jennifer','Linda','Sarah','Jessica'], last: ['Smith','Johnson','Williams','Brown','Jones','Miller'], streets: ['Maple Ave','Oak St','Cedar Ln','Main St','Park Ave','Elm St'], locations: [{ city:'New York', state:'NY', zip:'10001', area:'212' },{ city:'Los Angeles', state:'CA', zip:'90001', area:'213' },{ city:'Chicago', state:'IL', zip:'60601', area:'312' },{ city:'Miami', state:'FL', zip:'33101', area:'305' }], makePhone: l => `+1 (${l.area}) ${Math.floor(200+Math.random()*700)}-${Math.floor(1000+Math.random()*8999)}` },
+            GB: { country: 'United Kingdom', tz: 'Europe/London', male: ['Oliver','George','Harry','Jack','Noah','Thomas'], female: ['Olivia','Amelia','Isla','Ava','Emily','Mia'], last: ['Smith','Jones','Taylor','Brown','Davies','Wilson'], streets: ['High St','Station Rd','Church Ln','London Rd','Victoria Rd'], locations: [{ city:'London', state:'Greater London', zip:'SW1A 1AA', area:'20' },{ city:'Manchester', state:'Greater Manchester', zip:'M1 1AE', area:'161' },{ city:'Leeds', state:'West Yorkshire', zip:'LS1 1UR', area:'113' }], makePhone: l => `+44 ${l.area} ${Math.floor(7000+Math.random()*2999)} ${Math.floor(1000+Math.random()*8999)}` },
+            BD: { country: 'Bangladesh', tz: 'Asia/Dhaka', male: ['Tanvir','Rashed','Arif','Sajid','Rakib','Mehedi'], female: ['Sadia','Nusrat','Farhana','Tania','Lamia','Jannat'], last: ['Ahmed','Rahman','Hasan','Hossain','Islam','Khan'], streets: ['Mirpur Rd','Station Rd','College Rd','Dhanmondi 27','Kazir Dewri'], locations: [{ city:'Dhaka', state:'Dhaka', zip:'1207', area:'17' },{ city:'Chattogram', state:'Chattogram', zip:'4000', area:'18' },{ city:'Sylhet', state:'Sylhet', zip:'3100', area:'19' },{ city:'Jashore', state:'Khulna', zip:'7400', area:'19' }], makePhone: l => `+880 ${l.area}${Math.floor(10000000+Math.random()*89999999)}` },
+            IN: { country: 'India', tz: 'Asia/Kolkata', male: ['Aarav','Vivaan','Aditya','Arjun','Reyansh','Ishaan'], female: ['Aadhya','Diya','Saanvi','Ananya','Kavya','Priya'], last: ['Sharma','Verma','Patel','Singh','Kumar','Gupta'], streets: ['MG Rd','Park St','Station Rd','Nehru Nagar','Civil Lines'], locations: [{ city:'Mumbai', state:'Maharashtra', zip:'400001', area:'98' },{ city:'New Delhi', state:'Delhi', zip:'110001', area:'99' },{ city:'Kolkata', state:'West Bengal', zip:'700001', area:'98' }], makePhone: l => `+91 ${l.area}${Math.floor(10000000+Math.random()*89999999)}` },
+            CA: { country: 'Canada', tz: 'America/Toronto', male: ['Liam','Noah','Oliver','Lucas','Ethan','Jacob'], female: ['Olivia','Emma','Charlotte','Ava','Sophia','Mia'], last: ['Smith','Brown','Tremblay','Martin','Roy','Wilson'], streets: ['Yonge St','Queen St W','Robson St','Jasper Ave','King St'], locations: [{ city:'Toronto', state:'ON', zip:'M5V 2T6', area:'416' },{ city:'Vancouver', state:'BC', zip:'V6B 1A1', area:'604' },{ city:'Calgary', state:'AB', zip:'T2P 1J9', area:'403' }], makePhone: l => `+1 (${l.area}) ${Math.floor(200+Math.random()*700)}-${Math.floor(1000+Math.random()*8999)}` },
+            AU: { country: 'Australia', tz: 'Australia/Sydney', male: ['Oliver','Noah','Jack','William','Leo','Henry'], female: ['Charlotte','Olivia','Amelia','Isla','Mia','Grace'], last: ['Smith','Jones','Williams','Brown','Taylor','White'], streets: ['George St','Collins St','Queen St','Hay St','Oxford St'], locations: [{ city:'Sydney', state:'NSW', zip:'2000', area:'2' },{ city:'Melbourne', state:'VIC', zip:'3000', area:'3' },{ city:'Perth', state:'WA', zip:'6000', area:'8' }], makePhone: () => `+61 4${Math.floor(10+Math.random()*89)} ${Math.floor(100+Math.random()*899)} ${Math.floor(100+Math.random()*899)}` },
+            DE: { country: 'Germany', tz: 'Europe/Berlin', male: ['Lukas','Leon','Finn','Paul','Jonas','Felix'], female: ['Emma','Mia','Hannah','Sofia','Anna','Clara'], last: ['Müller','Schmidt','Schneider','Fischer','Weber','Meyer'], streets: ['Hauptstraße','Bahnhofstraße','Gartenstraße','Schulstraße'], locations: [{ city:'Berlin', state:'Berlin', zip:'10115', area:'30' },{ city:'Munich', state:'Bavaria', zip:'80331', area:'89' },{ city:'Hamburg', state:'Hamburg', zip:'20095', area:'40' }], makePhone: l => `+49 ${l.area} ${Math.floor(1000000+Math.random()*8999999)}` }
+        };
+        let lastGeneratedAddressText = '';
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        window.generateFakeAddress = () => {
+            const d = ADDR_DATA[document.getElementById('addr-country').value];
+            const gSel = document.getElementById('addr-gender').value;
+            const gender = gSel === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : gSel;
+            const firstName = pick(d[gender]), lastName = pick(d.last), loc = pick(d.locations);
+            const year = new Date().getFullYear() - Math.floor(18 + Math.random() * 35);
+            const dob = `${year}-${String(Math.floor(1+Math.random()*12)).padStart(2,'0')}-${String(Math.floor(1+Math.random()*28)).padStart(2,'0')}`;
+            const items = [
+                ['Full Name', `${firstName} ${lastName}`], ['Gender', gender.toUpperCase()], ['Date of Birth', dob],
+                ['Email', `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(10+Math.random()*89)}@gmail.com`],
+                ['Mobile Number', d.makePhone(loc)], ['Street', `${Math.floor(1+Math.random()*900)} ${pick(d.streets)}`],
+                ['City', loc.city], ['State', loc.state], ['Postal Code', loc.zip], ['Country', d.country]
+            ];
+            lastGeneratedAddressText = items.map(([k, v]) => `${k}: ${v}`).join('\n');
+            document.getElementById('addr-fields').innerHTML = items.map(([k, v]) => `
+                <div class="tool-result p-3 rounded-xl bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-2">
+                    <div class="overflow-hidden"><div class="text-[10px] text-slate-400 uppercase tracking-wider">${k}</div><div class="text-slate-200 font-semibold break-all">${v}</div></div>
+                    <button onclick="copyText('${v.replace(/'/g,"\\'")}','${k} copied!')" class="p-2 rounded-lg bg-slate-800/80 hover:bg-cyanNeon hover:text-obsidian text-slate-400 text-xs transition-colors shrink-0"><i class="fa-regular fa-copy"></i></button>
+                </div>`).join('');
+            document.getElementById('addr-result').classList.remove('hidden');
+        };
+        window.copyAllAddress = () => { if (lastGeneratedAddressText) copyText(lastGeneratedAddressText, 'Full address profile copied!'); };
+
+        // Age Calculator
+        window.calcAge = () => {
+            const val = document.getElementById('age-dob').value;
+            const out = document.getElementById('age-result'); out.classList.remove('hidden');
+            if (!val) { out.innerHTML = '<span class="text-red-400">Please select your date of birth.</span>'; return; }
+            const dob = new Date(val + 'T00:00:00'), now = new Date();
+            if (dob > now) { out.innerHTML = '<span class="text-red-400">Date cannot be in the future.</span>'; return; }
+            let years = now.getFullYear() - dob.getFullYear(), months = now.getMonth() - dob.getMonth(), days = now.getDate() - dob.getDate();
+            if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday < new Date(now.getFullYear(), now.getMonth(), now.getDate())) nextBday.setFullYear(now.getFullYear() + 1);
+            const daysLeft = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+            out.innerHTML = `<div class="grid grid-cols-3 gap-3 text-center mb-3">
+                <div class="p-3 rounded-lg bg-slate-900/50 border border-slate-800"><div class="text-2xl font-bold text-cyanNeon">${years}</div><div class="text-xs text-slate-400">Years</div></div>
+                <div class="p-3 rounded-lg bg-slate-900/50 border border-slate-800"><div class="text-2xl font-bold text-emeraldNeon">${months}</div><div class="text-xs text-slate-400">Months</div></div>
+                <div class="p-3 rounded-lg bg-slate-900/50 border border-slate-800"><div class="text-2xl font-bold text-cyanNeon">${days}</div><div class="text-xs text-slate-400">Days</div></div>
+            </div><div class="text-xs text-slate-400 text-center">Next birthday in <span class="text-emeraldNeon font-bold">${daysLeft === 0 ? 'Today!' : daysLeft + ' days'}</span></div>`;
+        };
+
+        // Password Generator
+        window.generatePassword = () => {
+            const len = parseInt(document.getElementById('pass-len').value, 10) || 16;
+            let chars = '';
+            if (document.getElementById('pass-upper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (document.getElementById('pass-lower').checked) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (document.getElementById('pass-num').checked) chars += '0123456789';
+            if (document.getElementById('pass-sym').checked) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            if (!chars) chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let pass = '';
+            for (let i = 0; i < len; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+            document.getElementById('pass-output').value = pass;
+        };
+
+        // QR Code Generator
+        window.generateQR = () => {
+            const val = document.getElementById('qr-input').value.trim();
+            if (!val) { showToast('Enter text or URL first'); return; }
+            const url = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(val)}`;
+            document.getElementById('qr-img').src = url;
+            document.getElementById('qr-download').href = url;
+            document.getElementById('qr-result').classList.remove('hidden');
+        };
+
+        // IP Lookup
+        window.fetchIPInfo = async () => {
+            let targetIp = (document.getElementById('ip-search-input').value || '').trim();
+            const out = document.getElementById('ip-result'); out.classList.remove('hidden');
+            out.innerHTML = '<span class="text-cyanNeon">Fetching IPv4 &amp; location details...</span>';
+            if (!targetIp) {
+                try { const v4Data = await (await fetch('https://api.ipify.org?format=json')).json(); if (v4Data && v4Data.ip) targetIp = v4Data.ip; } catch (_) {}
+            }
+            const device = `<div class="pt-3 mt-3 border-t border-slate-800 space-y-1.5 text-slate-300"><div class="font-bold text-slate-200 mb-1">Device Info</div><div><span class="text-slate-400">Screen:</span> ${window.screen.width} × ${window.screen.height}</div><div class="break-words"><span class="text-slate-400">Browser:</span> ${navigator.userAgent}</div><div><span class="text-slate-400">Kernel Info:</span> ${navigator.platform || 'Unknown'}</div></div>`;
+            const renderData = (d) => {
+                out.innerHTML = `<div class="space-y-1.5">
+                    <div><span class="text-slate-400">IPv4:</span> <span class="text-cyanNeon font-bold">${d.ip}</span></div>
+                    <div><span class="text-slate-400">Country:</span> ${d.country}</div>
+                    <div><span class="text-slate-400">Division:</span> ${d.division}</div>
+                    <div><span class="text-slate-400">District:</span> ${d.district}</div>
+                    <div><span class="text-slate-400">Upazila:</span> ${d.upazila}</div>
+                    <div><span class="text-slate-400">Zip:</span> ${d.zip}</div>
+                    <div><span class="text-slate-400">ISP:</span> <span class="text-emeraldNeon">${d.isp}</span></div>
+                    <div><span class="text-slate-400">Timezone:</span> ${d.tz}</div>
+                    <div><span class="text-slate-400">Longitude:</span> ${d.lon}</div>
+                    <div><span class="text-slate-400">Latitude:</span> ${d.lat}</div>
+                </div>${device}`;
+            };
+            try {
+                const d = await (await fetch(`https://ipwho.is/${targetIp}`)).json();
+                if (d && d.success) return renderData({
+                    ip: d.ip || targetIp,
+                    country: d.country || 'N/A',
+                    division: d.region || 'N/A',
+                    district: d.city || 'N/A',
+                    upazila: d.city || 'N/A',
+                    zip: d.postal || 'N/A',
+                    isp: (d.connection && d.connection.isp) || d.org || 'N/A',
+                    tz: (d.timezone && d.timezone.id) || 'N/A',
+                    lon: d.longitude ?? 'N/A',
+                    lat: d.latitude ?? 'N/A'
+                });
+            } catch (_) {}
+            try {
+                const d = await (await fetch(`https://ipapi.co/${targetIp}/json/`)).json();
+                if (d && d.ip) return renderData({
+                    ip: d.ip,
+                    country: d.country_name || 'N/A',
+                    division: d.region || 'N/A',
+                    district: d.city || 'N/A',
+                    upazila: d.city || 'N/A',
+                    zip: d.postal || 'N/A',
+                    isp: d.org || 'N/A',
+                    tz: d.timezone || 'N/A',
+                    lon: d.longitude ?? 'N/A',
+                    lat: d.latitude ?? 'N/A'
+                });
+            } catch (_) {}
+            out.innerHTML = `<div class="text-red-400">Could not fetch IPv4 location right now.</div>${device}`;
+        };
+
+        // Image Compressor
+        window.compressImage = () => {
+            const file = document.getElementById('img-file').files[0];
+            const out = document.getElementById('img-result');
+            if (!file) { showToast('Select an image first'); return; }
+            const format = document.getElementById('img-format').value;
+            const quality = parseInt(document.getElementById('img-quality').value, 10) / 100;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width; canvas.height = img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0);
+                    const dataUrl = canvas.toDataURL(format, quality);
+                    out.classList.remove('hidden');
+                    out.innerHTML = `<div class="flex justify-between"><span>Original: <b>${(file.size/1024).toFixed(1)} KB</b></span><span class="text-emeraldNeon">New: <b>${((dataUrl.length*0.75)/1024).toFixed(1)} KB</b></span></div><a href="${dataUrl}" download="compressed.${format.split('/')[1]}" class="inline-block px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold">Download</a>`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // Text Case / Word Counter
+        window.updateTextStats = () => {
+            const txt = document.getElementById('txt-input').value;
+            document.getElementById('st-words').textContent = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+            document.getElementById('st-chars').textContent = txt.length;
+            document.getElementById('st-sents').textContent = txt.trim() ? txt.split(/[.!?]+/).filter(Boolean).length : 0;
+            document.getElementById('st-lines').textContent = txt ? txt.split(/\r\n|\r|\n/).length : 0;
+        };
+        window.transformText = (mode) => {
+            const el = document.getElementById('txt-input');
+            if (mode === 'upper') el.value = el.value.toUpperCase();
+            else if (mode === 'lower') el.value = el.value.toLowerCase();
+            else if (mode === 'title') el.value = el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            updateTextStats();
+        };
+
+        // Temp Mail
+        let tmProvider = null, tmToken = null, tmSid = null;
+        window.createTempMail = async () => {
+            const status = document.getElementById('tm-status'), addrBox = document.getElementById('tm-address-box'), emailEl = document.getElementById('tm-email'), refreshBtn = document.getElementById('tm-refresh-btn'), inbox = document.getElementById('tm-inbox');
+            status.classList.remove('hidden'); status.innerHTML = '<span class="text-cyanNeon">Creating temp email...</span>'; inbox.innerHTML = '';
+            try {
+                const res = await fetch('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en');
+                if (res.ok) {
+                    const d = await res.json();
+                    if (d && d.email_addr && d.sid_token) {
+                        tmProvider = 'guerrilla'; tmSid = d.sid_token; emailEl.textContent = d.email_addr;
+                        addrBox.classList.remove('hidden'); refreshBtn.classList.remove('hidden');
+                        status.innerHTML = '<span class="text-emeraldNeon">Ready! Click "Check Inbox" after receiving mail.</span>'; return;
+                    }
+                }
+            } catch (_) {}
+            for (const [name, base] of [['mailgw','https://api.mail.gw'], ['mailtm','https://api.mail.tm']]) {
+                try {
+                    const domain = (await (await fetch(`${base}/domains`)).json())['hydra:member'][0].domain;
+                    const address = 'tw' + Math.random().toString(36).substring(2, 10) + '@' + domain;
+                    const password = 'Tw!' + Math.random().toString(36).substring(2, 12);
+                    const accRes = await fetch(`${base}/accounts`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address, password }) });
+                    if (accRes.ok) {
+                        const tokData = await (await fetch(`${base}/token`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address, password }) })).json();
+                        tmProvider = name; tmToken = tokData.token; emailEl.textContent = address;
+                        addrBox.classList.remove('hidden'); refreshBtn.classList.remove('hidden');
+                        status.innerHTML = '<span class="text-emeraldNeon">Ready! Click "Check Inbox" after receiving mail.</span>'; return;
+                    }
+                } catch (_) {}
+            }
+            status.innerHTML = '<span class="text-red-400">All 3 mail servers unreachable. Check internet or try again in 5s.</span>';
+        };
+        window.checkTempInbox = async () => {
+            const status = document.getElementById('tm-status'), inbox = document.getElementById('tm-inbox');
+            status.innerHTML = '<span class="text-cyanNeon">Checking inbox...</span>'; inbox.innerHTML = '';
+            if (tmProvider === 'guerrilla' && tmSid) {
+                try {
+                    const data = await (await fetch(`https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=${tmSid}`)).json();
+                    const msgs = (data.list || []).filter(m => m.mail_id && m.mail_from !== 'no-reply@guerrillamail.com');
+                    if (!msgs.length) { status.innerHTML = '<span class="text-slate-400">Inbox is empty. Wait a few seconds and check again.</span>'; return; }
+                    status.innerHTML = `<span class="text-emeraldNeon">Found ${msgs.length} message(s).</span>`;
+                    for (const m of msgs) {
+                        const d = await (await fetch(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${m.mail_id}&sid_token=${tmSid}`)).json();
+                        const card = document.createElement('div');
+                        card.className = 'tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 space-y-1.5 text-xs font-mono';
+                        card.innerHTML = `<div class="font-bold text-cyanNeon">${m.mail_subject || '(No Subject)'}</div><div class="text-slate-400">From: ${m.mail_from || 'Unknown'}</div><div class="text-slate-200 whitespace-pre-wrap pt-2 border-t border-slate-800">${(d.mail_body || m.mail_excerpt || '').replace(/<[^>]*>?/gm, '')}</div>`;
+                        inbox.appendChild(card);
+                    }
+                    return;
+                } catch (_) { status.innerHTML = '<span class="text-red-400">Error reading inbox.</span>'; return; }
+            }
+            if ((tmProvider === 'mailgw' || tmProvider === 'mailtm') && tmToken) {
+                const base = tmProvider === 'mailgw' ? 'https://api.mail.gw' : 'https://api.mail.tm';
+                try {
+                    const msgs = (await (await fetch(`${base}/messages`, { headers: { Authorization: `Bearer ${tmToken}` } })).json())['hydra:member'] || [];
+                    if (!msgs.length) { status.innerHTML = '<span class="text-slate-400">Inbox is empty.</span>'; return; }
+                    status.innerHTML = `<span class="text-emeraldNeon">Found ${msgs.length} message(s).</span>`;
+                    for (const m of msgs) {
+                        const d = await (await fetch(`${base}/messages/${m.id}`, { headers: { Authorization: `Bearer ${tmToken}` } })).json();
+                        const card = document.createElement('div');
+                        card.className = 'tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 space-y-1.5 text-xs font-mono';
+                        card.innerHTML = `<div class="font-bold text-cyanNeon">${m.subject || '(No Subject)'}</div><div class="text-slate-400">From: ${m.from ? m.from.address : 'Unknown'}</div><div class="text-slate-200 whitespace-pre-wrap pt-2 border-t border-slate-800">${d.text || d.intro || ''}</div>`;
+                        inbox.appendChild(card);
+                    }
+                    return;
+                } catch (_) { status.innerHTML = '<span class="text-red-400">Error reading inbox.</span>'; return; }
+            }
+            status.innerHTML = '<span class="text-slate-400">Please create a new temp mail first.</span>';
+        };
+
+        // Terminal
+        const termOutput = document.getElementById('terminal-output');
+        const termInput = document.getElementById('terminal-input');
+        const COMMANDS = {
+            help: () => `<div class="text-cyanNeon font-semibold">Available Commands:</div>
+<div class="pl-3 text-slate-300"><span class="text-emeraldNeon">whoami</span> — About Tawhid</div>
+<div class="pl-3 text-slate-300"><span class="text-emeraldNeon">skills</span> — Tech stack</div>
+<div class="pl-3 text-slate-300"><span class="text-emeraldNeon">projects</span> — List projects</div>
+<div class="pl-3 text-slate-300"><span class="text-emeraldNeon">socials</span> — Contact info</div>
+<div class="pl-3 text-slate-300"><span class="text-emeraldNeon">clear</span> — Clear screen</div>`,
+            whoami: () => `<span class="text-emeraldNeon">Tawhid (T4WH1D BHAI)</span> — Python CLI Developer, Termux &amp; Kali Linux user, and Digital Content Creator from Bangladesh.`,
+            skills: () => `<span class="text-cyanNeon">Stack:</span> Python | Termux | Kali Linux | Bash/Shell | HTML/CSS/JS | Git/GitHub`,
+            projects: () => `<div class="text-cyanNeon">1.</div> Premium Phishing link checker
+<div class="text-cyanNeon">2.</div> Customised terminal banner
+<div class="text-cyanNeon">3.</div> Content Creator (40M+ views)
+<div class="text-cyanNeon">4.</div> Dynamic Portfolio + 11 Tools`,
+            socials: () => `<div><span class="text-emeraldNeon">Email:</span> contact@tawhid.com</div><div><span class="text-emeraldNeon">GitHub:</span> github.com/tawhid07</div>`
+        };
+        function appendTerm(html) { const div = document.createElement('div'); div.innerHTML = html; termOutput.appendChild(div); termOutput.scrollTop = termOutput.scrollHeight; }
+        function executeCommand(raw) {
+            const cmd = raw.trim().toLowerCase(); if (!cmd) return;
+            appendTerm(`<span class="text-emeraldNeon">tawhid@termux:~$</span> <span class="text-white">${cmd}</span>`);
+            if (cmd === 'clear' || cmd === 'cls') { termOutput.innerHTML = '<div class="text-slate-400">Screen cleared. Type <span class="text-emeraldNeon">help</span> for commands.</div>'; return; }
+            appendTerm(COMMANDS[cmd] ? COMMANDS[cmd]() : `<span class="text-red-400">bash: ${cmd}: command not found.</span> Type <span class="text-emeraldNeon">help</span>.`);
+        }
+        document.getElementById('terminal-form').addEventListener('submit', e => { e.preventDefault(); executeCommand(termInput.value); termInput.value = ''; });
+        window.runQuickCmd = cmd => { executeCommand(cmd); termInput.focus(); };
+
+        // Projects & Modal
+        const projectsGrid = document.getElementById('projects-grid');
+        function renderProjects(filter = 'all') {
+            const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+            projectsGrid.innerHTML = list.map(p => `
+                <article onclick="openProjectModal('${p.id}')" class="cursor-pointer glass rounded-2xl p-6 border border-slate-800 hover:border-cyanNeon/50 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyanNeon/10 text-cyanNeon flex items-center justify-center group-hover:bg-cyanNeon group-hover:text-obsidian transition-colors"><i class="fa-solid ${p.icon} text-lg"></i></div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-emeraldNeon/10 text-emeraldNeon border border-emeraldNeon/30">${p.categoryLabel}</span>
+                        </div>
+                        <h3 class="text-lg font-bold group-hover:text-cyanNeon transition-colors mb-2">${p.title}</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">${p.shortDesc}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+                        ${p.tags.slice(0, 3).map(t => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900/80 text-slate-300">${t}</span>`).join('')}
+                        <span class="ml-auto text-xs font-mono text-cyanNeon flex items-center gap-1">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                    </div>
+                </article>`).join('');
+        }
+        renderProjects('all');
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active', 'bg-cyanNeon', 'text-obsidian'); b.classList.add('bg-cardDark', 'text-slate-300', 'border', 'border-slate-800'); });
+                btn.classList.add('active', 'bg-cyanNeon', 'text-obsidian'); btn.classList.remove('bg-cardDark', 'text-slate-300', 'border', 'border-slate-800');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        const modal = document.getElementById('project-modal');
+        window.openProjectModal = id => {
+            const p = PROJECTS.find(x => x.id === id); if (!p) return;
+            document.getElementById('modal-category').textContent = p.categoryLabel;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-desc').textContent = p.fullDesc;
+            document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-cyanNeon">${t}</span>`).join('');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('modal-link').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+        // Skills & Counters
+        document.getElementById('skills-container').innerHTML = SKILLS.map(s => `
+            <div>
+                <div class="flex justify-between text-sm font-mono mb-2"><span class="text-slate-200">${s.name}</span><span class="text-cyanNeon">${s.level}%</span></div>
+                <div class="skill-track w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                    <div class="skill-bar h-full rounded-full bg-gradient-to-r ${s.color} transition-all duration-1000 ease-out" data-level="${s.level}" style="width: 0%"></div>
+                </div>
+            </div>`).join('');
+
+        new IntersectionObserver((entries, obs) => {
+            if (!entries[0].isIntersecting) return;
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseFloat(el.dataset.target), decimals = parseInt(el.dataset.decimals, 10), suffix = el.dataset.suffix || '';
+                let current = 0; const inc = target / 40;
+                const t = setInterval(() => {
+                    current += inc;
+                    if (current >= target) { el.textContent = target.toFixed(decimals) + suffix; clearInterval(t); }
+                    else el.textContent = current.toFixed(decimals) + suffix;
+                }, 30);
+            });
+            obs.disconnect();
+        }, { threshold: 0.3 }).observe(document.getElementById('stats'));
+
+        new IntersectionObserver((entries, obs) => {
+            if (!entries[0].isIntersecting) return;
+            document.querySelectorAll('.skill-bar').forEach(bar => bar.style.width = bar.dataset.level + '%');
+            obs.disconnect();
+        }, { threshold: 0.25 }).observe(document.getElementById('skills'));
+
+        // Toast & Copy
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden'); toast.classList.add('flex');
+            setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2600);
+        }
+        window.copyText = (text, label) => {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(label || 'Copied!'); } catch (_) { showToast('Could not copy'); }
+            document.body.removeChild(ta);
+        };
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault(); showToast('Message sent! Thank you for reaching out.'); e.target.reset();
+        });
+
+        // Language switcher
+        const translateBtn = document.getElementById('translate-toggle');
+        const translatePopover = document.getElementById('translate-popover');
+        const langListEl = document.getElementById('lang-list');
+        const langSearchEl = document.getElementById('lang-search');
+        const langBadgeEl = document.getElementById('current-lang-badge');
+
+        const LANGUAGES = [
+            { code: 'en', name: 'English', native: 'EN' }, { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+            { code: 'ar', name: 'Arabic', native: 'العربية' }, { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+            { code: 'ur', name: 'Urdu', native: 'اردو' }, { code: 'es', name: 'Spanish', native: 'Español' },
+            { code: 'fr', name: 'French', native: 'Français' }, { code: 'de', name: 'German', native: 'Deutsch' },
+            { code: 'ru', name: 'Russian', native: 'Русский' }, { code: 'ja', name: 'Japanese', native: '日本語' },
+            { code: 'zh-CN', name: 'Chinese', native: '中文' }, { code: 'tr', name: 'Turkish', native: 'Türkçe' },
+            { code: 'pt', name: 'Portuguese', native: 'Português' }, { code: 'id', name: 'Indonesian', native: 'Bahasa' }
+        ];
+        function renderLangList(filter = '') {
+            const q = filter.trim().toLowerCase();
+            const filtered = LANGUAGES.filter(l => l.name.toLowerCase().includes(q) || l.native.toLowerCase().includes(q) || l.code.toLowerCase().includes(q));
+            langListEl.innerHTML = filtered.map(l => `<button type="button" class="lang-item" onclick="setSiteLanguage('${l.code}')"><span>${l.name}</span><span class="text-[11px] font-mono text-slate-400">${l.native}</span></button>`).join('');
+        }
+        renderLangList();
+        langSearchEl.addEventListener('input', (e) => renderLangList(e.target.value));
+        translateBtn.addEventListener('click', (e) => { e.stopPropagation(); translatePopover.classList.toggle('hidden'); });
+        document.addEventListener('click', (e) => { if (!translatePopover.contains(e.target) && !translateBtn.contains(e.target)) translatePopover.classList.add('hidden'); });
+        window.setSiteLanguage = (code) => {
+            langBadgeEl.textContent = code.toUpperCase().split('-')[0];
+            translatePopover.classList.add('hidden');
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
+            else { document.cookie = `googtrans=/en/${code}; path=/`; location.reload(); }
+        };
+
+        // Theme & Mobile Menu
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            sunIcon.classList.toggle('hidden', !isLight); moonIcon.classList.toggle('hidden', isLight);
+        });
+        const mobMenu = document.getElementById('mobile-menu');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => mobMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => mobMenu.classList.add('hidden')));
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let currentId = 'home';
+            sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) currentId = sec.id; });
+            navLinks.forEach(link => {
+                const active = link.getAttribute('href') === `#${currentId}`;
+                link.classList.toggle('text-cyanNeon', active); link.classList.toggle('text-slate-400', !active);
+            });
+        });
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+        }
+    </script>
+                                        <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+                                      </body>
+                                    </html>
