@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tawhid — Developer & Creator</title>
@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <script>
         tailwind.config = {
             theme: {
@@ -28,7 +27,6 @@
             }
         }
     </script>
-
     <style>
         .font-mileast {
             font-family: 'Playfair Display', serif;
@@ -274,614 +272,720 @@
         #home { padding-bottom: 12px !important; gap: 16px !important; }
         #stats { padding-top: 4px !important; padding-bottom: 4px !important; }
         #terminal { padding-top: 16px !important; }
-    </style>
-</head>
-<body class="bg-obsidian text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-cyanNeon/30 selection:text-cyanNeon">
+    
+        #home pre, #home code {
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+            text-indent: 0 !important;
+            overflow-x: hidden !important;
+            white-space: pre-wrap !important;
+            word-break: break-word !important;
+            max-width: 100% !important;
+        }
 
+    </style>
+  </head>
+  <body class="bg-obsidian text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-cyanNeon/30 selection:text-cyanNeon">
     <!-- Shimmer Preloader -->
     <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian overflow-hidden transition-opacity duration-700">
-        <div class="absolute inset-0 loader-grid pointer-events-none"></div>
-        <div class="orb-top absolute -top-20 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-cyan-500/25 blur-3xl pointer-events-none"></div>
-        <div class="orb-bottom absolute -bottom-24 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
-        <canvas id="loader-particles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-        <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 w-full max-w-xs sm:max-w-sm">
-            <div class="w-full text-center text-4xl sm:text-6xl font-mono font-bold tracking-widest pl-[0.1em] shimmer-text mb-3">TAWHID</div>
-            <div class="w-full text-center text-xs sm:text-sm font-mono tracking-[0.35em] pl-[0.35em] text-emeraldNeon/90 shimmer-text mb-6">loading...</div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 overflow-hidden shadow-inner">
-                <div id="loader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-cyanNeon to-emeraldNeon shadow-[0_0_12px_rgba(6,182,212,0.85)] transition-all duration-75 ease-linear"></div>
-            </div>
-            <div class="mt-3 flex items-center justify-between w-full font-mono text-xs">
-                <span class="text-slate-400 tracking-wider">INITIALIZING</span>
-                <span id="loader-percent" class="text-cyanNeon font-bold tabular-nums">0%</span>
-            </div>
+      <div class="absolute inset-0 loader-grid pointer-events-none">
+      </div>
+      <div class="orb-top absolute -top-20 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-cyan-500/25 blur-3xl pointer-events-none">
+      </div>
+      <div class="orb-bottom absolute -bottom-24 left-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-emerald-500/20 blur-3xl pointer-events-none">
+      </div>
+      <canvas id="loader-particles" class="absolute inset-0 w-full h-full pointer-events-none">
+      </canvas>
+      <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 w-full max-w-xs sm:max-w-sm">
+        <div class="w-full text-center text-4xl sm:text-6xl font-mono font-bold tracking-widest pl-[0.1em] shimmer-text mb-3">TAWHID</div>
+        <div class="w-full text-center text-xs sm:text-sm font-mono tracking-[0.35em] pl-[0.35em] text-emeraldNeon/90 shimmer-text mb-6">loading...</div>
+        <div class="w-full h-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 overflow-hidden shadow-inner">
+          <div id="loader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-cyanNeon to-emeraldNeon shadow-[0_0_12px_rgba(6,182,212,0.85)] transition-all duration-75 ease-linear">
+          </div>
         </div>
+        <div class="mt-3 flex items-center justify-between w-full font-mono text-xs">
+          <span class="text-slate-400 tracking-wider">INITIALIZING</span>
+          <span id="loader-percent" class="text-cyanNeon font-bold tabular-nums">0%</span>
+        </div>
+      </div>
     </div>
-
-    <div class="fixed inset-0 -z-10 bg-grid pointer-events-none"></div>
-    <div class="fixed top-20 -left-32 w-96 h-96 bg-cyanNeon/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-    <div class="fixed bottom-20 -right-32 w-96 h-96 bg-emeraldNeon/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
+    <div class="fixed inset-0 -z-10 bg-grid pointer-events-none">
+    </div>
+    <div class="fixed top-20 -left-32 w-96 h-96 bg-cyanNeon/10 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
+    <div class="fixed bottom-20 -right-32 w-96 h-96 bg-emeraldNeon/10 rounded-full blur-3xl pointer-events-none -z-10">
+    </div>
     <!-- Navbar -->
     <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#home" class="font-mileast font-extrabold text-base sm:text-lg tracking-[0.14em]">...</a>
-
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-                <a href="#home" class="nav-link text-cyanNeon transition-colors hover:text-cyanNeon">Home</a>
-                <a href="#tools" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Tools</a>
-                <a href="#terminal" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Terminal</a>
-                <a href="#projects" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Projects</a>
-                <a href="#skills" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Skills</a>
-                <a href="#contact" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Contact</a>
-            </nav>
-
-            <div class="flex items-center gap-2 sm:gap-3 relative">
-                <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/70 border border-slate-800 text-xs font-mono text-emeraldNeon">
-                    <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
-                    <span id="nav-clock">--:--:-- --</span>
-                    <span class="text-slate-500">BST</span>
-                </div>
-
-                <button id="translate-toggle" aria-label="Translate Page" title="Language" class="p-2.5 rounded-xl border border-slate-800 hover:border-emeraldNeon/50 text-emeraldNeon transition-all hover:bg-emeraldNeon/10">
-                    <i class="fa-solid fa-globe"></i>
-                </button>
-                <div id="translate-popover" class="hidden absolute right-0 top-14 w-64 glass rounded-2xl p-3 border border-slate-700/80 shadow-2xl shadow-black/50 z-50">
-                    <div class="text-[11px] font-mono text-slate-400 mb-2 px-1 flex items-center justify-between">
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-language text-cyanNeon"></i> LANGUAGE</span>
-                        <span id="current-lang-badge" class="text-emeraldNeon">EN</span>
-                    </div>
-                    <input id="lang-search" type="text" placeholder="Search language..." class="tool-input w-full mb-2 px-3 py-1.5 rounded-lg bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs text-slate-200 placeholder-slate-500">
-                    <div id="lang-list" class="max-h-60 overflow-y-auto space-y-0.5 pr-1"></div>
-                    <div id="google_translate_element" class="hidden"></div>
-                </div>
-
-                <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-slate-800 hover:border-cyanNeon/50 text-cyanNeon transition-all hover:bg-cyanNeon/10">
-                    <i class="fa-solid fa-sun hidden" id="theme-icon-sun"></i>
-                    <i class="fa-solid fa-moon" id="theme-icon-moon"></i>
-                </button>
-                <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-slate-800 text-slate-300 hover:text-cyanNeon hover:border-cyanNeon/50 transition-all">
-                    <i class="fa-solid fa-bars text-lg"></i>
-                </button>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#home" class="font-mileast font-extrabold text-base sm:text-lg tracking-[0.14em]">...</a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#home" class="nav-link text-cyanNeon transition-colors hover:text-cyanNeon">Home</a>
+          <a href="#tools" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Tools</a>
+          <a href="#terminal" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Terminal</a>
+          <a href="#projects" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Projects</a>
+          <a href="#skills" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Skills</a>
+          <a href="#contact" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2 sm:gap-3 relative">
+          <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/70 border border-slate-800 text-xs font-mono text-emeraldNeon">
+            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse">
+            </span>
+            <span id="nav-clock">--:--:-- --</span>
+            <span class="text-slate-500">BST</span>
+          </div>
+          <button id="translate-toggle" aria-label="Translate Page" title="Language" class="p-2.5 rounded-xl border border-slate-800 hover:border-emeraldNeon/50 text-emeraldNeon transition-all hover:bg-emeraldNeon/10">
+            <i class="fa-solid fa-globe">
+            </i>
+          </button>
+          <div id="translate-popover" class="hidden absolute right-0 top-14 w-64 glass rounded-2xl p-3 border border-slate-700/80 shadow-2xl shadow-black/50 z-50">
+            <div class="text-[11px] font-mono text-slate-400 mb-2 px-1 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-language text-cyanNeon">
+                </i> LANGUAGE</span>
+                <span id="current-lang-badge" class="text-emeraldNeon">EN</span>
+              </div>
+              <input id="lang-search" type="text" placeholder="Search language..." class="tool-input w-full mb-2 px-3 py-1.5 rounded-lg bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs text-slate-200 placeholder-slate-500">
+              <div id="lang-list" class="max-h-60 overflow-y-auto space-y-0.5 pr-1">
+              </div>
+              <div id="google_translate_element" class="hidden">
+              </div>
             </div>
+            <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-slate-800 hover:border-cyanNeon/50 text-cyanNeon transition-all hover:bg-cyanNeon/10">
+              <i class="fa-solid fa-sun hidden" id="theme-icon-sun">
+              </i>
+              <i class="fa-solid fa-moon" id="theme-icon-moon">
+              </i>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-slate-800 text-slate-300 hover:text-cyanNeon hover:border-cyanNeon/50 transition-all">
+              <i class="fa-solid fa-bars text-lg">
+              </i>
+            </button>
+          </div>
         </div>
-
         <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-800/70 px-4 py-4 space-y-2">
-            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-cyanNeon bg-cyanNeon/10">Home</a>
-            <a href="#tools" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Tools</a>
-            <a href="#terminal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Terminal Sandbox</a>
-            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Projects</a>
-            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Skills &amp; Stack</a>
-            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Contact</a>
+          <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-cyanNeon bg-cyanNeon/10">Home</a>
+          <a href="#tools" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Tools</a>
+          <a href="#terminal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Terminal Sandbox</a>
+          <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Projects</a>
+          <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Skills &amp; Stack</a>
+          <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60">Contact</a>
         </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
+      </header>
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Hero -->
         <section id="home" class="pt-12 pb-8 md:pt-20 md:pb-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-            <div class="w-full lg:w-3/5 space-y-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono">
-                    <i class="fa-solid fa-terminal"></i>
-                    <span>SYSTEM ONLINE</span>
-                </div>
-
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
-                    Hi, I'm <span class="hero-name-glow">Tawhid</span>
-                </h1>
-
-                <div class="h-9 flex items-center font-mono text-lg sm:text-xl text-emeraldNeon">
-                    <span class="text-slate-500 mr-2">$</span>
-                    <span id="typed-text"></span>
-                    <span class="cursor-blink text-cyanNeon font-bold ml-1">_</span>
-                </div>
-
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
-                    Python developer building Security &amp; CLI tools (Termux &amp; Kali Linux) | Digital Content &amp; Video Creator since 2019
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="#tools" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                        Open Tools
-                    </a>
-                    <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-semibold text-sm transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        Contact Me
-                    </a>
-                </div>
-
-                <div class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardDark border border-slate-800 text-xs font-mono text-emeraldNeon">
-                    <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
-                    <span id="hero-clock-mobile">--:--:-- --</span>
-                    <span class="text-slate-500">(Bangladesh Time)</span>
-                </div>
+          <div class="w-full lg:w-3/5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono">
+              <i class="fa-solid fa-terminal">
+              </i>
+              <span>SYSTEM ONLINE</span>
             </div>
-
-            <div class="w-full lg:w-2/5 flex justify-center">
-                <div class="relative w-full max-w-sm rounded-2xl glass p-6 border border-cyanNeon/20 shadow-2xl shadow-cyanNeon/5">
-                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-emeraldNeon"></span>
-                        </div>
-                        <span class="font-mono text-xs text-slate-500">tawhid_profile.py</span>
-                    </div>
-                    <div class="font-mono text-xs sm:text-sm leading-relaxed text-slate-300 space-y-0.5 select-all">
-                        <div><span class="text-cyanNeon">class</span> <span class="text-emeraldNeon">Developer</span>:</div>
-                        <div class="pl-4">name = <span class="text-amber-300">"Tawhid"</span></div>
-                        <div class="pl-4">location = <span class="text-amber-300">"Bangladesh"</span></div>
-                        <div class="pl-4">since = <span class="text-purple-400">2019</span></div>
-                        <div class="pl-4">stack = [</div>
-                        <div class="pl-8"><span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Termux"</span>,</div>
-                        <div class="pl-8"><span class="text-amber-300">"Kali Linux"</span>, <span class="text-amber-300">"Bash"</span></div>
-                        <div class="pl-4">]</div>
-                        <div class="pl-4">focus = <span class="text-amber-300">"CLI Security Tools"</span></div>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                        <span class="text-slate-400">STATUS</span>
-                        <span class="text-emeraldNeon flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping"></span>
-                            Available for Collabs
-                        </span>
-                    </div>
-                </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+              Hi, I'm <span class="hero-name-glow">Tawhid</span>
+            </h1>
+            <div class="h-9 flex items-center font-mono text-lg sm:text-xl text-emeraldNeon">
+              <span class="text-slate-500 mr-2">$</span>
+              <span id="typed-text">
+              </span>
+              <span class="cursor-blink text-cyanNeon font-bold ml-1">_</span>
             </div>
+            <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Python developer building Security &amp; CLI tools (Termux &amp; Kali Linux) | Digital Content &amp; Video Creator since 2019
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#tools" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench">
+                </i>
+                Open Tools
+              </a>
+              <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane">
+                </i>
+                Contact Me
+              </a>
+            </div>
+            <div class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardDark border border-slate-800 text-xs font-mono text-emeraldNeon">
+              <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse">
+              </span>
+              <span id="hero-clock-mobile">--:--:-- --</span>
+              <span class="text-slate-500">(Bangladesh Time)</span>
+            </div>
+          </div>
+          <div class="w-full lg:w-2/5 flex justify-center">
+            <div class="relative w-full max-w-sm rounded-2xl glass p-4 sm:p-6 border border-cyanNeon/20 shadow-2xl shadow-cyanNeon/5 overflow-hidden">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500">
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-500">
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-emeraldNeon">
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slate-500">tawhid_profile.py</span>
+              </div>
+              <pre class="font-mono text-[11px] sm:text-sm leading-relaxed text-slate-300 whitespace-pre-wrap break-words text-left w-full !m-0 !p-0 !pl-0 !ml-0"><code class="block w-full !m-0 !p-0 !pl-0 !ml-0"><span class="text-cyanNeon">class</span> <span class="text-emeraldNeon">Developer</span>:
+  name = <span class="text-amber-300">"Tawhid"</span>
+  location = <span class="text-amber-300">"Bangladesh"</span>
+  since = <span class="text-purple-400">2019</span>
+  stack = [
+    <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Termux"</span>,
+    <span class="text-amber-300">"Kali Linux"</span>, <span class="text-amber-300">"Bash"</span>
+  ]
+  focus = <span class="text-amber-300">"CLI Security Tools"</span></code></pre>
+              <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-400">STATUS</span>
+                <span class="text-emeraldNeon flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping">
+                  </span>
+                  Available for Collabs
+                </span>
+              </div>
+            </div>
+          </div>
         </section>
-
         <!-- Stats -->
         <section id="stats" class="py-4 md:py-6">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
-                <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-                    <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="40" data-decimals="0" data-suffix="M+">0</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Views breakdown</div>
-                </div>
-                <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-                    <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="7" data-decimals="0" data-suffix="+">0</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Years Active (Since 2019)</div>
-                </div>
-                <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-                    <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="15" data-decimals="0" data-suffix="+">0</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">CLI &amp; GitHub Scripts</div>
-                </div>
-                <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-                    <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="30" data-decimals="0" data-suffix="+">0</div>
-                    <div class="text-[11px] sm:text-sm text-slate-400 mt-1 leading-snug break-words">handled about 30+ page with successful growth</div>
-                </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="40" data-decimals="0" data-suffix="M+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Views breakdown</div>
             </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="7" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Years Active (Since 2019)</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="15" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">CLI &amp; GitHub Scripts</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="30" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[11px] sm:text-sm text-slate-400 mt-1 leading-snug break-words">handled about 30+ page with successful growth</div>
+            </div>
+          </div>
         </section>
-
         <!-- Tools -->
         <section id="tools" class="py-12 md:py-16">
-            <div class="mb-6">
-                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                    <i class="fa-solid fa-screwdriver-wrench text-cyanNeon text-xl"></i> Tools
-                </h2>
-            </div>
-
-            <div class="flex flex-wrap gap-2 mb-6" id="tool-tabs">
-                <button data-tool="gen" class="tool-tab active px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">Card Generator</button>
-                <button data-tool="bin" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">BIN Checker</button>
-                <button data-tool="luhn" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Card Validator</button>
-                <button data-tool="addr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Fake Address</button>
-                <button data-tool="age" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Age Calculator</button>
-                <button data-tool="pass" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Password Gen</button>
-                <button data-tool="qr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">QR Generator</button>
-                <button data-tool="ip" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">IP &amp; Device</button>
-                <button data-tool="img" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Image Tool</button>
-                <button data-tool="text" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Text &amp; Words</button>
-                <button data-tool="temp" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Temp Mail</button>
-            </div>
-
-            <div class="glass rounded-2xl p-6 sm:p-8 border border-slate-800">
-                <!-- 1. Card Generator -->
-                <div id="tool-gen" class="tool-panel space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
-                        <i class="fa-regular fa-credit-card text-emeraldNeon"></i> Card Generator
-                    </h3>
-                    <div>
-                        <label for="gen-bin" class="block text-xs font-mono text-slate-400 mb-2">BIN</label>
-                        <input id="gen-bin" type="text" inputmode="text" maxlength="16" placeholder="556338" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="gen-month" class="block text-xs font-mono text-slate-400 mb-2">Month</label>
-                            <select id="gen-month" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
-                                <option value="random">Random</option>
-                                <option value="01">01</option><option value="02">02</option><option value="03">03</option>
-                                <option value="04">04</option><option value="05">05</option><option value="06">06</option>
-                                <option value="07">07</option><option value="08">08</option><option value="09">09</option>
-                                <option value="10">10</option><option value="11">11</option><option value="12">12</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="gen-year" class="block text-xs font-mono text-slate-400 mb-2">Year</label>
-                            <select id="gen-year" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
-                                <option value="random">Random</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="gen-cvv" class="block text-xs font-mono text-slate-400 mb-2">CVV</label>
-                            <input id="gen-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="Leave blank to random" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
-                        </div>
-                        <div>
-                            <label for="gen-qty" class="block text-xs font-mono text-slate-400 mb-2">Quantity</label>
-                            <input id="gen-qty" type="number" min="1" max="100" value="10" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button onclick="generateCards()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs sm:text-sm tracking-wider uppercase hover:opacity-90 transition-all">Generate</button>
-                        <button onclick="copyGenerated()" id="gen-copy-btn" class="hidden px-5 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-mono font-semibold text-xs sm:text-sm transition-all items-center gap-2"><i class="fa-regular fa-copy"></i> Copy All</button>
-                    </div>
-                    <div id="gen-result-wrap" class="hidden pt-2">
-                        <label for="gen-output" class="block text-xs font-mono text-slate-400 mb-2">Result</label>
-                        <textarea id="gen-output" readonly rows="8" class="tool-result w-full p-4 rounded-xl bg-obsidian/60 border border-slate-800 outline-none font-mono text-xs sm:text-sm leading-relaxed text-emeraldNeon resize-y"></textarea>
-                    </div>
+          <div class="mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+              <i class="fa-solid fa-screwdriver-wrench text-cyanNeon text-xl">
+              </i> Tools
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6" id="tool-tabs">
+            <button data-tool="gen" class="tool-tab active px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">Card Generator</button>
+            <button data-tool="bin" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">BIN Checker</button>
+            <button data-tool="luhn" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Card Validator</button>
+            <button data-tool="addr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Fake Address</button>
+            <button data-tool="age" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Age Calculator</button>
+            <button data-tool="pass" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Password Gen</button>
+            <button data-tool="qr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">QR Generator</button>
+            <button data-tool="ip" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">IP &amp; Device</button>
+            <button data-tool="img" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Image Tool</button>
+            <button data-tool="text" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Text &amp; Words</button>
+            <button data-tool="temp" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Temp Mail</button>
+          </div>
+          <div class="glass rounded-2xl p-6 sm:p-8 border border-slate-800">
+            <!-- 1. Card Generator -->
+            <div id="tool-gen" class="tool-panel space-y-5">
+              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                <i class="fa-regular fa-credit-card text-emeraldNeon">
+                </i> Card Generator
+              </h3>
+              <div>
+                <label for="gen-bin" class="block text-xs font-mono text-slate-400 mb-2">BIN</label>
+                <input id="gen-bin" type="text" inputmode="text" maxlength="16" placeholder="556338" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="gen-month" class="block text-xs font-mono text-slate-400 mb-2">Month</label>
+                  <select id="gen-month" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                    <option value="random">Random</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
                 </div>
-
-                <!-- 2. BIN Checker -->
-                <div id="tool-bin" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-magnifying-glass text-cyanNeon"></i> BIN Checker</h3>
-                    <div class="flex flex-col sm:flex-row gap-4 items-end">
-                        <div class="w-full sm:w-2/3">
-                            <label for="bin-input" class="block text-xs font-mono text-slate-400 mb-2">Enter First 6–8 Digits (BIN)</label>
-                            <input id="bin-input" type="text" inputmode="numeric" maxlength="8" placeholder="e.g. 42322321" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono transition-colors">
-                        </div>
-                        <button onclick="checkBIN()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Lookup BIN</button>
-                    </div>
-                    <div id="bin-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-2"></div>
+                <div>
+                  <label for="gen-year" class="block text-xs font-mono text-slate-400 mb-2">Year</label>
+                  <select id="gen-year" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                    <option value="random">Random</option>
+                  </select>
                 </div>
-
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="gen-cvv" class="block text-xs font-mono text-slate-400 mb-2">CVV</label>
+                  <input id="gen-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="Leave blank to random" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                </div>
+                <div>
+                  <label for="gen-qty" class="block text-xs font-mono text-slate-400 mb-2">Quantity</label>
+                  <input id="gen-qty" type="number" min="1" max="100" value="10" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="generateCards()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs sm:text-sm tracking-wider uppercase hover:opacity-90 transition-all">Generate</button>
+                <button onclick="copyGenerated()" id="gen-copy-btn" class="hidden px-5 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-mono font-semibold text-xs sm:text-sm transition-all items-center gap-2">
+                  <i class="fa-regular fa-copy">
+                  </i> Copy All</button>
+                </div>
+                <div id="gen-result-wrap" class="hidden pt-2">
+                  <label for="gen-output" class="block text-xs font-mono text-slate-400 mb-2">Result</label>
+                  <textarea id="gen-output" readonly rows="8" class="tool-result w-full p-4 rounded-xl bg-obsidian/60 border border-slate-800 outline-none font-mono text-xs sm:text-sm leading-relaxed text-emeraldNeon resize-y">
+                  </textarea>
+                </div>
+              </div>
+              <!-- 2. BIN Checker -->
+              <div id="tool-bin" class="tool-panel hidden space-y-5">
+                <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                  <i class="fa-solid fa-magnifying-glass text-cyanNeon">
+                  </i> BIN Checker</h3>
+                  <div class="flex flex-col sm:flex-row gap-4 items-end">
+                    <div class="w-full sm:w-2/3">
+                      <label for="bin-input" class="block text-xs font-mono text-slate-400 mb-2">Enter First 6–8 Digits (BIN)</label>
+                      <input id="bin-input" type="text" inputmode="numeric" maxlength="8" placeholder="e.g. 42322321" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono transition-colors">
+                    </div>
+                    <button onclick="checkBIN()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Lookup BIN</button>
+                  </div>
+                  <div id="bin-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-2">
+                  </div>
+                </div>
                 <!-- 3. Card Validator (Bulk + Pipe Supported) -->
                 <div id="tool-luhn" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-shield-halved text-emeraldNeon"></i> Card Validator (Luhn)</h3>
+                  <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                    <i class="fa-solid fa-shield-halved text-emeraldNeon">
+                    </i> Card Validator (Luhn)</h3>
                     <div class="space-y-3">
-                        <label for="luhn-input" class="block text-xs font-mono text-slate-400">Card Number(s) — Single or Bulk (supports <code class="text-cyanNeon">num|mm|yyyy|cvv</code>)</label>
-                        <textarea id="luhn-input" rows="5" placeholder="Paste single or multiple cards here:&#10;4532015112830366|09|2030|123&#10;2583692510284354|09|2038|651" class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs sm:text-sm font-mono leading-relaxed transition-colors resize-y"></textarea>
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="checkLuhn()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Validate</button>
-                            <button onclick="document.getElementById('luhn-input').value='';document.getElementById('luhn-result').classList.add('hidden');" class="px-5 py-3 rounded-xl border border-slate-700 hover:border-red-400 text-slate-300 hover:text-red-400 font-mono text-xs transition-all">Clear</button>
-                        </div>
+                      <label for="luhn-input" class="block text-xs font-mono text-slate-400">Card Number(s) — Single or Bulk (supports <code class="text-cyanNeon">num|mm|yyyy|cvv</code>)</label>
+                      <textarea id="luhn-input" rows="5" placeholder="Paste single or multiple cards here:&#10;4532015112830366|09|2030|123&#10;2583692510284354|09|2038|651" class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-xs sm:text-sm font-mono leading-relaxed transition-colors resize-y">
+                      </textarea>
+                      <div class="flex flex-wrap gap-3">
+                        <button onclick="checkLuhn()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Validate</button>
+                        <button onclick="document.getElementById('luhn-input').value='';document.getElementById('luhn-result').classList.add('hidden');" class="px-5 py-3 rounded-xl border border-slate-700 hover:border-red-400 text-slate-300 hover:text-red-400 font-mono text-xs transition-all">Clear</button>
+                      </div>
                     </div>
-                    <div id="luhn-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-3 max-h-80 overflow-y-auto"></div>
-                </div>
-
-                <!-- 4. Fake Address Generator -->
-                <div id="tool-addr" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-location-dot text-cyanNeon"></i> Fake Address Generator</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                    <div id="luhn-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-3 max-h-80 overflow-y-auto">
+                    </div>
+                  </div>
+                  <!-- 4. Fake Address Generator -->
+                  <div id="tool-addr" class="tool-panel hidden space-y-5">
+                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                      <i class="fa-solid fa-location-dot text-cyanNeon">
+                      </i> Fake Address Generator</h3>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
                         <div>
-                            <label for="addr-country" class="block text-xs font-mono text-slate-400 mb-2">Select Country</label>
-                            <select id="addr-country" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                                <option value="US">United States (USA)</option>
-                                <option value="GB">United Kingdom (UK)</option>
-                                <option value="BD">Bangladesh (BD)</option>
-                                <option value="IN">India (IN)</option>
-                                <option value="CA">Canada (CA)</option>
-                                <option value="AU">Australia (AU)</option>
-                                <option value="DE">Germany (DE)</option>
-                            </select>
+                          <label for="addr-country" class="block text-xs font-mono text-slate-400 mb-2">Select Country</label>
+                          <select id="addr-country" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                            <option value="US">United States (USA)</option>
+                            <option value="GB">United Kingdom (UK)</option>
+                            <option value="BD">Bangladesh (BD)</option>
+                            <option value="IN">India (IN)</option>
+                            <option value="CA">Canada (CA)</option>
+                            <option value="AU">Australia (AU)</option>
+                            <option value="DE">Germany (DE)</option>
+                          </select>
                         </div>
                         <div>
-                            <label for="addr-gender" class="block text-xs font-mono text-slate-400 mb-2">Gender</label>
-                            <select id="addr-gender" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                                <option value="random">Random</option>
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                            </select>
+                          <label for="addr-gender" class="block text-xs font-mono text-slate-400 mb-2">Gender</label>
+                          <select id="addr-gender" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                            <option value="random">Random</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                          </select>
                         </div>
                         <button onclick="generateFakeAddress()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Generate Address</button>
-                    </div>
-                    <div id="addr-result" class="hidden space-y-4">
-                        <div id="addr-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs sm:text-sm"></div>
-                        <button onclick="copyAllAddress()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono font-semibold text-xs transition-colors flex items-center gap-2"><i class="fa-regular fa-copy"></i> Copy Full Profile</button>
-                    </div>
-                </div>
-
-                <!-- 5. Age Calculator -->
-                <div id="tool-age" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-cake-candles text-cyanNeon"></i> Age Calculator</h3>
-                    <div class="flex flex-col sm:flex-row gap-4 items-end">
-                        <div class="w-full sm:w-2/3">
-                            <label for="age-dob" class="block text-xs font-mono text-slate-400 mb-2">Select Date of Birth</label>
-                            <input id="age-dob" type="date" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm transition-colors">
+                      </div>
+                      <div id="addr-result" class="hidden space-y-4">
+                        <div id="addr-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs sm:text-sm">
                         </div>
-                        <button onclick="calcAge()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Calculate Age</button>
-                    </div>
-                    <div id="age-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-sm"></div>
-                </div>
-
-                <!-- 6. Password Generator -->
-                <div id="tool-pass" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-key text-emeraldNeon"></i> Password Generator</h3>
-                    <div class="flex items-center gap-3">
-                        <input id="pass-output" type="text" readonly placeholder="Click Generate..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 font-mono text-sm text-cyanNeon">
-                        <button onclick="copyText(document.getElementById('pass-output').value, 'Password copied!')" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono text-xs transition-colors">Copy</button>
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-xs font-mono text-slate-400 mb-2"><span>Length</span><span id="pass-len-val" class="text-cyanNeon font-bold">16</span></div>
-                        <input id="pass-len" type="range" min="6" max="64" value="16" oninput="document.getElementById('pass-len-val').textContent=this.value" class="custom-slider">
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-slate-300">
-                        <label class="flex items-center gap-2 cursor-pointer"><input id="pass-upper" type="checkbox" checked class="accent-emerald-500"> Uppercase</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input id="pass-lower" type="checkbox" checked class="accent-emerald-500"> Lowercase</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input id="pass-num" type="checkbox" checked class="accent-emerald-500"> Numbers</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input id="pass-sym" type="checkbox" checked class="accent-emerald-500"> Symbols</label>
-                    </div>
-                    <button onclick="generatePassword()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Generate Password</button>
-                </div>
-
-                <!-- 7. QR Generator -->
-                <div id="tool-qr" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-qrcode text-emeraldNeon"></i> QR Code Generator</h3>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <input id="qr-input" type="text" placeholder="Enter URL, text, or phone number..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                        <button onclick="generateQR()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap">Generate QR</button>
-                    </div>
-                    <div id="qr-result" class="hidden flex flex-col items-center gap-4 pt-2">
-                        <img id="qr-img" src="" alt="QR Code" class="rounded-xl border border-slate-700 bg-white p-3 w-52 h-52">
-                        <a id="qr-download" href="#" download="qrcode.png" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian font-mono text-xs transition-colors"><i class="fa-solid fa-download mr-1"></i> Open / Download QR</a>
-                    </div>
-                </div>
-
-                <!-- 8. IP & Device -->
-                <div id="tool-ip" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-network-wired text-cyanNeon"></i> IP Lookup &amp; Device Info</h3>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <input id="ip-search-input" type="text" placeholder="Enter IPv4 (e.g. 36.255.83.184) or leave blank" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                        <button onclick="fetchIPInfo()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap">Lookup IP &amp; Device</button>
-                    </div>
-                    <div id="ip-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-2 leading-relaxed"></div>
-                </div>
-
-                <!-- 9. Image Compressor -->
-                <div id="tool-img" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-regular fa-image text-emeraldNeon"></i> Image Compressor</h3>
-                    <input id="img-file" type="file" accept="image/*" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-xs font-mono">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="img-format" class="block text-xs font-mono text-slate-400 mb-2">Output Format</label>
-                            <select id="img-format" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
-                                <option value="image/webp">.webp</option>
-                                <option value="image/jpeg">.jpg</option>
-                                <option value="image/png">.png</option>
-                            </select>
+                        <button onclick="copyAllAddress()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono font-semibold text-xs transition-colors flex items-center gap-2">
+                          <i class="fa-regular fa-copy">
+                          </i> Copy Full Profile</button>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-xs font-mono text-slate-400 mb-2"><span>Quality</span><span id="img-qual-val" class="text-cyanNeon font-bold">80%</span></div>
-                            <input id="img-quality" type="range" min="10" max="100" value="80" oninput="document.getElementById('img-qual-val').textContent=this.value+'%'" class="custom-slider mt-3">
-                        </div>
-                    </div>
-                    <button onclick="compressImage()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Compress</button>
-                    <div id="img-result" class="hidden tool-result rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs space-y-3"></div>
-                </div>
-
-                <!-- 10. Text & Words -->
-                <div id="tool-text" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-font text-emeraldNeon"></i> Text Case &amp; Word Counter</h3>
-                    <textarea id="txt-input" rows="5" oninput="updateTextStats()" placeholder="Paste or type your text here..." class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm"></textarea>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
-                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div id="st-words" class="text-xl font-bold text-cyanNeon">0</div><div class="text-slate-400">Words</div></div>
-                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div id="st-chars" class="text-xl font-bold text-emeraldNeon">0</div><div class="text-slate-400">Chars</div></div>
-                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div id="st-sents" class="text-xl font-bold text-cyanNeon">0</div><div class="text-slate-400">Sentences</div></div>
-                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div id="st-lines" class="text-xl font-bold text-emeraldNeon">0</div><div class="text-slate-400">Lines</div></div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="transformText('upper')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">UPPERCASE</button>
-                        <button onclick="transformText('lower')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">lowercase</button>
-                        <button onclick="transformText('title')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">Title Case</button>
-                        <button onclick="copyText(document.getElementById('txt-input').value, 'Text copied!')" class="px-4 py-2 rounded-xl border border-slate-700 hover:border-emeraldNeon text-xs font-mono">Copy Text</button>
-                    </div>
-                </div>
-
-                <!-- 11. Temp Mail -->
-                <div id="tool-temp" class="tool-panel hidden space-y-5">
-                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200"><i class="fa-solid fa-envelope-open-text text-cyanNeon"></i> Temp Mail</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="createTempMail()" id="tm-create-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Create New Temp Mail</button>
-                        <button onclick="checkTempInbox()" id="tm-refresh-btn" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-slate-200 font-mono font-semibold text-xs sm:text-sm transition-colors"><i class="fa-solid fa-rotate mr-1"></i> Check Inbox</button>
-                    </div>
-                    <div id="tm-address-box" class="hidden tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-3 font-mono">
-                        <div class="overflow-hidden">
-                            <div class="text-xs text-slate-400">Active Temp Email</div>
-                            <div id="tm-email" class="text-xs sm:text-sm font-semibold text-emeraldNeon break-all"></div>
-                        </div>
-                        <button onclick="copyText(document.getElementById('tm-email').textContent, 'Temp email copied!')" class="px-4 py-2 rounded-lg bg-cyanNeon text-obsidian font-bold text-xs shrink-0">Copy</button>
-                    </div>
-                    <div id="tm-status" class="hidden text-xs font-mono text-slate-400"></div>
-                    <div id="tm-inbox" class="space-y-3"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Terminal -->
-        <section id="terminal" class="pt-4 pb-14 md:pt-8 md:pb-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                        <i class="fa-solid fa-terminal text-cyanNeon text-xl"></i> Interactive Terminal
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-1">Check commands here — <code class="text-emeraldNeon font-mono">help</code>, <code class="text-emeraldNeon font-mono">whoami</code>, <code class="text-emeraldNeon font-mono">skills</code>, <code class="text-emeraldNeon font-mono">projects</code>, <code class="text-emeraldNeon font-mono">socials</code>, <code class="text-emeraldNeon font-mono">clear</code></p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">help</button>
-                    <button onclick="runQuickCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emeraldNeon text-xs font-mono text-emeraldNeon transition-colors">whoami</button>
-                    <button onclick="runQuickCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">projects</button>
-                    <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 text-xs font-mono text-red-400 transition-colors">clear</button>
-                </div>
-            </div>
-
-            <div id="terminal-shell" class="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#05070b]">
-                <div class="px-4 py-3 bg-[#0d111a] border-b border-slate-800 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
-                        <span class="w-3 h-3 rounded-full bg-emeraldNeon/80"></span>
-                    </div>
-                    <div class="text-xs font-mono text-slate-400">guest@t4wh1d-kali:~</div>
-                    <div class="text-xs font-mono text-emeraldNeon">bash</div>
-                </div>
-                <div id="terminal-output" class="p-4 sm:p-6 font-mono text-xs sm:text-sm space-y-2 h-80 overflow-y-auto text-slate-300">
-                    <div class="text-cyanNeon">Welcome to Interactive Shell v2.0</div>
-                    <div class="text-slate-400">Type <span class="text-emeraldNeon">help</span> to see available commands.</div>
-                    <div class="border-b border-slate-800/80 my-2"></div>
-                </div>
-                <form id="terminal-form" class="px-4 sm:px-6 py-3 bg-[#090d14] border-t border-slate-800 flex items-center gap-2">
-                    <span class="font-mono text-xs sm:text-sm text-emeraldNeon whitespace-nowrap">tawhid@termux:~$</span>
-                    <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm text-cyanNeon placeholder-slate-600">
-                </form>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="py-12 md:py-16">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                        <i class="fa-solid fa-folder-open text-cyanNeon text-xl"></i> Projects &amp; Pages
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-1">Click any card for details.</p>
-                </div>
-                <div id="project-filters" class="flex flex-wrap gap-2">
-                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">All</button>
-                    <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Python/CLI</button>
-                    <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Web</button>
-                    <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Content</button>
-                </div>
-            </div>
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" class="py-12 md:py-16">
-            <div class="mb-10">
-                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                    <i class="fa-solid fa-microchip text-cyanNeon text-xl"></i> Skills &amp; Tech Stack
-                </h2>
-                <p class="text-slate-400 text-sm mt-1">Experienced in HTML, CSS, Python &amp; Social Media strategy.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass rounded-2xl p-6 sm:p-8 border border-slate-800" id="skills-container"></div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="py-12 md:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-                <div class="space-y-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                            <i class="fa-solid fa-paper-plane text-cyanNeon text-xl"></i> Get In Touch
-                        </h2>
-                        <p class="text-slate-400 text-sm sm:text-base mt-2">Reach out for Python/CLI tool collabs, web projects, or content ideas.</p>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
-                                <div>
-                                    <div class="text-xs text-slate-400">Email</div>
-                                    <div class="font-mono text-sm text-slate-200">contact@tawhid.com</div>
-                                </div>
+                      </div>
+                      <!-- 5. Age Calculator -->
+                      <div id="tool-age" class="tool-panel hidden space-y-5">
+                        <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                          <i class="fa-solid fa-cake-candles text-cyanNeon">
+                          </i> Age Calculator</h3>
+                          <div class="flex flex-col sm:flex-row gap-4 items-end">
+                            <div class="w-full sm:w-2/3">
+                              <label for="age-dob" class="block text-xs font-mono text-slate-400 mb-2">Select Date of Birth</label>
+                              <input id="age-dob" type="date" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm transition-colors">
                             </div>
-                            <button onclick="copyText('contact@tawhid.com', 'Email copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                            <button onclick="calcAge()" class="w-full sm:w-1/3 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Calculate Age</button>
+                          </div>
+                          <div id="age-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-sm">
+                          </div>
                         </div>
-                        <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-emeraldNeon/40 transition-colors">
+                        <!-- 6. Password Generator -->
+                        <div id="tool-pass" class="tool-panel hidden space-y-5">
+                          <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                            <i class="fa-solid fa-key text-emeraldNeon">
+                            </i> Password Generator</h3>
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center"><i class="fa-brands fa-github"></i></div>
-                                <div>
-                                    <div class="text-xs text-slate-400">GitHub</div>
-                                    <div class="font-mono text-sm text-slate-200">github.com/tawhid07</div>
-                                </div>
+                              <input id="pass-output" type="text" readonly placeholder="Click Generate..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 font-mono text-sm text-cyanNeon">
+                              <button onclick="copyText(document.getElementById('pass-output').value, 'Password copied!')" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian font-mono text-xs transition-colors">Copy</button>
                             </div>
-                            <button onclick="copyText('https://github.com/tawhid07', 'GitHub URL copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
-                        </div>
-                        <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center"><i class="fa-brands fa-facebook"></i></div>
-                                <div>
-                                    <div class="text-xs text-slate-400">Social Media</div>
-                                    <div class="font-mono text-sm text-slate-200">Content Creator | Growth specialist</div>
-                                </div>
-                            </div>
-                            <button onclick="copyText('Content Creator (T4WH1D BHAI)', 'Copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-cyanNeon/40 via-slate-800 to-emeraldNeon/40 shadow-2xl shadow-cyanNeon/10">
-                    <form id="contact-form" class="glass rounded-3xl p-6 sm:p-8 space-y-5">
-                        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
                             <div>
-                                <h3 class="text-lg font-bold text-slate-200">Send a Message</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Usually replies within 24 hours</p>
+                              <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                                <span>Length</span>
+                                <span id="pass-len-val" class="text-cyanNeon font-bold">16</span>
+                              </div>
+                              <input id="pass-len" type="range" min="6" max="64" value="16" oninput="document.getElementById('pass-len-val').textContent=this.value" class="custom-slider">
                             </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10b981] animate-pulse"></span>
-                        </div>
-                        <div>
-                            <label for="c-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
-                            <div class="relative">
-                                <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                                <input id="c-name" type="text" required placeholder="e.g. Rahim" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="c-email" class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
-                            <div class="relative">
-                                <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                                <input id="c-email" type="email" required placeholder="you@example.com" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="c-msg" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
-                            <div class="relative">
-                                <i class="fa-regular fa-comment-dots absolute left-4 top-4 text-slate-500 text-sm"></i>
-                                <textarea id="c-msg" rows="4" required placeholder="Write your message here..." class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon focus:ring-2 focus:ring-emeraldNeon/20 outline-none text-sm transition-all resize-none"></textarea>
-                            </div>
-                        </div>
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-95 hover:shadow-lg hover:shadow-cyanNeon/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i> Send Message
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="border-t border-slate-800/80 py-8 mt-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-            <div>&copy; <span id="year">2026</span> T4WH1D | ALL RIGHTS RESERVED</div>
-            <div class="flex items-center gap-2"><span> Built with ♥️ Artist 🇧🇩</span></div>
-        </div>
-    </footer>
-
-    <!-- Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="glass w-full max-w-lg rounded-2xl border border-cyanNeon/30 p-6 sm:p-8 relative shadow-2xl">
-            <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30 mb-3"></div>
-            <h3 id="modal-title" class="text-2xl font-bold mb-3"></h3>
-            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
-            <div class="mb-6">
-                <div class="text-xs font-mono text-slate-400 mb-2">TECH / PLATFORM</div>
-                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="flex items-center gap-3">
-                <a id="modal-link" href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs font-mono hover:opacity-90 transition-all">Discuss / Request Demo</a>
-                <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldNeon text-obsidian font-semibold text-sm shadow-xl transition-all">
-        <i class="fa-solid fa-circle-check"></i>
-        <span id="toast-msg">Done!</span>
-    </div>
-
-    <script>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-slate-300">
+                              <label class="flex items-center gap-2 cursor-pointer">
+                                <input id="pass-upper" type="checkbox" checked class="accent-emerald-500"> Uppercase</label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                  <input id="pass-lower" type="checkbox" checked class="accent-emerald-500"> Lowercase</label>
+                                  <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="pass-num" type="checkbox" checked class="accent-emerald-500"> Numbers</label>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                      <input id="pass-sym" type="checkbox" checked class="accent-emerald-500"> Symbols</label>
+                                    </div>
+                                    <button onclick="generatePassword()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all">Generate Password</button>
+                                  </div>
+                                  <!-- 7. QR Generator -->
+                                  <div id="tool-qr" class="tool-panel hidden space-y-5">
+                                    <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                      <i class="fa-solid fa-qrcode text-emeraldNeon">
+                                      </i> QR Code Generator</h3>
+                                      <div class="flex flex-col sm:flex-row gap-3">
+                                        <input id="qr-input" type="text" placeholder="Enter URL, text, or phone number..." class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                                        <button onclick="generateQR()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap">Generate QR</button>
+                                      </div>
+                                      <div id="qr-result" class="hidden flex flex-col items-center gap-4 pt-2">
+                                        <img id="qr-img" src="" alt="QR Code" class="rounded-xl border border-slate-700 bg-white p-3 w-52 h-52">
+                                        <a id="qr-download" href="#" download="qrcode.png" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian font-mono text-xs transition-colors">
+                                          <i class="fa-solid fa-download mr-1">
+                                          </i> Open / Download QR</a>
+                                        </div>
+                                      </div>
+                                      <!-- 8. IP & Device (Whoer-Style IP Lookup) -->
+                                        <div id="tool-ip" class="tool-panel hidden space-y-5">
+                                          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                            <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                              <i class="fa-solid fa-network-wired text-cyanNeon shrink-0"></i>
+                                              <span>IP Lookup</span>
+                                            </h3>
+                                            <span id="whoer-score-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-900 border border-slate-700 text-cyanNeon w-fit">
+                                              <i class="fa-solid fa-user-secret"></i> Disguise: --%
+                                            </span>
+                                          </div>
+                                          <div class="flex flex-col sm:flex-row gap-3">
+                                            <input id="ip-search-input" type="text" placeholder="Enter IPv4/IPv6 (leave blank for your own IP)" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
+                                            <button onclick="fetchIPInfo()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap hover:opacity-90 transition-all">Check IP</button>
+                                          </div>
+                                          <div id="ip-result" class="hidden space-y-4 font-mono text-xs sm:text-sm"></div>
+                                        </div>
+                                        <!-- 9. Image Compressor -->
+                                        <div id="tool-img" class="tool-panel hidden space-y-5">
+                                          <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                            <i class="fa-regular fa-image text-emeraldNeon">
+                                            </i> Image Compressor</h3>
+                                            <input id="img-file" type="file" accept="image/*" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-xs font-mono">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                              <div>
+                                                <label for="img-format" class="block text-xs font-mono text-slate-400 mb-2">Output Format</label>
+                                                <select id="img-format" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                                  <option value="image/webp">.webp</option>
+                                                  <option value="image/jpeg">.jpg</option>
+                                                  <option value="image/png">.png</option>
+                                                </select>
+                                              </div>
+                                              <div>
+                                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                                                  <span>Quality</span>
+                                                  <span id="img-qual-val" class="text-cyanNeon font-bold">80%</span>
+                                                </div>
+                                                <input id="img-quality" type="range" min="10" max="100" value="80" oninput="document.getElementById('img-qual-val').textContent=this.value+'%'" class="custom-slider mt-3">
+                                              </div>
+                                            </div>
+                                            <button onclick="compressImage()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Compress</button>
+                                            <div id="img-result" class="hidden tool-result rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs space-y-3">
+                                            </div>
+                                          </div>
+                                          <!-- 10. Text & Words -->
+                                          <div id="tool-text" class="tool-panel hidden space-y-5">
+                                            <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                              <i class="fa-solid fa-font text-emeraldNeon">
+                                              </i> Text Case &amp; Word Counter</h3>
+                                              <textarea id="txt-input" rows="5" oninput="updateTextStats()" placeholder="Paste or type your text here..." class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm">
+                                              </textarea>
+                                              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-words" class="text-xl font-bold text-cyanNeon">0</div>
+                                                  <div class="text-slate-400">Words</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-chars" class="text-xl font-bold text-emeraldNeon">0</div>
+                                                  <div class="text-slate-400">Chars</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-sents" class="text-xl font-bold text-cyanNeon">0</div>
+                                                  <div class="text-slate-400">Sentences</div>
+                                                </div>
+                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                  <div id="st-lines" class="text-xl font-bold text-emeraldNeon">0</div>
+                                                  <div class="text-slate-400">Lines</div>
+                                                </div>
+                                              </div>
+                                              <div class="flex flex-wrap gap-2">
+                                                <button onclick="transformText('upper')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">UPPERCASE</button>
+                                                <button onclick="transformText('lower')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">lowercase</button>
+                                                <button onclick="transformText('title')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">Title Case</button>
+                                                <button onclick="copyText(document.getElementById('txt-input').value, 'Text copied!')" class="px-4 py-2 rounded-xl border border-slate-700 hover:border-emeraldNeon text-xs font-mono">Copy Text</button>
+                                              </div>
+                                            </div>
+                                            <!-- 11. Temp Mail -->
+                                            <div id="tool-temp" class="tool-panel hidden space-y-5">
+                                              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                                <i class="fa-solid fa-envelope-open-text text-cyanNeon">
+                                                </i> Temp Mail</h3>
+                                                <div class="flex flex-wrap gap-3">
+                                                  <button onclick="createTempMail()" id="tm-create-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Create New Temp Mail</button>
+                                                  <button onclick="checkTempInbox()" id="tm-refresh-btn" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-slate-200 font-mono font-semibold text-xs sm:text-sm transition-colors">
+                                                    <i class="fa-solid fa-rotate mr-1">
+                                                    </i> Check Inbox</button>
+                                                  </div>
+                                                  <div id="tm-address-box" class="hidden tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-3 font-mono">
+                                                    <div class="overflow-hidden">
+                                                      <div class="text-xs text-slate-400">Active Temp Email</div>
+                                                      <div id="tm-email" class="text-xs sm:text-sm font-semibold text-emeraldNeon break-all">
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText(document.getElementById('tm-email').textContent, 'Temp email copied!')" class="px-4 py-2 rounded-lg bg-cyanNeon text-obsidian font-bold text-xs shrink-0">Copy</button>
+                                                  </div>
+                                                  <div id="tm-status" class="hidden text-xs font-mono text-slate-400">
+                                                  </div>
+                                                  <div id="tm-inbox" class="space-y-3">
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </section>
+                                            <!-- Terminal -->
+                                            <section id="terminal" class="pt-4 pb-14 md:pt-8 md:pb-16">
+                                              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+                                                <div>
+                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                    <i class="fa-solid fa-terminal text-cyanNeon text-xl">
+                                                    </i> Interactive Terminal
+                                                  </h2>
+                                                  <p class="text-slate-400 text-sm mt-1">Check commands here — <code class="text-emeraldNeon font-mono">help</code>, <code class="text-emeraldNeon font-mono">whoami</code>, <code class="text-emeraldNeon font-mono">skills</code>, <code class="text-emeraldNeon font-mono">projects</code>, <code class="text-emeraldNeon font-mono">socials</code>, <code class="text-emeraldNeon font-mono">clear</code>
+                                                </p>
+                                              </div>
+                                              <div class="flex flex-wrap gap-2">
+                                                <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">help</button>
+                                                <button onclick="runQuickCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emeraldNeon text-xs font-mono text-emeraldNeon transition-colors">whoami</button>
+                                                <button onclick="runQuickCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">projects</button>
+                                                <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 text-xs font-mono text-red-400 transition-colors">clear</button>
+                                              </div>
+                                            </div>
+                                            <div id="terminal-shell" class="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#05070b]">
+                                              <div class="px-4 py-3 bg-[#0d111a] border-b border-slate-800 flex items-center justify-between">
+                                                <div class="flex items-center gap-2">
+                                                  <span class="w-3 h-3 rounded-full bg-red-500/80">
+                                                  </span>
+                                                  <span class="w-3 h-3 rounded-full bg-yellow-500/80">
+                                                  </span>
+                                                  <span class="w-3 h-3 rounded-full bg-emeraldNeon/80">
+                                                  </span>
+                                                </div>
+                                                <div class="text-xs font-mono text-slate-400">guest@t4wh1d-kali:~</div>
+                                                <div class="text-xs font-mono text-emeraldNeon">bash</div>
+                                              </div>
+                                              <div id="terminal-output" class="p-4 sm:p-6 font-mono text-xs sm:text-sm space-y-2 h-80 overflow-y-auto text-slate-300">
+                                                <div class="text-cyanNeon">Welcome to Interactive Shell v2.0</div>
+                                                <div class="text-slate-400">Type <span class="text-emeraldNeon">help</span> to see available commands.</div>
+                                                <div class="border-b border-slate-800/80 my-2">
+                                                </div>
+                                              </div>
+                                              <form id="terminal-form" class="px-4 sm:px-6 py-3 bg-[#090d14] border-t border-slate-800 flex items-center gap-2">
+                                                <span class="font-mono text-xs sm:text-sm text-emeraldNeon whitespace-nowrap">tawhid@termux:~$</span>
+                                                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm text-cyanNeon placeholder-slate-600">
+                                              </form>
+                                            </div>
+                                          </section>
+                                          <!-- Projects -->
+                                          <section id="projects" class="py-12 md:py-16">
+                                            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                                              <div>
+                                                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                  <i class="fa-solid fa-folder-open text-cyanNeon text-xl">
+                                                  </i> Projects &amp; Pages
+                                                </h2>
+                                                <p class="text-slate-400 text-sm mt-1">Click any card for details.</p>
+                                              </div>
+                                              <div id="project-filters" class="flex flex-wrap gap-2">
+                                                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">All</button>
+                                                <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Python/CLI</button>
+                                                <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Web</button>
+                                                <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Content</button>
+                                              </div>
+                                            </div>
+                                            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            </div>
+                                          </section>
+                                          <!-- Skills -->
+                                          <section id="skills" class="py-12 md:py-16">
+                                            <div class="mb-10">
+                                              <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                <i class="fa-solid fa-microchip text-cyanNeon text-xl">
+                                                </i> Skills &amp; Tech Stack
+                                              </h2>
+                                              <p class="text-slate-400 text-sm mt-1">Experienced in HTML, CSS, Python &amp; Social Media strategy.</p>
+                                            </div>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass rounded-2xl p-6 sm:p-8 border border-slate-800" id="skills-container">
+                                            </div>
+                                          </section>
+                                          <!-- Contact -->
+                                          <section id="contact" class="py-12 md:py-16">
+                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                                              <div class="space-y-6">
+                                                <div>
+                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                    <i class="fa-solid fa-paper-plane text-cyanNeon text-xl">
+                                                    </i> Get In Touch
+                                                  </h2>
+                                                  <p class="text-slate-400 text-sm sm:text-base mt-2">Reach out for Python/CLI tool collabs, web projects, or content ideas.</p>
+                                                </div>
+                                                <div class="space-y-3">
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
+                                                        <i class="fa-solid fa-envelope">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">Email</div>
+                                                        <div class="font-mono text-sm text-slate-200">contact@tawhid.com</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('contact@tawhid.com', 'Email copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-emeraldNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center">
+                                                        <i class="fa-brands fa-github">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">GitHub</div>
+                                                        <div class="font-mono text-sm text-slate-200">github.com/tawhid07</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('https://github.com/tawhid07', 'GitHub URL copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
+                                                    <div class="flex items-center gap-3">
+                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
+                                                        <i class="fa-brands fa-facebook">
+                                                        </i>
+                                                      </div>
+                                                      <div>
+                                                        <div class="text-xs text-slate-400">Social Media</div>
+                                                        <div class="font-mono text-sm text-slate-200">Content Creator | Growth specialist</div>
+                                                      </div>
+                                                    </div>
+                                                    <button onclick="copyText('Content Creator (T4WH1D BHAI)', 'Copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-cyanNeon/40 via-slate-800 to-emeraldNeon/40 shadow-2xl shadow-cyanNeon/10">
+                                                <form id="contact-form" class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+                                                  <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                                                    <div>
+                                                      <h3 class="text-lg font-bold text-slate-200">Send a Message</h3>
+                                                      <p class="text-xs text-slate-400 mt-0.5">Usually replies within 24 hours</p>
+                                                    </div>
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10b981] animate-pulse">
+                                                    </span>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                      </i>
+                                                      <input id="c-name" type="text" required placeholder="e.g. Rahim" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
+                                                    </div>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-email" class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                      </i>
+                                                      <input id="c-email" type="email" required placeholder="you@example.com" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
+                                                    </div>
+                                                  </div>
+                                                  <div>
+                                                    <label for="c-msg" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+                                                    <div class="relative">
+                                                      <i class="fa-regular fa-comment-dots absolute left-4 top-4 text-slate-500 text-sm">
+                                                      </i>
+                                                      <textarea id="c-msg" rows="4" required placeholder="Write your message here..." class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon focus:ring-2 focus:ring-emeraldNeon/20 outline-none text-sm transition-all resize-none">
+                                                      </textarea>
+                                                    </div>
+                                                  </div>
+                                                  <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-95 hover:shadow-lg hover:shadow-cyanNeon/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                                    <i class="fa-solid fa-paper-plane">
+                                                    </i> Send Message
+                                                  </button>
+                                                </form>
+                                              </div>
+                                            </div>
+                                          </section>
+                                        </main>
+                                        <footer class="border-t border-slate-800/80 py-8 mt-10">
+                                          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                                            <div>&copy; <span id="year">2026</span> T4WH1D | ALL RIGHTS RESERVED</div>
+                                            <div class="flex items-center gap-2">
+                                              <span> Built with ♥️ Artist 🇧🇩</span>
+                                            </div>
+                                          </div>
+                                        </footer>
+                                        <!-- Modal -->
+                                        <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+                                          <div class="glass w-full max-w-lg rounded-2xl border border-cyanNeon/30 p-6 sm:p-8 relative shadow-2xl">
+                                            <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-colors">
+                                              <i class="fa-solid fa-xmark">
+                                              </i>
+                                            </button>
+                                            <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30 mb-3">
+                                            </div>
+                                            <h3 id="modal-title" class="text-2xl font-bold mb-3">
+                                            </h3>
+                                            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5">
+                                            </p>
+                                            <div class="mb-6">
+                                              <div class="text-xs font-mono text-slate-400 mb-2">TECH / PLATFORM</div>
+                                              <div id="modal-tags" class="flex flex-wrap gap-2">
+                                              </div>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                              <a id="modal-link" href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs font-mono hover:opacity-90 transition-all">Discuss / Request Demo</a>
+                                              <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors">Close</button>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <!-- Toast -->
+                                        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldNeon text-obsidian font-semibold text-sm shadow-xl transition-all">
+                                          <i class="fa-solid fa-circle-check">
+                                          </i>
+                                          <span id="toast-msg">Done!</span>
+                                        </div>
+                                        <script>
         const PROJECTS = [
             {
                 id: 'phish-hunter',
@@ -1236,60 +1340,199 @@
             document.getElementById('qr-result').classList.remove('hidden');
         };
 
-        // IP Lookup
+        // IP Lookup (Whoer-Style + WebRTC + RDAP + Fingerprint + Service Latency)
+        const escHtml = (v) => String(v ?? 'N/A').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+        function kvCard(title, icon, rows) {
+            return `<div class="tool-result rounded-2xl p-4 sm:p-5 bg-obsidian/60 border border-slate-800 space-y-3">
+                <div class="flex items-center gap-2 text-cyanNeon font-bold text-xs uppercase tracking-wider pb-2 border-b border-slate-800">
+                    <i class="fa-solid ${icon}"></i> ${escHtml(title)}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                    ${rows.map(([k, v, cls]) => `<div class="flex justify-between gap-3 border-b border-slate-800/50 pb-1.5">
+                        <span class="text-slate-400 shrink-0">${escHtml(k)}:</span>
+                        <span class="${cls || 'text-slate-200'} text-right break-all">${escHtml(v)}</span>
+                    </div>`).join('')}
+                </div>
+            </div>`;
+        }
+
+        async function detectWebRTCIP() {
+            const PC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+            if (!PC) return 'N/A';
+            return new Promise((resolve) => {
+                let pc;
+                try {
+                    pc = new PC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+                } catch (_) { return resolve('N/A'); }
+                const ips = new Set();
+                const timer = setTimeout(() => {
+                    try { pc.close(); } catch (_) {}
+                    resolve([...ips][0] || 'N/A');
+                }, 1500);
+                try { pc.createDataChannel(''); } catch (_) {}
+                pc.onicecandidate = (e) => {
+                    if (!e || !e.candidate || !e.candidate.candidate) return;
+                    const m = e.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+                    if (m && !m[1].startsWith('127.') && !m[1].startsWith('0.')) ips.add(m[1]);
+                };
+                pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => {
+                    clearTimeout(timer);
+                    try { pc.close(); } catch (_) {}
+                    resolve('N/A');
+                });
+            });
+        }
+
+        function getWebGLInfo() {
+            try {
+                const c = document.createElement('canvas');
+                const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+                if (!gl) return 'N/A';
+                const ext = gl.getExtension('WEBGL_debug_renderer_info');
+                return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+            } catch (_) { return 'N/A'; }
+        }
+
+        function getCanvasHash() {
+            try {
+                const c = document.createElement('canvas');
+                const ctx = c.getContext('2d');
+                ctx.textBaseline = 'top';
+                ctx.font = '14px monospace';
+                ctx.fillText('t4wh1d-fp', 2, 2);
+                const s = c.toDataURL();
+                let h = 0;
+                for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+                return (h >>> 0).toString(16);
+            } catch (_) { return 'N/A'; }
+        }
+
+        async function fetchRdap(ip) {
+            try {
+                const r = await fetch(`https://rdap.arin.net/registry/ip/${encodeURIComponent(ip)}`);
+                if (!r.ok) return null;
+                const d = await r.json();
+                const start = d.startAddress || '', end = d.endAddress || '';
+                const vcard = (d.entities && d.entities[0] && d.entities[0].vcardArray && d.entities[0].vcardArray[1]) || [];
+                const fnItem = vcard.find(x => x[0] === 'fn');
+                const emailItem = vcard.find(x => x[0] === 'email');
+                return {
+                    range: start && end ? `${start} - ${end}` : 'N/A',
+                    owner: (fnItem && fnItem[3]) || d.name || 'N/A',
+                    abuse: (emailItem && emailItem[3]) || 'N/A'
+                };
+            } catch (_) { return null; }
+        }
+
         window.fetchIPInfo = async () => {
             let targetIp = (document.getElementById('ip-search-input').value || '').trim();
-            const out = document.getElementById('ip-result'); out.classList.remove('hidden');
-            out.innerHTML = '<span class="text-cyanNeon">Fetching IPv4 &amp; location details...</span>';
+            const out = document.getElementById('ip-result');
+            const badge = document.getElementById('whoer-score-badge');
+            out.classList.remove('hidden');
+            out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-slate-800 text-cyanNeon">Checking IP, WebRTC, RDAP &amp; browser signals...</div>';
+
             if (!targetIp) {
-                try { const v4Data = await (await fetch('https://api.ipify.org?format=json')).json(); if (v4Data && v4Data.ip) targetIp = v4Data.ip; } catch (_) {}
+                try {
+                    const v4Data = await (await fetch('https://api.ipify.org?format=json')).json();
+                    if (v4Data && v4Data.ip) targetIp = v4Data.ip;
+                } catch (_) {}
             }
-            const device = `<div class="pt-3 mt-3 border-t border-slate-800 space-y-1.5 text-slate-300"><div class="font-bold text-slate-200 mb-1">Device Info</div><div><span class="text-slate-400">Screen:</span> ${window.screen.width} × ${window.screen.height}</div><div class="break-words"><span class="text-slate-400">Browser:</span> ${navigator.userAgent}</div><div><span class="text-slate-400">Kernel Info:</span> ${navigator.platform || 'Unknown'}</div></div>`;
-            const renderData = (d) => {
-                out.innerHTML = `<div class="space-y-1.5">
-                    <div><span class="text-slate-400">IPv4:</span> <span class="text-cyanNeon font-bold">${d.ip}</span></div>
-                    <div><span class="text-slate-400">Country:</span> ${d.country}</div>
-                    <div><span class="text-slate-400">Division:</span> ${d.division}</div>
-                    <div><span class="text-slate-400">District:</span> ${d.district}</div>
-                    <div><span class="text-slate-400">Upazila:</span> ${d.upazila}</div>
-                    <div><span class="text-slate-400">Zip:</span> ${d.zip}</div>
-                    <div><span class="text-slate-400">ISP:</span> <span class="text-emeraldNeon">${d.isp}</span></div>
-                    <div><span class="text-slate-400">Timezone:</span> ${d.tz}</div>
-                    <div><span class="text-slate-400">Longitude:</span> ${d.lon}</div>
-                    <div><span class="text-slate-400">Latitude:</span> ${d.lat}</div>
-                </div>${device}`;
-            };
+
+            let geo = null;
             try {
-                const d = await (await fetch(`https://ipwho.is/${targetIp}`)).json();
-                if (d && d.success) return renderData({
-                    ip: d.ip || targetIp,
-                    country: d.country || 'N/A',
-                    division: d.region || 'N/A',
-                    district: d.city || 'N/A',
-                    upazila: d.city || 'N/A',
-                    zip: d.postal || 'N/A',
-                    isp: (d.connection && d.connection.isp) || d.org || 'N/A',
-                    tz: (d.timezone && d.timezone.id) || 'N/A',
-                    lon: d.longitude ?? 'N/A',
-                    lat: d.latitude ?? 'N/A'
-                });
+                const d = await (await fetch(`https://ipwho.is/${encodeURIComponent(targetIp)}`)).json();
+                if (d && d.success) {
+                    geo = {
+                        ip: d.ip || targetIp,
+                        country: `${d.country || 'N/A'}${d.country_code ? ' (' + d.country_code + ')' : ''}`,
+                        region: d.region || 'N/A',
+                        city: d.city || 'N/A',
+                        zip: d.postal || 'N/A',
+                        isp: (d.connection && d.connection.isp) || d.org || 'N/A',
+                        asn: `${(d.connection && d.connection.org) || 'N/A'}${d.connection && d.connection.asn ? ' · AS' + d.connection.asn : ''}`,
+                        tz: (d.timezone && d.timezone.id) || 'N/A',
+                        lat: d.latitude ?? 'N/A',
+                        lon: d.longitude ?? 'N/A',
+                        proxy: d.security && d.security.proxy ? 'Yes' : 'No',
+                        vpn: d.security && d.security.vpn ? 'Yes' : 'No',
+                        tor: d.security && d.security.tor ? 'Yes' : 'No',
+                        hosting: d.security && d.security.hosting ? 'Found' : 'None'
+                    };
+                }
             } catch (_) {}
-            try {
-                const d = await (await fetch(`https://ipapi.co/${targetIp}/json/`)).json();
-                if (d && d.ip) return renderData({
-                    ip: d.ip,
-                    country: d.country_name || 'N/A',
-                    division: d.region || 'N/A',
-                    district: d.city || 'N/A',
-                    upazila: d.city || 'N/A',
-                    zip: d.postal || 'N/A',
-                    isp: d.org || 'N/A',
-                    tz: d.timezone || 'N/A',
-                    lon: d.longitude ?? 'N/A',
-                    lat: d.latitude ?? 'N/A'
-                });
-            } catch (_) {}
-            out.innerHTML = `<div class="text-red-400">Could not fetch IPv4 location right now.</div>${device}`;
+
+            if (!geo) {
+                try {
+                    const d = await (await fetch(`https://ipapi.co/${encodeURIComponent(targetIp)}/json/`)).json();
+                    if (d && d.ip) {
+                        geo = {
+                            ip: d.ip,
+                            country: `${d.country_name || 'N/A'}${d.country_code ? ' (' + d.country_code + ')' : ''}`,
+                            region: d.region || 'N/A',
+                            city: d.city || 'N/A',
+                            zip: d.postal || 'N/A',
+                            isp: d.org || 'N/A',
+                            asn: d.asn || 'N/A',
+                            tz: d.timezone || 'N/A',
+                            lat: d.latitude ?? 'N/A',
+                            lon: d.longitude ?? 'N/A',
+                            proxy: 'N/A', vpn: 'N/A', tor: 'N/A', hosting: 'N/A'
+                        };
+                    }
+                } catch (_) {}
+            }
+
+            if (!geo) {
+                out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-red-500/40 text-red-400">Could not fetch IP details right now. Check your connection, VPN, or ad-blocker.</div>';
+                return;
+            }
+
+            const [webrtcIp, rdap] = await Promise.all([detectWebRTCIP(), fetchRdap(geo.ip)]);
+            const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'N/A';
+            const tzMatch = geo.tz !== 'N/A' && geo.tz === sysTz;
+            let disguise = 0;
+            if (geo.proxy === 'Yes' || geo.vpn === 'Yes' || geo.hosting === 'Found') disguise += 40;
+            else disguise += 15;
+            if (!tzMatch) disguise += 20;
+            if (webrtcIp !== 'N/A' && webrtcIp !== geo.ip) disguise += 20;
+            badge.innerHTML = `<i class="fa-solid fa-user-secret"></i> Disguise: ${Math.min(100, disguise)}%`;
+
+            const now = new Date();
+            out.innerHTML = [
+                kvCard('Overview & IP Quality', 'fa-shield-halved', [
+                    ['IP Address', geo.ip, 'text-cyanNeon font-bold'],
+                    ['WebRTC', webrtcIp, webrtcIp !== 'N/A' && webrtcIp !== geo.ip ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
+                    ['DNS Leak', 'N/A (Backend needed)', 'text-slate-400'],
+                    ['ISP', geo.isp, 'text-emeraldNeon'],
+                    ['Data Center IP', geo.hosting, geo.hosting === 'Found' ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
+                    ['Proxy / VPN', `${geo.proxy} / ${geo.vpn}`, geo.proxy === 'Yes' || geo.vpn === 'Yes' ? 'text-amber-300 font-bold' : 'text-slate-200'],
+                    ['Tor', geo.tor, geo.tor === 'Yes' ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
+                    ['Timezone Match', tzMatch ? 'Matched' : 'Mismatch', tzMatch ? 'text-emeraldNeon' : 'text-amber-300 font-bold']
+                ]),
+                kvCard('Location & ASN / RDAP', 'fa-location-dot', [
+                    ['Country', geo.country],
+                    ['Region', geo.region],
+                    ['City', geo.city],
+                    ['ZIP', geo.zip],
+                    ['Coordinates', `${geo.lat}, ${geo.lon}`],
+                    ['Autonomous System', geo.asn],
+                    ['IP Range', (rdap && rdap.range) || 'N/A'],
+                    ['Network Owner', (rdap && rdap.owner) || 'N/A'],
+                    ['Abuse Contact', (rdap && rdap.abuse) || 'N/A']
+                ]),
+                kvCard('Time & Browser Fingerprint', 'fa-desktop', [
+                    ['IP Zone', geo.tz],
+                    ['System Zone', sysTz],
+                    ['Local Time', now.toLocaleString()],
+                    ['Language', (navigator.languages || [navigator.language]).join(', ')],
+                    ['Platform', navigator.platform || 'N/A'],
+                    ['Screen', `${window.screen.width} × ${window.screen.height}`],
+                    ['Hardware', `CPU ${navigator.hardwareConcurrency || '?'}, RAM ${navigator.deviceMemory || '?'} GB`],
+                    ['WebGL', getWebGLInfo()],
+                    ['Canvas Hash', getCanvasHash()]
+                ])
+            ].join('');
         };
 
         // Image Compressor
@@ -1579,6 +1822,6 @@
             new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
         }
     </script>
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-</body>
-</html>
+                                        <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+                                      </body>
+                                    </html>
