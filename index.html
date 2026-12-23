@@ -1985,42 +1985,58 @@ END:VCARD`;
             const quietModules = Math.max(4, marginModules);
             const s = size / 440;
 
-            const hasFrame = currentQRFrame !== 'none';
-            const qrCore = size;
-            const pad = hasFrame ? Math.round(18 * s) : Math.round(14 * s);
-            const labelH = hasFrame ? Math.round(44 * s) : 0;
-            const W = qrCore + pad * 2;
-            const H = qrCore + pad * 2 + labelH;
-            const qrX = pad;
-            const qrY = pad;
-            const qrSize = qrCore;
+            let W = Math.round(size + 48 * s);
+            let H = Math.round(size + 48 * s);
+            let qrSize = size;
+            let qrX = (W - qrSize) / 2;
+            let qrY = (H - qrSize) / 2;
+
+            if (currentQRFrame === 'envelope') {
+                W = Math.round(size + 160 * s); H = Math.round(size * 0.78 + 316 * s);
+                qrSize = size * 0.78; qrX = (W - qrSize) / 2; qrY = 76 * s;
+            } else if (currentQRFrame === 'stand' || currentQRFrame === 'monitor' || currentQRFrame === 'badge' || currentQRFrame === 'tablet') {
+                W = Math.round(size + 100 * s); H = Math.round(size + 200 * s);
+                qrSize = size * 0.88; qrX = (W - qrSize) / 2; qrY = 58 * s;
+            } else if (currentQRFrame === 'gift' || currentQRFrame === 'chef') {
+                W = Math.round(size + 120 * s); H = Math.round(size + 260 * s);
+                qrSize = size * 0.82; qrX = (W - qrSize) / 2; qrY = 140 * s;
+            } else if (currentQRFrame === 'laptop') {
+                W = Math.round(size + 180 * s); H = Math.round(size + 260 * s);
+                qrSize = size * 0.76; qrX = (W - qrSize) / 2; qrY = 104 * s;
+            } else if (currentQRFrame === 'cup') {
+                W = Math.round(size + 160 * s); H = Math.round(size + 270 * s);
+                qrSize = size * 0.72; qrX = (W - qrSize) / 2; qrY = 162 * s;
+            } else if (currentQRFrame === 'mug') {
+                W = Math.round(size + 200 * s); H = Math.round(size + 270 * s);
+                qrSize = size * 0.72; qrX = (W - qrSize) / 2 - 22 * s; qrY = 158 * s;
+            } else if (currentQRFrame === 'scooter') {
+                W = Math.round(size + 260 * s); H = Math.round(size + 240 * s);
+                qrSize = size * 0.62; qrX = 72 * s; qrY = 74 * s;
+            } else if (currentQRFrame === 'bag_cup') {
+                W = Math.round(size + 240 * s); H = Math.round(size + 240 * s);
+                qrSize = size * 0.70; qrX = 200 * s; qrY = 112 * s;
+            } else if (currentQRFrame === 'cloche') {
+                W = Math.round(size + 180 * s); H = Math.round(size + 290 * s);
+                qrSize = size * 0.70; qrX = (W - qrSize) / 2; qrY = 154 * s;
+            } else if (currentQRFrame === 'clipboard' || currentQRFrame === 'shopping' || currentQRFrame === 'notebook' || currentQRFrame === 'phone') {
+                W = Math.round(size + 120 * s); H = Math.round(size + 230 * s);
+                qrSize = size * 0.80; qrX = (W - qrSize) / 2; qrY = 96 * s;
+            } else if (currentQRFrame === 'receipt' || currentQRFrame === 'ribbon' || currentQRFrame === 'bubble') {
+                W = Math.round(size + 140 * s); H = Math.round(size + 210 * s);
+                qrSize = size * 0.82; qrX = (W - qrSize) / 2; qrY = 58 * s;
+            } else if (currentQRFrame === 'script' || currentQRFrame === 'tap') {
+                W = Math.round(size + 180 * s); H = Math.round(size + 220 * s);
+                qrSize = size * 0.76; qrX = (W - qrSize) / 2; qrY = 72 * s;
+            }
 
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
-
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            if (hasFrame) {
-                ctx.strokeStyle = eyeColor;
-                ctx.lineWidth = Math.max(4, Math.round(8 * s));
-                ctx.beginPath();
-                ctx.roundRect(6 * s, 6 * s, W - 12 * s, H - 12 * s, Math.round(22 * s));
-                ctx.stroke();
-
-                ctx.fillStyle = eyeColor;
-                ctx.beginPath();
-                ctx.roundRect(6 * s, H - labelH - 6 * s, W - 12 * s, labelH, [0, 0, Math.round(20 * s), Math.round(20 * s)]);
-                ctx.fill();
-
-                ctx.fillStyle = bg;
-                ctx.font = `bold ${Math.max(14, Math.round(26 * s))}px "Plus Jakarta Sans", sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, H - labelH / 2 - 4 * s);
-            }
-
+            const drawQRMatrix = () => {
+            ctx.save();
             const totalCells = n + quietModules * 2;
             const cell = qrSize / totalCells;
             const ox = qrX + quietModules * cell;
@@ -2088,6 +2104,244 @@ END:VCARD`;
                     ctx.fillText(b[1], lx + logoBox / 2, ly + logoBox / 2 + 1);
                 }
             }
+            ctx.restore();
+            };
+
+            ctx.save();
+            ctx.strokeStyle = eyeColor;
+            ctx.fillStyle = eyeColor;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (currentQRFrame === 'envelope') {
+                const envTop = qrY + qrSize - 40 * s;
+                const envL = 46 * s, envR = W - 46 * s, envB = H - 36 * s;
+                ctx.fillStyle = bg; ctx.lineWidth = 10 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 34 * s, qrSize + 60 * s, qrSize + 150 * s, 18 * s); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor;
+                ctx.beginPath(); ctx.moveTo(envL, envTop + 42 * s); ctx.lineTo(qrX - 30 * s, envTop); ctx.lineTo(qrX - 30 * s, envB - 40 * s); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(envR, envTop + 42 * s); ctx.lineTo(qrX + qrSize + 30 * s, envTop); ctx.lineTo(qrX + qrSize + 30 * s, envB - 40 * s); ctx.closePath(); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
+                ctx.beginPath(); ctx.moveTo(envL, envTop + 40 * s); ctx.lineTo(W / 2, envTop + 148 * s); ctx.lineTo(envR, envTop + 40 * s);
+                ctx.lineTo(envR, envB - 28 * s); ctx.quadraticCurveTo(envR, envB, envR - 28 * s, envB); ctx.lineTo(envL + 28 * s, envB);
+                ctx.quadraticCurveTo(envL, envB, envL, envB - 28 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(envL + 8 * s, envB - 10 * s); ctx.lineTo(W / 2, envTop + 115 * s); ctx.lineTo(envR - 8 * s, envB - 10 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.065)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, envB - 60 * s);
+            } else if (currentQRFrame === 'stand' || currentQRFrame === 'monitor') {
+                ctx.lineWidth = 12 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 32 * s, qrSize + 60 * s, qrSize + 56 * s, 20 * s); ctx.stroke();
+                drawQRMatrix();
+                const barY = qrY + qrSize + 54 * s, barH = 82 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, 16 * s); ctx.fill();
+                const bx = qrX + 8 * s, by = barY + 23 * s;
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(bx, by, 44 * s, 36 * s, 7 * s); ctx.fill();
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.moveTo(bx + 17 * s, by + 10 * s); ctx.lineTo(bx + 30 * s, by + 18 * s); ctx.lineTo(bx + 17 * s, by + 26 * s); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2 + 22 * s, barY + barH / 2 + 2 * s);
+            } else if (currentQRFrame === 'gift') {
+                ctx.fillStyle = '#4b5563';
+                ctx.beginPath(); ctx.moveTo(qrX - 58 * s, 66 * s); ctx.lineTo(qrX + qrSize + 58 * s, 66 * s); ctx.lineTo(qrX + qrSize + 36 * s, 90 * s);
+                ctx.lineTo(qrX + qrSize + 58 * s, 114 * s); ctx.lineTo(qrX - 58 * s, 114 * s); ctx.lineTo(qrX - 36 * s, 90 * s); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 108 * s, qrSize + 60 * s, qrSize + 126 * s, 20 * s); ctx.fill(); ctx.stroke();
+                const barY = qrY + qrSize + 24 * s, barH = 78 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(W / 2, 82 * s); ctx.bezierCurveTo(W / 2 - 42 * s, 26 * s, W / 2 - 96 * s, 26 * s, W / 2 - 86 * s, 84 * s); ctx.bezierCurveTo(W / 2 - 76 * s, 132 * s, W / 2 - 26 * s, 124 * s, W / 2, 94 * s); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(W / 2, 82 * s); ctx.bezierCurveTo(W / 2 + 42 * s, 26 * s, W / 2 + 96 * s, 26 * s, W / 2 + 86 * s, 84 * s); ctx.bezierCurveTo(W / 2 + 76 * s, 132 * s, W / 2 + 26 * s, 124 * s, W / 2, 94 * s); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(W / 2 - 18 * s, 60 * s, 36 * s, 52 * s, 10 * s); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
+            } else if (currentQRFrame === 'laptop') {
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.062)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, 48 * s);
+                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, qrY - 22 * s, qrSize + 60 * s, qrSize + 44 * s, 18 * s); ctx.stroke();
+                const baseY = qrY + qrSize + 24 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.moveTo(qrX - 78 * s, baseY); ctx.lineTo(qrX + qrSize + 78 * s, baseY);
+                ctx.quadraticCurveTo(qrX + qrSize + 60 * s, baseY + 34 * s, qrX + qrSize + 24 * s, baseY + 34 * s); ctx.lineTo(qrX - 24 * s, baseY + 34 * s);
+                ctx.quadraticCurveTo(qrX - 60 * s, baseY + 34 * s, qrX - 78 * s, baseY); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.moveTo(46 * s, H - 18 * s); ctx.lineTo(84 * s, baseY + 48 * s); ctx.lineTo(126 * s, baseY + 62 * s); ctx.lineTo(88 * s, H - 8 * s); ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = eyeColor; ctx.lineWidth = 9 * s;
+                ctx.beginPath(); ctx.moveTo(118 * s, baseY + 72 * s); ctx.lineTo(W / 2 - 42 * s, baseY + 60 * s); ctx.quadraticCurveTo(W / 2 + 28 * s, baseY + 48 * s, W / 2 + 120 * s, baseY + 56 * s);
+                ctx.quadraticCurveTo(W / 2 + 132 * s, baseY + 76 * s, W / 2 + 34 * s, baseY + 114 * s); ctx.lineTo(110 * s, baseY + 110 * s); ctx.stroke();
+                drawQRMatrix();
+            } else if (currentQRFrame === 'cup') {
+                ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 18 * s;
+                ctx.beginPath(); ctx.moveTo(qrX + qrSize * 0.25, 130 * s); ctx.lineTo(qrX + qrSize * 0.16, 48 * s); ctx.lineTo(qrX - 18 * s, 36 * s); ctx.stroke();
+                const cupTop = 100 * s, cupBot = H - 36 * s;
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
+                ctx.beginPath(); ctx.moveTo(52 * s, cupTop); ctx.lineTo(W - 52 * s, cupTop); ctx.lineTo(W - 78 * s, cupBot - 24 * s);
+                ctx.quadraticCurveTo(W - 82 * s, cupBot, W - 106 * s, cupBot); ctx.lineTo(106 * s, cupBot); ctx.quadraticCurveTo(82 * s, cupBot, 78 * s, cupBot - 24 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor;
+                ctx.beginPath(); ctx.moveTo(64 * s, cupTop + 44 * s); ctx.lineTo(W - 64 * s, cupTop + 44 * s); ctx.lineTo(W - 86 * s, cupBot - 20 * s);
+                ctx.quadraticCurveTo(W - 88 * s, cupBot - 8 * s, W - 104 * s, cupBot - 8 * s); ctx.lineTo(104 * s, cupBot - 8 * s); ctx.quadraticCurveTo(88 * s, cupBot - 8 * s, 86 * s, cupBot - 20 * s); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 18 * s, qrY - 18 * s, qrSize + 36 * s, qrSize + 36 * s, 12 * s); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, cupBot - 44 * s);
+            } else if (currentQRFrame === 'mug') {
+                ctx.strokeStyle = eyeColor; ctx.lineWidth = 10 * s;
+                const sx = qrX + qrSize / 2;
+                [-54, 0, 54].forEach(dx => {
+                    ctx.beginPath(); ctx.moveTo((sx + dx * s), 92 * s); ctx.quadraticCurveTo(sx + (dx - 16) * s, 68 * s, sx + dx * s, 44 * s); ctx.quadraticCurveTo(sx + (dx + 16) * s, 20 * s, sx + dx * s, 14 * s); ctx.stroke();
+                });
+                const cx = qrX - 38 * s, cy = 126 * s, cw = qrSize + 76 * s, ch = qrSize + 72 * s;
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, [12 * s, 12 * s, 64 * s, 64 * s]); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.arc(cx + cw - 4 * s, cy + ch * 0.42, 48 * s, -Math.PI * 0.48, Math.PI * 0.48); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(cx - 28 * s, cy + ch + 10 * s, cw + 56 * s, 28 * s, 14 * s); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.062)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2 - 22 * s, H - 36 * s);
+            } else if (currentQRFrame === 'scooter') {
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 24 * s, 48 * s, qrSize + 48 * s, qrSize + 108 * s, 16 * s); ctx.fill(); ctx.stroke();
+                const barY = qrY + qrSize + 20 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 24 * s, barY, qrSize + 48 * s, 62 * s, [0, 0, 14 * s, 14 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(qrSize * 0.13)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, qrX + qrSize / 2, barY + 31 * s);
+                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(qrX + qrSize + 18 * s, qrY + qrSize + 10 * s, 118 * s, 40 * s, 16 * s); ctx.fill();
+                ctx.strokeStyle = eyeColor; ctx.lineWidth = 18 * s;
+                ctx.beginPath(); ctx.moveTo(qrX + qrSize + 128 * s, qrY + qrSize + 60 * s); ctx.lineTo(qrX + qrSize + 106 * s, qrY + qrSize - 42 * s); ctx.lineTo(qrX + qrSize + 68 * s, qrY + qrSize - 42 * s); ctx.stroke();
+                ctx.fillStyle = eyeColor;
+                ctx.beginPath(); ctx.arc(qrX + qrSize - 10 * s, H - 56 * s, 44 * s, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(W - 92 * s, H - 56 * s, 44 * s, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = bg;
+                ctx.beginPath(); ctx.arc(qrX + qrSize - 10 * s, H - 56 * s, 18 * s, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(W - 92 * s, H - 56 * s, 18 * s, 0, Math.PI * 2); ctx.fill();
+            } else if (currentQRFrame === 'chef') {
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
+                ctx.beginPath(); ctx.arc(W / 2 - 48 * s, 68 * s, 42 * s, Math.PI * 0.7, Math.PI * 1.9);
+                ctx.arc(W / 2, 46 * s, 48 * s, Math.PI * 1.05, Math.PI * 1.95);
+                ctx.arc(W / 2 + 48 * s, 68 * s, 42 * s, Math.PI * 1.1, Math.PI * 0.3);
+                ctx.lineTo(W / 2 + 56 * s, 118 * s); ctx.lineTo(W / 2 - 56 * s, 118 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 116 * s, qrSize + 60 * s, qrSize + 126 * s, 20 * s); ctx.fill(); ctx.stroke();
+                const barY = qrY + qrSize + 24 * s, barH = 74 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
+            } else if (currentQRFrame === 'ribbon') {
+                ctx.fillStyle = '#4b5563';
+                const barY = qrY + qrSize + 36 * s, barH = 82 * s;
+                ctx.beginPath(); ctx.moveTo(qrX - 74 * s, barY + 12 * s); ctx.lineTo(qrX - 24 * s, barY + 12 * s); ctx.lineTo(qrX - 24 * s, barY + barH - 8 * s);
+                ctx.lineTo(qrX - 74 * s, barY + barH - 8 * s); ctx.lineTo(qrX - 50 * s, barY + barH / 2 + 2 * s); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(qrX + qrSize + 74 * s, barY + 12 * s); ctx.lineTo(qrX + qrSize + 24 * s, barY + 12 * s); ctx.lineTo(qrX + qrSize + 24 * s, barY + barH - 8 * s);
+                ctx.lineTo(qrX + qrSize + 74 * s, barY + barH - 8 * s); ctx.lineTo(qrX + qrSize + 50 * s, barY + barH / 2 + 2 * s); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 32 * s, qrSize + 60 * s, qrSize + 62 * s, 18 * s); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 42 * s, barY, qrSize + 84 * s, barH, 16 * s); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
+            } else if (currentQRFrame === 'bag_cup') {
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 10 * s;
+                ctx.beginPath(); ctx.roundRect(56 * s, 120 * s, 118 * s, 280 * s, 14 * s); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.fillRect(56 * s, 200 * s, 118 * s, 70 * s);
+                ctx.beginPath(); ctx.roundRect(46 * s, 102 * s, 138 * s, 24 * s, 8 * s); ctx.fill();
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 60 * s, qrSize + 56 * s, qrSize + 150 * s, 18 * s); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 60 * s, qrSize + 56 * s, 44 * s, [14 * s, 14 * s, 0, 0]); ctx.fill();
+                const barY = qrY + qrSize + 24 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 28 * s, barY, qrSize + 56 * s, 78 * s, [0, 0, 14 * s, 14 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.056)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, qrX + qrSize / 2, barY + 39 * s);
+            } else if (currentQRFrame === 'cloche') {
+                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.arc(W / 2, 48 * s, 24 * s, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = eyeColor;
+                ctx.beginPath(); ctx.arc(W / 2, 168 * s, qrSize * 0.56, Math.PI, 0); ctx.closePath(); ctx.fill();
+                const trayY = qrY + qrSize + 30 * s;
+                ctx.beginPath(); ctx.roundRect(52 * s, trayY, W - 104 * s, 112 * s, 32 * s); ctx.fill();
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 22 * s, qrY - 22 * s, qrSize + 44 * s, qrSize + 44 * s, 14 * s); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, trayY + 56 * s);
+            } else if (currentQRFrame === 'clipboard') {
+                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 56 * s, qrSize + 60 * s, qrSize + 150 * s, 20 * s); ctx.stroke();
+                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(W / 2 - 64 * s, 24 * s, 128 * s, 54 * s, 16 * s); ctx.fill();
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(W / 2, 40 * s, 12 * s, 0, Math.PI * 2); ctx.fill();
+                const barY = qrY + qrSize + 28 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 18 * s, 18 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
+            } else if (currentQRFrame === 'shopping') {
+                ctx.lineWidth = 14 * s; ctx.beginPath(); ctx.roundRect(W / 2 - 58 * s, 22 * s, 116 * s, 54 * s, 18 * s); ctx.stroke();
+                ctx.fillStyle = bg; ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 68 * s, qrSize + 60 * s, qrSize + 138 * s, 22 * s); ctx.fill(); ctx.stroke();
+                const barY = qrY + qrSize + 28 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 18 * s, 18 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
+            } else if (currentQRFrame === 'notebook') {
+                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
+                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 58 * s, qrSize + 60 * s, qrSize + 148 * s, 18 * s); ctx.fill(); ctx.stroke();
+                for (let i = 0; i < 4; i++) {
+                    const ry = 104 * s + i * 94 * s;
+                    ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(qrX - 58 * s, ry, 52 * s, 22 * s, 10 * s); ctx.fill();
+                }
+                const barY = qrY + qrSize + 28 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 16 * s, 16 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
+            } else if (currentQRFrame === 'receipt') {
+                const l = qrX - 30 * s, r = qrX + qrSize + 30 * s, t = 34 * s, b = H - 34 * s;
+                ctx.lineWidth = 10 * s; ctx.beginPath(); ctx.moveTo(l, t); ctx.lineTo(r, t); ctx.lineTo(r, b - 24 * s);
+                const teeth = 8, tw = (r - l) / teeth;
+                for (let i = teeth - 1; i >= 0; i--) {
+                    ctx.lineTo(l + (i + 0.5) * tw, b); ctx.lineTo(l + i * tw, b - 24 * s);
+                }
+                ctx.closePath(); ctx.stroke();
+                drawQRMatrix();
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 48 * s);
+            } else if (currentQRFrame === 'phone') {
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 38 * s, 26 * s, qrSize + 76 * s, qrSize + 190 * s, 32 * s); ctx.fill();
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 18 * s, 82 * s, qrSize + 36 * s, qrSize + 76 * s, 12 * s); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(W / 2 - 28 * s, 48 * s, 56 * s, 10 * s, 5 * s); ctx.fill();
+                ctx.beginPath(); ctx.arc(W / 2, H - 52 * s, 22 * s, 0, Math.PI * 2); ctx.strokeStyle = bg; ctx.lineWidth = 4 * s; ctx.stroke();
+                drawQRMatrix();
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.056)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 42 * s);
+            } else if (currentQRFrame === 'script') {
+                drawQRMatrix();
+                ctx.strokeStyle = eyeColor; ctx.lineWidth = 7 * s;
+                ctx.beginPath(); ctx.moveTo(qrX - 38 * s, qrY + qrSize + 42 * s); ctx.quadraticCurveTo(qrX - 68 * s, qrY + qrSize - 10 * s, qrX - 14 * s, qrY + qrSize - 38 * s); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(qrX - 28 * s, qrY + qrSize - 42 * s); ctx.lineTo(qrX - 12 * s, qrY + qrSize - 38 * s); ctx.lineTo(qrX - 18 * s, qrY + qrSize - 22 * s); ctx.stroke();
+                ctx.fillStyle = eyeColor; ctx.font = `italic bold ${Math.round(W * 0.088)}px "Playfair Display", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 68 * s);
+            } else if (currentQRFrame === 'bubble') {
+                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 32 * s, qrSize + 56 * s, qrSize + 54 * s, 18 * s); ctx.stroke();
+                const barY = qrY + qrSize + 54 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, barY, qrSize + 56 * s, 76 * s, 16 * s); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(W / 2 - 20 * s, barY + 2 * s); ctx.lineTo(W / 2, barY - 26 * s); ctx.lineTo(W / 2 + 20 * s, barY + 2 * s); ctx.closePath(); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + 38 * s);
+            } else if (currentQRFrame === 'tap') {
+                ctx.lineWidth = 10 * s; ctx.beginPath(); ctx.roundRect(qrX - 24 * s, qrY - 24 * s, qrSize + 48 * s, qrSize + 100 * s, 16 * s); ctx.stroke();
+                drawQRMatrix();
+                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.060)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('👉 ' + frameLabel, W / 2, qrY + qrSize + 42 * s);
+            } else if (currentQRFrame === 'tablet' || currentQRFrame === 'badge') {
+                ctx.lineWidth = 8 * s;
+                [[20, 90, 56, 62], [16, 150, 52, 122], [W/s - 56, 90, W/s - 20, 62], [W/s - 52, 160, W/s - 16, 132]].forEach(([x1, y1, x2, y2]) => {
+                    ctx.beginPath(); ctx.moveTo(x1 * s, y1 * s); ctx.lineTo(x2 * s, y2 * s); ctx.stroke();
+                });
+                ctx.fillStyle = bg; ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 36 * s, qrSize + 60 * s, qrSize + 132 * s, 20 * s); ctx.fill(); ctx.stroke();
+                const barY = qrY + qrSize + 30 * s, barH = 82 * s;
+                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
+                drawQRMatrix();
+                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
+            } else {
+                drawQRMatrix();
+            }
+
+            ctx.restore();
 
             const dl = document.getElementById('qr-download');
             const dataUrl = canvas.toDataURL('image/png');
