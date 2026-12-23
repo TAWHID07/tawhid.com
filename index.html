@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -940,8 +941,8 @@
                                     </div>
 
                                     <div id="qr-result" class="hidden flex flex-col items-center gap-3 pt-2 w-full max-w-full overflow-hidden">
-                                      <div class="w-full max-w-[280px] rounded-2xl border border-slate-700 bg-white p-2 shadow-lg overflow-hidden flex items-center justify-center">
-                                        <canvas id="qr-canvas" class="w-full h-auto max-w-full block rounded-xl"></canvas>
+                                      <div class="w-full max-w-[210px] rounded-2xl border border-slate-700 bg-white p-1.5 shadow-lg overflow-hidden flex items-center justify-center">
+                                        <canvas id="qr-canvas" class="w-full max-h-[240px] h-auto object-contain block rounded-xl"></canvas>
                                       </div>
                                       <div class="flex flex-wrap gap-2">
                                         <a id="qr-download" href="#" download="qrcode.png" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian font-mono text-xs transition-colors">
@@ -951,12 +952,12 @@
                                       </div>
                                     </div>
                                   </div>
-                                      <!-- 8. IP & Device (Whoer-Style IP Lookup) -->
+                                      <!-- 8. IP & Device (Whoer-Style IP Lookup + Exact GPS) -->
                                         <div id="tool-ip" class="tool-panel hidden space-y-5">
                                           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                             <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
                                               <i class="fa-solid fa-network-wired text-cyanNeon shrink-0"></i>
-                                              <span>IP Lookup</span>
+                                              <span>IP &amp; Exact Location Lookup</span>
                                             </h3>
                                             <span id="whoer-score-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-900 border border-slate-700 text-cyanNeon w-fit">
                                               <i class="fa-solid fa-user-secret"></i> Disguise: --%
@@ -964,8 +965,12 @@
                                           </div>
                                           <div class="flex flex-col sm:flex-row gap-3">
                                             <input id="ip-search-input" type="text" placeholder="Enter IPv4/IPv6 (leave blank for your own IP)" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                                            <button onclick="fetchIPInfo()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap hover:opacity-90 transition-all">Check IP</button>
+                                            <button type="button" onclick="fetchIPInfo()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm whitespace-nowrap hover:opacity-90 transition-all">Check IP</button>
+                                            <button type="button" onclick="requestExactGPS(true)" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian border border-cyanNeon/40 text-cyanNeon font-mono font-bold text-sm whitespace-nowrap transition-all flex items-center justify-center gap-2">
+                                              <i class="fa-solid fa-location-crosshairs"></i> Exact GPS
+                                            </button>
                                           </div>
+                                          <div id="gps-result" class="hidden space-y-3 font-mono text-xs sm:text-sm"></div>
                                           <div id="ip-result" class="hidden space-y-4 font-mono text-xs sm:text-sm"></div>
                                         </div>
                                         <!-- 9. Image Resizer & Compressor -->
@@ -1943,14 +1948,32 @@ END:VCARD`;
             ctx.restore();
         }
 
-        function renderStylizedQR(matrixImg, size) {
-            const tmp = document.createElement('canvas');
-            const n = 41;
-            tmp.width = n; tmp.height = n;
-            const tctx = tmp.getContext('2d');
-            tctx.drawImage(matrixImg, 0, 0, n, n);
-            const data = tctx.getImageData(0, 0, n, n).data;
+        function buildQRMatrix(payload, eccLevel) {
+            if (typeof qrcode !== 'undefined') {
+                const typeNumber = 0; // auto-fit
+                const qr = qrcode(typeNumber, eccLevel || 'M');
+                qr.addData(payload);
+                qr.make();
+                const count = qr.getModuleCount();
+                const matrix = [];
+                for (let r = 0; r < count; r++) {
+                    const row = [];
+                    for (let c = 0; c < count; c++) {
+                        row.push(qr.isDark(r, c) ? 1 : 0);
+                    }
+                    matrix.push(row);
+                }
+                return matrix;
+            }
+            return null;
+        }
 
+        function isFinderCell(r, c, n) {
+            return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+        }
+
+        function renderStylizedQRFromMatrix(matrix, size) {
+            const n = matrix.length;
             const canvas = document.getElementById('qr-canvas');
             const fg = document.getElementById('qr-fg').value || '#07090e';
             const bg = document.getElementById('qr-bg').value || '#ffffff';
@@ -1958,361 +1981,129 @@ END:VCARD`;
             const borderStyle = document.getElementById('qr-eye-border').value;
             const centerStyle = document.getElementById('qr-eye-center').value;
             const frameLabel = (document.getElementById('qr-frame-label').value || 'SCAN ME').trim();
+            const marginModules = parseInt(document.getElementById('qr-margin').value, 10) || 4;
+            const quietModules = Math.max(4, marginModules);
             const s = size / 440;
 
-            let W = Math.round(size + 48 * s);
-            let H = Math.round(size + 48 * s);
-            let qrSize = size;
-            let qrX = (W - qrSize) / 2;
-            let qrY = (H - qrSize) / 2;
-
-            if (currentQRFrame === 'envelope') {
-                W = Math.round(size + 160 * s); H = Math.round(size + 260 * s);
-                qrSize = size * 0.78; qrX = (W - qrSize) / 2; qrY = 76 * s;
-            } else if (currentQRFrame === 'stand' || currentQRFrame === 'monitor' || currentQRFrame === 'badge' || currentQRFrame === 'tablet') {
-                W = Math.round(size + 100 * s); H = Math.round(size + 200 * s);
-                qrSize = size * 0.88; qrX = (W - qrSize) / 2; qrY = 58 * s;
-            } else if (currentQRFrame === 'gift' || currentQRFrame === 'chef') {
-                W = Math.round(size + 120 * s); H = Math.round(size + 260 * s);
-                qrSize = size * 0.82; qrX = (W - qrSize) / 2; qrY = 140 * s;
-            } else if (currentQRFrame === 'laptop') {
-                W = Math.round(size + 180 * s); H = Math.round(size + 260 * s);
-                qrSize = size * 0.76; qrX = (W - qrSize) / 2; qrY = 104 * s;
-            } else if (currentQRFrame === 'cup') {
-                W = Math.round(size + 160 * s); H = Math.round(size + 270 * s);
-                qrSize = size * 0.72; qrX = (W - qrSize) / 2; qrY = 162 * s;
-            } else if (currentQRFrame === 'mug') {
-                W = Math.round(size + 200 * s); H = Math.round(size + 270 * s);
-                qrSize = size * 0.72; qrX = (W - qrSize) / 2 - 22 * s; qrY = 158 * s;
-            } else if (currentQRFrame === 'scooter') {
-                W = Math.round(size + 260 * s); H = Math.round(size + 240 * s);
-                qrSize = size * 0.62; qrX = 72 * s; qrY = 74 * s;
-            } else if (currentQRFrame === 'bag_cup') {
-                W = Math.round(size + 240 * s); H = Math.round(size + 240 * s);
-                qrSize = size * 0.70; qrX = 200 * s; qrY = 112 * s;
-            } else if (currentQRFrame === 'cloche') {
-                W = Math.round(size + 180 * s); H = Math.round(size + 290 * s);
-                qrSize = size * 0.70; qrX = (W - qrSize) / 2; qrY = 154 * s;
-            } else if (currentQRFrame === 'clipboard' || currentQRFrame === 'shopping' || currentQRFrame === 'notebook' || currentQRFrame === 'phone') {
-                W = Math.round(size + 120 * s); H = Math.round(size + 230 * s);
-                qrSize = size * 0.80; qrX = (W - qrSize) / 2; qrY = 96 * s;
-            } else if (currentQRFrame === 'receipt' || currentQRFrame === 'ribbon' || currentQRFrame === 'bubble') {
-                W = Math.round(size + 140 * s); H = Math.round(size + 210 * s);
-                qrSize = size * 0.82; qrX = (W - qrSize) / 2; qrY = 58 * s;
-            } else if (currentQRFrame === 'script' || currentQRFrame === 'tap') {
-                W = Math.round(size + 180 * s); H = Math.round(size + 220 * s);
-                qrSize = size * 0.76; qrX = (W - qrSize) / 2; qrY = 72 * s;
-            }
+            const hasFrame = currentQRFrame !== 'none';
+            const qrCore = size;
+            const pad = hasFrame ? Math.round(18 * s) : Math.round(14 * s);
+            const labelH = hasFrame ? Math.round(44 * s) : 0;
+            const W = qrCore + pad * 2;
+            const H = qrCore + pad * 2 + labelH;
+            const qrX = pad;
+            const qrY = pad;
+            const qrSize = qrCore;
 
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            const drawQRMatrix = () => {
-                const cell = qrSize / n;
-                const isEye = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
-                ctx.fillStyle = fg;
-                for (let r = 0; r < n; r++) {
-                    for (let c = 0; c < n; c++) {
-                        if (isEye(r, c)) continue;
-                        const idx = (r * n + c) * 4;
-                        if (data[idx] < 135) {
-                            const x = qrX + c * cell;
-                            const y = qrY + r * cell;
-                            if (currentQRModule === 'dots') {
-                                ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, cell * 0.42, 0, Math.PI * 2); ctx.fill();
-                            } else if (currentQRModule === 'rounded') {
-                                ctx.beginPath(); ctx.roundRect(x + cell * 0.06, y + cell * 0.06, cell * 0.88, cell * 0.88, cell * 0.35); ctx.fill();
-                            } else if (currentQRModule === 'bars') {
-                                ctx.fillRect(x + cell * 0.05, y + cell * 0.25, cell * 0.9, cell * 0.5);
-                            } else if (currentQRModule === 'vertical') {
-                                ctx.fillRect(x + cell * 0.25, y + cell * 0.05, cell * 0.5, cell * 0.9);
-                            } else if (currentQRModule === 'diamond') {
-                                drawDiamond(ctx, x + cell / 2, y + cell / 2, cell * 0.48);
-                            } else if (currentQRModule === 'hearts') {
-                                drawHeart(ctx, x + cell / 2, y + cell / 2, cell * 0.46);
-                            } else if (currentQRModule === 'stars') {
-                                drawStar(ctx, x + cell / 2, y + cell / 2, cell * 0.5, 5);
-                            } else if (currentQRModule === 'cross') {
-                                drawCross(ctx, x + cell / 2, y + cell / 2, cell * 0.45);
-                            } else if (currentQRModule === 'fluid') {
-                                ctx.beginPath(); ctx.roundRect(x - 0.3, y - 0.3, cell + 0.6, cell + 0.6, cell * 0.38); ctx.fill();
-                            } else {
-                                ctx.fillRect(x, y, cell + 0.4, cell + 0.4);
-                            }
-                        }
-                    }
-                }
-                const eyeSize = cell * 7;
-                drawEye(ctx, qrX, qrY, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
-                drawEye(ctx, qrX + (n - 7) * cell, qrY, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
-                drawEye(ctx, qrX, qrY + (n - 7) * cell, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
+            if (hasFrame) {
+                ctx.strokeStyle = eyeColor;
+                ctx.lineWidth = Math.max(4, Math.round(8 * s));
+                ctx.beginPath();
+                ctx.roundRect(6 * s, 6 * s, W - 12 * s, H - 12 * s, Math.round(22 * s));
+                ctx.stroke();
 
-                const logoBox = qrSize * 0.2;
-                const lx = qrX + (qrSize - logoBox) / 2;
-                const ly = qrY + (qrSize - logoBox) / 2;
-                if (uploadedQRLogoImg) {
-                    ctx.fillStyle = bg;
-                    ctx.beginPath(); ctx.roundRect(lx - 6 * s, ly - 6 * s, logoBox + 12 * s, logoBox + 12 * s, 16 * s); ctx.fill();
-                    ctx.drawImage(uploadedQRLogoImg, lx, ly, logoBox, logoBox);
-                } else if (currentQRLogoPreset !== 'none') {
-                    const badgeMap = {
-                        whatsapp: ['#22c55e', 'WA'], link: ['#8b5cf6', 'URL'], pin: ['#f43f5e', 'PIN'],
-                        wifi: ['#14b8a6', 'WiFi'], mail: ['#eab308', '@'], scan: ['#ec4899', 'QR'],
-                        menu: ['#0ea5e9', 'MENU'], card: ['#6366f1', 'ID'], shield: ['#10b981', 'SEC'], scan_red: ['#ef4444', 'SCAN'], scan_teal: ['#14b8a6', 'SCAN'], paypal: ['#2563eb', 'P'], bitcoin: ['#f59e0b', '₿']
-                    };
-                    const b = badgeMap[currentQRLogoPreset];
-                    if (b) {
-                        ctx.fillStyle = bg;
-                        ctx.beginPath(); ctx.arc(lx + logoBox / 2, ly + logoBox / 2, logoBox * 0.56, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = b[0];
-                        ctx.beginPath(); ctx.arc(lx + logoBox / 2, ly + logoBox / 2, logoBox * 0.46, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = '#ffffff';
-                        ctx.font = `bold ${Math.round(logoBox * 0.28)}px monospace`;
-                        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                        ctx.fillText(b[1], lx + logoBox / 2, ly + logoBox / 2 + 1);
-                    }
-                }
-            };
+                ctx.fillStyle = eyeColor;
+                ctx.beginPath();
+                ctx.roundRect(6 * s, H - labelH - 6 * s, W - 12 * s, labelH, [0, 0, Math.round(20 * s), Math.round(20 * s)]);
+                ctx.fill();
 
-            ctx.save();
-            ctx.strokeStyle = eyeColor;
-            ctx.fillStyle = eyeColor;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            if (currentQRFrame === 'envelope') {
-                const envTop = qrY + qrSize * 0.48;
-                const envL = 46 * s, envR = W - 46 * s, envB = H - 36 * s;
-                ctx.fillStyle = bg; ctx.lineWidth = 10 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 34 * s, qrSize + 60 * s, qrSize + 150 * s, 18 * s); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor;
-                ctx.beginPath(); ctx.moveTo(envL, envTop + 42 * s); ctx.lineTo(qrX - 30 * s, envTop); ctx.lineTo(qrX - 30 * s, envB - 40 * s); ctx.closePath(); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(envR, envTop + 42 * s); ctx.lineTo(qrX + qrSize + 30 * s, envTop); ctx.lineTo(qrX + qrSize + 30 * s, envB - 40 * s); ctx.closePath(); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
-                ctx.beginPath(); ctx.moveTo(envL, envTop + 40 * s); ctx.lineTo(W / 2, envTop + 148 * s); ctx.lineTo(envR, envTop + 40 * s);
-                ctx.lineTo(envR, envB - 28 * s); ctx.quadraticCurveTo(envR, envB, envR - 28 * s, envB); ctx.lineTo(envL + 28 * s, envB);
-                ctx.quadraticCurveTo(envL, envB, envL, envB - 28 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(envL + 8 * s, envB - 10 * s); ctx.lineTo(W / 2, envTop + 115 * s); ctx.lineTo(envR - 8 * s, envB - 10 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.065)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, envB - 60 * s);
-            } else if (currentQRFrame === 'stand' || currentQRFrame === 'monitor') {
-                ctx.lineWidth = 12 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 32 * s, qrSize + 60 * s, qrSize + 56 * s, 20 * s); ctx.stroke();
-                drawQRMatrix();
-                const barY = qrY + qrSize + 54 * s, barH = 82 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, 16 * s); ctx.fill();
-                const bx = qrX + 8 * s, by = barY + 23 * s;
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(bx, by, 44 * s, 36 * s, 7 * s); ctx.fill();
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.moveTo(bx + 17 * s, by + 10 * s); ctx.lineTo(bx + 30 * s, by + 18 * s); ctx.lineTo(bx + 17 * s, by + 26 * s); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2 + 22 * s, barY + barH / 2 + 2 * s);
-            } else if (currentQRFrame === 'gift') {
-                ctx.fillStyle = '#4b5563';
-                ctx.beginPath(); ctx.moveTo(qrX - 58 * s, 66 * s); ctx.lineTo(qrX + qrSize + 58 * s, 66 * s); ctx.lineTo(qrX + qrSize + 36 * s, 90 * s);
-                ctx.lineTo(qrX + qrSize + 58 * s, 114 * s); ctx.lineTo(qrX - 58 * s, 114 * s); ctx.lineTo(qrX - 36 * s, 90 * s); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 108 * s, qrSize + 60 * s, qrSize + 126 * s, 20 * s); ctx.fill(); ctx.stroke();
-                const barY = qrY + qrSize + 24 * s, barH = 78 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(W / 2, 82 * s); ctx.bezierCurveTo(W / 2 - 42 * s, 26 * s, W / 2 - 96 * s, 26 * s, W / 2 - 86 * s, 84 * s); ctx.bezierCurveTo(W / 2 - 76 * s, 132 * s, W / 2 - 26 * s, 124 * s, W / 2, 94 * s); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(W / 2, 82 * s); ctx.bezierCurveTo(W / 2 + 42 * s, 26 * s, W / 2 + 96 * s, 26 * s, W / 2 + 86 * s, 84 * s); ctx.bezierCurveTo(W / 2 + 76 * s, 132 * s, W / 2 + 26 * s, 124 * s, W / 2, 94 * s); ctx.fill();
-                ctx.beginPath(); ctx.roundRect(W / 2 - 18 * s, 60 * s, 36 * s, 52 * s, 10 * s); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
-            } else if (currentQRFrame === 'laptop') {
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.062)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, 48 * s);
-                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, qrY - 22 * s, qrSize + 60 * s, qrSize + 44 * s, 18 * s); ctx.stroke();
-                const baseY = qrY + qrSize + 24 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.moveTo(qrX - 78 * s, baseY); ctx.lineTo(qrX + qrSize + 78 * s, baseY);
-                ctx.quadraticCurveTo(qrX + qrSize + 60 * s, baseY + 34 * s, qrX + qrSize + 24 * s, baseY + 34 * s); ctx.lineTo(qrX - 24 * s, baseY + 34 * s);
-                ctx.quadraticCurveTo(qrX - 60 * s, baseY + 34 * s, qrX - 78 * s, baseY); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.moveTo(46 * s, H - 18 * s); ctx.lineTo(84 * s, baseY + 48 * s); ctx.lineTo(126 * s, baseY + 62 * s); ctx.lineTo(88 * s, H - 8 * s); ctx.closePath(); ctx.fill();
-                ctx.strokeStyle = eyeColor; ctx.lineWidth = 9 * s;
-                ctx.beginPath(); ctx.moveTo(118 * s, baseY + 72 * s); ctx.lineTo(W / 2 - 42 * s, baseY + 60 * s); ctx.quadraticCurveTo(W / 2 + 28 * s, baseY + 48 * s, W / 2 + 120 * s, baseY + 56 * s);
-                ctx.quadraticCurveTo(W / 2 + 132 * s, baseY + 76 * s, W / 2 + 34 * s, baseY + 114 * s); ctx.lineTo(110 * s, baseY + 110 * s); ctx.stroke();
-                drawQRMatrix();
-            } else if (currentQRFrame === 'cup') {
-                ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 18 * s;
-                ctx.beginPath(); ctx.moveTo(qrX + qrSize * 0.25, 130 * s); ctx.lineTo(qrX + qrSize * 0.16, 48 * s); ctx.lineTo(qrX - 18 * s, 36 * s); ctx.stroke();
-                const cupTop = 100 * s, cupBot = H - 36 * s;
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
-                ctx.beginPath(); ctx.moveTo(52 * s, cupTop); ctx.lineTo(W - 52 * s, cupTop); ctx.lineTo(W - 78 * s, cupBot - 24 * s);
-                ctx.quadraticCurveTo(W - 82 * s, cupBot, W - 106 * s, cupBot); ctx.lineTo(106 * s, cupBot); ctx.quadraticCurveTo(82 * s, cupBot, 78 * s, cupBot - 24 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor;
-                ctx.beginPath(); ctx.moveTo(64 * s, cupTop + 44 * s); ctx.lineTo(W - 64 * s, cupTop + 44 * s); ctx.lineTo(W - 86 * s, cupBot - 20 * s);
-                ctx.quadraticCurveTo(W - 88 * s, cupBot - 8 * s, W - 104 * s, cupBot - 8 * s); ctx.lineTo(104 * s, cupBot - 8 * s); ctx.quadraticCurveTo(88 * s, cupBot - 8 * s, 86 * s, cupBot - 20 * s); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 18 * s, qrY - 18 * s, qrSize + 36 * s, qrSize + 36 * s, 12 * s); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, cupBot - 44 * s);
-            } else if (currentQRFrame === 'mug') {
-                ctx.strokeStyle = eyeColor; ctx.lineWidth = 10 * s;
-                const sx = qrX + qrSize / 2;
-                [-54, 0, 54].forEach(dx => {
-                    ctx.beginPath(); ctx.moveTo((sx + dx * s), 92 * s); ctx.quadraticCurveTo(sx + (dx - 16) * s, 68 * s, sx + dx * s, 44 * s); ctx.quadraticCurveTo(sx + (dx + 16) * s, 20 * s, sx + dx * s, 14 * s); ctx.stroke();
-                });
-                const cx = qrX - 38 * s, cy = 126 * s, cw = qrSize + 76 * s, ch = qrSize + 72 * s;
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, [12 * s, 12 * s, 64 * s, 64 * s]); ctx.fill(); ctx.stroke();
-                ctx.beginPath(); ctx.arc(cx + cw - 4 * s, cy + ch * 0.42, 48 * s, -Math.PI * 0.48, Math.PI * 0.48); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(cx - 28 * s, cy + ch + 10 * s, cw + 56 * s, 28 * s, 14 * s); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.062)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2 - 22 * s, H - 36 * s);
-            } else if (currentQRFrame === 'scooter') {
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 11 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 24 * s, 48 * s, qrSize + 48 * s, qrSize + 108 * s, 16 * s); ctx.fill(); ctx.stroke();
-                const barY = qrY + qrSize + 20 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 24 * s, barY, qrSize + 48 * s, 62 * s, [0, 0, 14 * s, 14 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(qrSize * 0.13)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, qrX + qrSize / 2, barY + 31 * s);
-                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(qrX + qrSize + 18 * s, qrY + qrSize + 10 * s, 118 * s, 40 * s, 16 * s); ctx.fill();
-                ctx.strokeStyle = eyeColor; ctx.lineWidth = 18 * s;
-                ctx.beginPath(); ctx.moveTo(qrX + qrSize + 128 * s, qrY + qrSize + 60 * s); ctx.lineTo(qrX + qrSize + 106 * s, qrY + qrSize - 42 * s); ctx.lineTo(qrX + qrSize + 68 * s, qrY + qrSize - 42 * s); ctx.stroke();
-                ctx.fillStyle = eyeColor;
-                ctx.beginPath(); ctx.arc(qrX + qrSize - 10 * s, H - 56 * s, 44 * s, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(W - 92 * s, H - 56 * s, 44 * s, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = bg;
-                ctx.beginPath(); ctx.arc(qrX + qrSize - 10 * s, H - 56 * s, 18 * s, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(W - 92 * s, H - 56 * s, 18 * s, 0, Math.PI * 2); ctx.fill();
-            } else if (currentQRFrame === 'chef') {
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
-                ctx.beginPath(); ctx.arc(W / 2 - 48 * s, 68 * s, 42 * s, Math.PI * 0.7, Math.PI * 1.9);
-                ctx.arc(W / 2, 46 * s, 48 * s, Math.PI * 1.05, Math.PI * 1.95);
-                ctx.arc(W / 2 + 48 * s, 68 * s, 42 * s, Math.PI * 1.1, Math.PI * 0.3);
-                ctx.lineTo(W / 2 + 56 * s, 118 * s); ctx.lineTo(W / 2 - 56 * s, 118 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 116 * s, qrSize + 60 * s, qrSize + 126 * s, 20 * s); ctx.fill(); ctx.stroke();
-                const barY = qrY + qrSize + 24 * s, barH = 74 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
-            } else if (currentQRFrame === 'ribbon') {
-                ctx.fillStyle = '#4b5563';
-                const barY = qrY + qrSize + 36 * s, barH = 82 * s;
-                ctx.beginPath(); ctx.moveTo(qrX - 74 * s, barY + 12 * s); ctx.lineTo(qrX - 24 * s, barY + 12 * s); ctx.lineTo(qrX - 24 * s, barY + barH - 8 * s);
-                ctx.lineTo(qrX - 74 * s, barY + barH - 8 * s); ctx.lineTo(qrX - 50 * s, barY + barH / 2 + 2 * s); ctx.closePath(); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(qrX + qrSize + 74 * s, barY + 12 * s); ctx.lineTo(qrX + qrSize + 24 * s, barY + 12 * s); ctx.lineTo(qrX + qrSize + 24 * s, barY + barH - 8 * s);
-                ctx.lineTo(qrX + qrSize + 74 * s, barY + barH - 8 * s); ctx.lineTo(qrX + qrSize + 50 * s, barY + barH / 2 + 2 * s); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 32 * s, qrSize + 60 * s, qrSize + 62 * s, 18 * s); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 42 * s, barY, qrSize + 84 * s, barH, 16 * s); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
-            } else if (currentQRFrame === 'bag_cup') {
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 10 * s;
-                ctx.beginPath(); ctx.roundRect(56 * s, 120 * s, 118 * s, 280 * s, 14 * s); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.fillRect(56 * s, 200 * s, 118 * s, 70 * s);
-                ctx.beginPath(); ctx.roundRect(46 * s, 102 * s, 138 * s, 24 * s, 8 * s); ctx.fill();
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 60 * s, qrSize + 56 * s, qrSize + 150 * s, 18 * s); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 60 * s, qrSize + 56 * s, 44 * s, [14 * s, 14 * s, 0, 0]); ctx.fill();
-                const barY = qrY + qrSize + 24 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 28 * s, barY, qrSize + 56 * s, 78 * s, [0, 0, 14 * s, 14 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.056)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, qrX + qrSize / 2, barY + 39 * s);
-            } else if (currentQRFrame === 'cloche') {
-                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.arc(W / 2, 48 * s, 24 * s, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = eyeColor;
-                ctx.beginPath(); ctx.arc(W / 2, 168 * s, qrSize * 0.56, Math.PI, 0); ctx.closePath(); ctx.fill();
-                const trayY = qrY + qrSize + 30 * s;
-                ctx.beginPath(); ctx.roundRect(52 * s, trayY, W - 104 * s, 112 * s, 32 * s); ctx.fill();
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 22 * s, qrY - 22 * s, qrSize + 44 * s, qrSize + 44 * s, 14 * s); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, trayY + 56 * s);
-            } else if (currentQRFrame === 'clipboard') {
-                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 56 * s, qrSize + 60 * s, qrSize + 150 * s, 20 * s); ctx.stroke();
-                ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(W / 2 - 64 * s, 24 * s, 128 * s, 54 * s, 16 * s); ctx.fill();
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(W / 2, 40 * s, 12 * s, 0, Math.PI * 2); ctx.fill();
-                const barY = qrY + qrSize + 28 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 18 * s, 18 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
-            } else if (currentQRFrame === 'shopping') {
-                ctx.lineWidth = 14 * s; ctx.beginPath(); ctx.roundRect(W / 2 - 58 * s, 22 * s, 116 * s, 54 * s, 18 * s); ctx.stroke();
-                ctx.fillStyle = bg; ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 68 * s, qrSize + 60 * s, qrSize + 138 * s, 22 * s); ctx.fill(); ctx.stroke();
-                const barY = qrY + qrSize + 28 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 18 * s, 18 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
-            } else if (currentQRFrame === 'notebook') {
-                ctx.fillStyle = bg; ctx.strokeStyle = eyeColor; ctx.lineWidth = 12 * s;
-                ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 58 * s, qrSize + 60 * s, qrSize + 148 * s, 18 * s); ctx.fill(); ctx.stroke();
-                for (let i = 0; i < 4; i++) {
-                    const ry = 104 * s + i * 94 * s;
-                    ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.roundRect(qrX - 58 * s, ry, 52 * s, 22 * s, 10 * s); ctx.fill();
-                }
-                const barY = qrY + qrSize + 28 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, 78 * s, [0, 0, 16 * s, 16 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + 39 * s);
-            } else if (currentQRFrame === 'receipt') {
-                const l = qrX - 30 * s, r = qrX + qrSize + 30 * s, t = 34 * s, b = H - 34 * s;
-                ctx.lineWidth = 10 * s; ctx.beginPath(); ctx.moveTo(l, t); ctx.lineTo(r, t); ctx.lineTo(r, b - 24 * s);
-                const teeth = 8, tw = (r - l) / teeth;
-                for (let i = teeth - 1; i >= 0; i--) {
-                    ctx.lineTo(l + (i + 0.5) * tw, b); ctx.lineTo(l + i * tw, b - 24 * s);
-                }
-                ctx.closePath(); ctx.stroke();
-                drawQRMatrix();
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.064)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 48 * s);
-            } else if (currentQRFrame === 'phone') {
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 38 * s, 26 * s, qrSize + 76 * s, qrSize + 190 * s, 32 * s); ctx.fill();
-                ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(qrX - 18 * s, 82 * s, qrSize + 36 * s, qrSize + 76 * s, 12 * s); ctx.fill();
-                ctx.beginPath(); ctx.roundRect(W / 2 - 28 * s, 48 * s, 56 * s, 10 * s, 5 * s); ctx.fill();
-                ctx.beginPath(); ctx.arc(W / 2, H - 52 * s, 22 * s, 0, Math.PI * 2); ctx.strokeStyle = bg; ctx.lineWidth = 4 * s; ctx.stroke();
-                drawQRMatrix();
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.056)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 42 * s);
-            } else if (currentQRFrame === 'script') {
-                drawQRMatrix();
-                ctx.strokeStyle = eyeColor; ctx.lineWidth = 7 * s;
-                ctx.beginPath(); ctx.moveTo(qrX - 38 * s, qrY + qrSize + 42 * s); ctx.quadraticCurveTo(qrX - 68 * s, qrY + qrSize - 10 * s, qrX - 14 * s, qrY + qrSize - 38 * s); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(qrX - 28 * s, qrY + qrSize - 42 * s); ctx.lineTo(qrX - 12 * s, qrY + qrSize - 38 * s); ctx.lineTo(qrX - 18 * s, qrY + qrSize - 22 * s); ctx.stroke();
-                ctx.fillStyle = eyeColor; ctx.font = `italic bold ${Math.round(W * 0.088)}px "Playfair Display", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, qrY + qrSize + 68 * s);
-            } else if (currentQRFrame === 'bubble') {
-                ctx.lineWidth = 11 * s; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, 32 * s, qrSize + 56 * s, qrSize + 54 * s, 18 * s); ctx.stroke();
-                const barY = qrY + qrSize + 54 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 28 * s, barY, qrSize + 56 * s, 76 * s, 16 * s); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(W / 2 - 20 * s, barY + 2 * s); ctx.lineTo(W / 2, barY - 26 * s); ctx.lineTo(W / 2 + 20 * s, barY + 2 * s); ctx.closePath(); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + 38 * s);
-            } else if (currentQRFrame === 'tap') {
-                ctx.lineWidth = 10 * s; ctx.beginPath(); ctx.roundRect(qrX - 24 * s, qrY - 24 * s, qrSize + 48 * s, qrSize + 100 * s, 16 * s); ctx.stroke();
-                drawQRMatrix();
-                ctx.fillStyle = eyeColor; ctx.font = `bold ${Math.round(W * 0.060)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText('👉 ' + frameLabel, W / 2, qrY + qrSize + 42 * s);
-            } else if (currentQRFrame === 'tablet' || currentQRFrame === 'badge') {
-                ctx.lineWidth = 8 * s;
-                [[20, 90, 56, 62], [16, 150, 52, 122], [W/s - 56, 90, W/s - 20, 62], [W/s - 52, 160, W/s - 16, 132]].forEach(([x1, y1, x2, y2]) => {
-                    ctx.beginPath(); ctx.moveTo(x1 * s, y1 * s); ctx.lineTo(x2 * s, y2 * s); ctx.stroke();
-                });
-                ctx.fillStyle = bg; ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, 36 * s, qrSize + 60 * s, qrSize + 132 * s, 20 * s); ctx.fill(); ctx.stroke();
-                const barY = qrY + qrSize + 30 * s, barH = 82 * s;
-                ctx.fillStyle = eyeColor; ctx.beginPath(); ctx.roundRect(qrX - 30 * s, barY, qrSize + 60 * s, barH, [0, 0, 18 * s, 18 * s]); ctx.fill();
-                drawQRMatrix();
-                ctx.fillStyle = bg; ctx.font = `bold ${Math.round(W * 0.066)}px "Plus Jakarta Sans", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(frameLabel, W / 2, barY + barH / 2 + 2 * s);
-            } else {
-                drawQRMatrix();
+                ctx.font = `bold ${Math.max(14, Math.round(26 * s))}px "Plus Jakarta Sans", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(frameLabel, W / 2, H - labelH / 2 - 4 * s);
             }
 
-            ctx.restore();
-            document.getElementById('qr-download').href = canvas.toDataURL('image/png');
+            const totalCells = n + quietModules * 2;
+            const cell = qrSize / totalCells;
+            const ox = qrX + quietModules * cell;
+            const oy = qrY + quietModules * cell;
+
+            ctx.fillStyle = fg;
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (isFinderCell(r, c, n)) continue;
+                    if (!matrix[r][c]) continue;
+                    const x = ox + c * cell;
+                    const y = oy + r * cell;
+                    if (currentQRModule === 'dots') {
+                        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, cell * 0.42, 0, Math.PI * 2); ctx.fill();
+                    } else if (currentQRModule === 'rounded') {
+                        ctx.beginPath(); ctx.roundRect(x + cell * 0.05, y + cell * 0.05, cell * 0.9, cell * 0.9, cell * 0.35); ctx.fill();
+                    } else if (currentQRModule === 'bars') {
+                        ctx.fillRect(x + cell * 0.04, y + cell * 0.24, cell * 0.92, cell * 0.52);
+                    } else if (currentQRModule === 'vertical') {
+                        ctx.fillRect(x + cell * 0.24, y + cell * 0.04, cell * 0.52, cell * 0.92);
+                    } else if (currentQRModule === 'diamond') {
+                        drawDiamond(ctx, x + cell / 2, y + cell / 2, cell * 0.48);
+                    } else if (currentQRModule === 'hearts') {
+                        drawHeart(ctx, x + cell / 2, y + cell / 2, cell * 0.46);
+                    } else if (currentQRModule === 'stars') {
+                        drawStar(ctx, x + cell / 2, y + cell / 2, cell * 0.5, 5);
+                    } else if (currentQRModule === 'cross') {
+                        drawCross(ctx, x + cell / 2, y + cell / 2, cell * 0.45);
+                    } else if (currentQRModule === 'fluid') {
+                        ctx.beginPath(); ctx.roundRect(x - 0.3, y - 0.3, cell + 0.6, cell + 0.6, cell * 0.35); ctx.fill();
+                    } else {
+                        ctx.fillRect(x, y, cell + 0.45, cell + 0.45);
+                    }
+                }
+            }
+
+            const eyeSize = cell * 7;
+            drawEye(ctx, ox, oy, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
+            drawEye(ctx, ox + (n - 7) * cell, oy, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
+            drawEye(ctx, ox, oy + (n - 7) * cell, eyeSize, borderStyle, centerStyle, eyeColor, fg, bg);
+
+            const logoBox = qrSize * 0.16;
+            const lx = qrX + (qrSize - logoBox) / 2;
+            const ly = qrY + (qrSize - logoBox) / 2;
+            if (uploadedQRLogoImg) {
+                ctx.fillStyle = bg;
+                ctx.beginPath(); ctx.roundRect(lx - 6 * s, ly - 6 * s, logoBox + 12 * s, logoBox + 12 * s, 14 * s); ctx.fill();
+                ctx.drawImage(uploadedQRLogoImg, lx, ly, logoBox, logoBox);
+            } else if (currentQRLogoPreset !== 'none') {
+                const badgeMap = {
+                    whatsapp: ['#22c55e', 'WA'], link: ['#8b5cf6', 'URL'], pin: ['#f43f5e', 'PIN'],
+                    wifi: ['#14b8a6', 'WiFi'], mail: ['#eab308', '@'], scan: ['#ec4899', 'QR'],
+                    menu: ['#0ea5e9', 'MENU'], card: ['#6366f1', 'ID'], shield: ['#10b981', 'SEC'],
+                    scan_red: ['#ef4444', 'SCAN'], scan_teal: ['#14b8a6', 'SCAN'], paypal: ['#2563eb', 'P'], bitcoin: ['#f59e0b', '₿']
+                };
+                const b = badgeMap[currentQRLogoPreset];
+                if (b) {
+                    ctx.fillStyle = bg;
+                    ctx.beginPath(); ctx.arc(lx + logoBox / 2, ly + logoBox / 2, logoBox * 0.56, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = b[0];
+                    ctx.beginPath(); ctx.arc(lx + logoBox / 2, ly + logoBox / 2, logoBox * 0.46, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `bold ${Math.round(logoBox * 0.28)}px monospace`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(b[1], lx + logoBox / 2, ly + logoBox / 2 + 1);
+                }
+            }
+
+            const dl = document.getElementById('qr-download');
+            const dataUrl = canvas.toDataURL('image/png');
+            dl.href = dataUrl;
+            dl.onclick = (ev) => {
+                if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                    ev.preventDefault();
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = 'qrcode.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    showToast('QR PNG saved / opened');
+                }
+            };
             document.getElementById('qr-result').classList.remove('hidden');
         }
 
@@ -2321,20 +2112,30 @@ END:VCARD`;
             if (!payload) { showToast('Enter QR content first'); return; }
             lastQRPayload = payload;
             const size = parseInt(document.getElementById('qr-size').value, 10) || 440;
-            const ecc = document.getElementById('qr-ecc').value || 'H';
-            const url = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=${ecc}&color=000000&bgcolor=ffffff&qzone=0&data=${encodeURIComponent(payload)}`;
+            const hasLogo = uploadedQRLogoImg || currentQRLogoPreset !== 'none';
+            const ecc = hasLogo ? 'H' : (document.getElementById('qr-ecc').value || 'M');
+
+            const matrix = buildQRMatrix(payload, ecc);
+            if (matrix) {
+                renderStylizedQRFromMatrix(matrix, size);
+                return;
+            }
+
+            const url = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&ecc=${ecc}&color=000000&bgcolor=ffffff&qzone=4&data=${encodeURIComponent(payload)}`;
             const img = new Image();
             img.crossOrigin = 'anonymous';
-            img.onload = () => renderStylizedQR(img, size);
-            img.onerror = () => {
-                document.getElementById('qr-download').href = url;
+            img.onload = () => {
+                const c = document.getElementById('qr-canvas');
+                c.width = size; c.height = size;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+                ctx.drawImage(img, 0, 0, size, size);
+                document.getElementById('qr-download').href = c.toDataURL('image/png');
                 document.getElementById('qr-result').classList.remove('hidden');
-                showToast('Opened fallback QR URL');
             };
             img.src = url;
         };
 
-        
         let currentQRUseCase = 'website';
         window.setQRECC = (lvl) => {
             const sel = document.getElementById('qr-ecc');
@@ -2390,13 +2191,14 @@ END:VCARD`;
             }, 'image/png');
         };
 
-        // IP Lookup (Whoer-Style + WebRTC + RDAP + Fingerprint + Service Latency)
-        const escHtml = (v) => String(v ?? 'N/A').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        // IP Lookup (Dual-Stack IPv4/IPv6 + Multi-API Fallback + Exact GPS + WebRTC + RDAP + Fingerprint)
+        const escHtml = (v) => String(v ?? 'N/A').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-        function kvCard(title, icon, rows) {
+        function kvCard(title, icon, rows, extraHtml = '') {
             return `<div class="tool-result rounded-2xl p-4 sm:p-5 bg-obsidian/60 border border-slate-800 space-y-3">
-                <div class="flex items-center gap-2 text-cyanNeon font-bold text-xs uppercase tracking-wider pb-2 border-b border-slate-800">
-                    <i class="fa-solid ${icon}"></i> ${escHtml(title)}
+                <div class="flex items-center justify-between gap-2 text-cyanNeon font-bold text-xs uppercase tracking-wider pb-2 border-b border-slate-800">
+                    <span class="flex items-center gap-2"><i class="fa-solid ${icon}"></i> ${escHtml(title)}</span>
+                    ${extraHtml}
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                     ${rows.map(([k, v, cls]) => `<div class="flex justify-between gap-3 border-b border-slate-800/50 pb-1.5">
@@ -2407,30 +2209,118 @@ END:VCARD`;
             </div>`;
         }
 
+        async function safeJson(url, timeoutMs = 4500) {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (_) {
+                return null;
+            } finally {
+                clearTimeout(t);
+            }
+        }
+
+        async function detectPublicIPs() {
+            const [v4, v6] = await Promise.all([
+                safeJson('https://api4.ipify.org?format=json').then(r => r || safeJson('https://api.ipify.org?format=json')),
+                safeJson('https://api6.ipify.org?format=json')
+            ]);
+            return {
+                ipv4: (v4 && v4.ip) || null,
+                ipv6: (v6 && v6.ip && v6.ip.includes(':')) ? v6.ip : null
+            };
+        }
+
+        async function reverseGeocode(lat, lon) {
+            const nom = await safeJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&addressdetails=1`, 6000);
+            if (nom && nom.address) {
+                const a = nom.address;
+                return {
+                    display: nom.display_name || 'N/A',
+                    area: a.neighbourhood || a.suburb || a.village || a.hamlet || a.town || 'N/A',
+                    city: a.city || a.county || a.state_district || 'N/A',
+                    state: a.state || a.division || 'N/A',
+                    country: a.country || 'N/A',
+                    postcode: a.postcode || 'N/A'
+                };
+            }
+            const bdc = await safeJson(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`, 6000);
+            if (bdc) {
+                return {
+                    display: [bdc.locality, bdc.city, bdc.principalSubdivision, bdc.countryName].filter(Boolean).join(', ') || 'N/A',
+                    area: bdc.locality || 'N/A',
+                    city: bdc.city || 'N/A',
+                    state: bdc.principalSubdivision || 'N/A',
+                    country: bdc.countryName || 'N/A',
+                    postcode: bdc.postcode || 'N/A'
+                };
+            }
+            return null;
+        }
+
+        window.requestExactGPS = (notify = false) => {
+            const gpsOut = document.getElementById('gps-result');
+            gpsOut.classList.remove('hidden');
+            if (!navigator.geolocation) {
+                gpsOut.innerHTML = kvCard('Exact GPS Location', 'fa-location-crosshairs', [['Status', 'Geolocation not supported', 'text-red-400']]);
+                return;
+            }
+            gpsOut.innerHTML = kvCard('Exact GPS Location', 'fa-location-crosshairs', [['Status', 'Requesting high-accuracy GPS fix...', 'text-cyanNeon']]);
+
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const { latitude, longitude, accuracy, altitude, speed } = pos.coords;
+                const rev = await reverseGeocode(latitude, longitude);
+                const mapsUrl = `https://www.google.com/maps?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+
+                const rows = [
+                    ['Coordinates', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`, 'text-emeraldNeon font-bold'],
+                    ['Accuracy', `±${Math.round(accuracy)} meters`, accuracy <= 50 ? 'text-emeraldNeon font-bold' : 'text-amber-300'],
+                    ['Area / Union', rev ? rev.area : 'N/A'],
+                    ['City / District', rev ? rev.city : 'N/A'],
+                    ['Region / Division', rev ? rev.state : 'N/A'],
+                    ['Country', rev ? rev.country : 'N/A'],
+                    ['Postal Code', rev ? rev.postcode : 'N/A'],
+                    ['Altitude', altitude != null ? `${altitude.toFixed(1)} m` : 'N/A'],
+                    ['Speed', speed != null ? `${(speed * 3.6).toFixed(1)} km/h` : 'N/A'],
+                    ['Address', rev ? rev.display : 'N/A', 'text-slate-200']
+                ];
+
+                gpsOut.innerHTML = kvCard(
+                    'Exact GPS Location (Verified)',
+                    'fa-location-crosshairs',
+                    rows,
+                    `<a href="${mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emeraldNeon/15 border border-emeraldNeon/40 text-emeraldNeon hover:bg-emeraldNeon hover:text-obsidian transition-colors">Open Map</a>`
+                );
+                if (notify) showToast(`Exact GPS locked (±${Math.round(accuracy)}m)`);
+            }, (err) => {
+                const reason = err.code === 1 ? 'Permission denied by user/browser' : err.code === 2 ? 'Position unavailable' : 'GPS request timed out';
+                gpsOut.innerHTML = kvCard('Exact GPS Location', 'fa-location-crosshairs', [
+                    ['Status', reason, 'text-red-400 font-bold'],
+                    ['Note', 'IP lookup below is approximate (ISP/ASN level)', 'text-amber-300']
+                ]);
+                if (notify) showToast(reason);
+            }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+        };
+
         async function detectWebRTCIP() {
             const PC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
             if (!PC) return 'N/A';
             return new Promise((resolve) => {
                 let pc;
-                try {
-                    pc = new PC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-                } catch (_) { return resolve('N/A'); }
+                try { pc = new PC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }); } catch (_) { return resolve('N/A'); }
                 const ips = new Set();
-                const timer = setTimeout(() => {
-                    try { pc.close(); } catch (_) {}
-                    resolve([...ips][0] || 'N/A');
-                }, 1500);
+                const timer = setTimeout(() => { try { pc.close(); } catch (_) {} resolve([...ips][0] || 'N/A'); }, 1500);
                 try { pc.createDataChannel(''); } catch (_) {}
                 pc.onicecandidate = (e) => {
-                    if (!e || !e.candidate || !e.candidate.candidate) return;
-                    const m = e.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+                    const cand = e && e.candidate && e.candidate.candidate;
+                    if (!cand) return;
+                    const m = cand.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
                     if (m && !m[1].startsWith('127.') && !m[1].startsWith('0.')) ips.add(m[1]);
                 };
-                pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => {
-                    clearTimeout(timer);
-                    try { pc.close(); } catch (_) {}
-                    resolve('N/A');
-                });
+                pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => { clearTimeout(timer); try { pc.close(); } catch (_) {} resolve('N/A'); });
             });
         }
 
@@ -2459,82 +2349,93 @@ END:VCARD`;
         }
 
         async function fetchRdap(ip) {
-            try {
-                const r = await fetch(`https://rdap.arin.net/registry/ip/${encodeURIComponent(ip)}`);
-                if (!r.ok) return null;
-                const d = await r.json();
-                const start = d.startAddress || '', end = d.endAddress || '';
-                const vcard = (d.entities && d.entities[0] && d.entities[0].vcardArray && d.entities[0].vcardArray[1]) || [];
-                const fnItem = vcard.find(x => x[0] === 'fn');
-                const emailItem = vcard.find(x => x[0] === 'email');
-                return {
-                    range: start && end ? `${start} - ${end}` : 'N/A',
-                    owner: (fnItem && fnItem[3]) || d.name || 'N/A',
-                    abuse: (emailItem && emailItem[3]) || 'N/A'
-                };
-            } catch (_) { return null; }
+            const d = await safeJson(`https://rdap.arin.net/registry/ip/${encodeURIComponent(ip)}`, 4000);
+            if (!d) return null;
+            const vcard = (d.entities && d.entities[0] && d.entities[0].vcardArray && d.entities[0].vcardArray[1]) || [];
+            return {
+                range: (d.startAddress && d.endAddress) ? `${d.startAddress} - ${d.endAddress}` : 'N/A',
+                owner: (vcard.find(x => x[0] === 'fn') || [])[3] || d.name || 'N/A',
+                abuse: (vcard.find(x => x[0] === 'email') || [])[3] || 'N/A'
+            };
         }
 
         window.fetchIPInfo = async () => {
-            let targetIp = (document.getElementById('ip-search-input').value || '').trim();
+            const manualIp = (document.getElementById('ip-search-input').value || '').trim();
             const out = document.getElementById('ip-result');
             const badge = document.getElementById('whoer-score-badge');
             out.classList.remove('hidden');
-            out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-slate-800 text-cyanNeon">Checking IP, WebRTC, RDAP &amp; browser signals...</div>';
+            out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-slate-800 text-cyanNeon">Detecting IPv4/IPv6, Geo, WebRTC &amp; RDAP...</div>';
 
-            if (!targetIp) {
-                try {
-                    const v4Data = await (await fetch('https://api.ipify.org?format=json')).json();
-                    if (v4Data && v4Data.ip) targetIp = v4Data.ip;
-                } catch (_) {}
-            }
+            const detected = manualIp ? { ipv4: manualIp, ipv6: null } : await detectPublicIPs();
+            const queryIp = manualIp || detected.ipv4 || detected.ipv6 || '';
 
             let geo = null;
-            try {
-                const d = await (await fetch(`https://ipwho.is/${encodeURIComponent(targetIp)}`)).json();
-                if (d && d.success) {
-                    geo = {
-                        ip: d.ip || targetIp,
-                        country: `${d.country || 'N/A'}${d.country_code ? ' (' + d.country_code + ')' : ''}`,
-                        region: d.region || 'N/A',
-                        city: d.city || 'N/A',
-                        zip: d.postal || 'N/A',
-                        isp: (d.connection && d.connection.isp) || d.org || 'N/A',
-                        asn: `${(d.connection && d.connection.org) || 'N/A'}${d.connection && d.connection.asn ? ' · AS' + d.connection.asn : ''}`,
-                        tz: (d.timezone && d.timezone.id) || 'N/A',
-                        lat: d.latitude ?? 'N/A',
-                        lon: d.longitude ?? 'N/A',
-                        proxy: d.security && d.security.proxy ? 'Yes' : 'No',
-                        vpn: d.security && d.security.vpn ? 'Yes' : 'No',
-                        tor: d.security && d.security.tor ? 'Yes' : 'No',
-                        hosting: d.security && d.security.hosting ? 'Found' : 'None'
-                    };
-                }
-            } catch (_) {}
+            let source = 'N/A';
 
-            if (!geo) {
-                try {
-                    const d = await (await fetch(`https://ipapi.co/${encodeURIComponent(targetIp)}/json/`)).json();
-                    if (d && d.ip) {
-                        geo = {
-                            ip: d.ip,
-                            country: `${d.country_name || 'N/A'}${d.country_code ? ' (' + d.country_code + ')' : ''}`,
-                            region: d.region || 'N/A',
-                            city: d.city || 'N/A',
-                            zip: d.postal || 'N/A',
-                            isp: d.org || 'N/A',
-                            asn: d.asn || 'N/A',
-                            tz: d.timezone || 'N/A',
-                            lat: d.latitude ?? 'N/A',
-                            lon: d.longitude ?? 'N/A',
-                            proxy: 'N/A', vpn: 'N/A', tor: 'N/A', hosting: 'N/A'
-                        };
-                    }
-                } catch (_) {}
+            const who = await safeJson(`https://ipwho.is/${encodeURIComponent(queryIp)}`);
+            if (who && who.success) {
+                source = 'ipwho.is';
+                geo = {
+                    ip: who.ip || queryIp,
+                    country: `${who.country || 'N/A'}${who.country_code ? ' (' + who.country_code + ')' : ''}`,
+                    region: who.region || 'N/A',
+                    city: who.city || 'N/A',
+                    zip: who.postal || 'N/A',
+                    isp: (who.connection && who.connection.isp) || 'N/A',
+                    asn: `${(who.connection && who.connection.org) || 'N/A'}${who.connection && who.connection.asn ? ' · AS' + who.connection.asn : ''}`,
+                    tz: (who.timezone && who.timezone.id) || 'N/A',
+                    lat: who.latitude ?? 'N/A',
+                    lon: who.longitude ?? 'N/A',
+                    proxy: who.security && who.security.proxy ? 'Yes' : 'No',
+                    vpn: who.security && who.security.vpn ? 'Yes' : 'No',
+                    tor: who.security && who.security.tor ? 'Yes' : 'No',
+                    hosting: who.security && who.security.hosting ? 'Found' : 'None'
+                };
             }
 
             if (!geo) {
-                out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-red-500/40 text-red-400">Could not fetch IP details right now. Check your connection, VPN, or ad-blocker.</div>';
+                const ipapi = await safeJson(`https://ipapi.co/${queryIp ? encodeURIComponent(queryIp) + '/' : ''}json/`);
+                if (ipapi && ipapi.ip) {
+                    source = 'ipapi.co';
+                    geo = {
+                        ip: ipapi.ip,
+                        country: `${ipapi.country_name || 'N/A'}${ipapi.country_code ? ' (' + ipapi.country_code + ')' : ''}`,
+                        region: ipapi.region || 'N/A',
+                        city: ipapi.city || 'N/A',
+                        zip: ipapi.postal || 'N/A',
+                        isp: ipapi.org || 'N/A',
+                        asn: ipapi.asn || 'N/A',
+                        tz: ipapi.timezone || 'N/A',
+                        lat: ipapi.latitude ?? 'N/A',
+                        lon: ipapi.longitude ?? 'N/A',
+                        proxy: 'N/A', vpn: 'N/A', tor: 'N/A', hosting: 'N/A'
+                    };
+                }
+            }
+
+            if (!geo) {
+                const gj = await safeJson(queryIp ? `https://get.geojs.io/v1/ip/geo/${encodeURIComponent(queryIp)}.json` : 'https://get.geojs.io/v1/ip/geo.json');
+                const g = Array.isArray(gj) ? gj[0] : gj;
+                if (g && g.ip) {
+                    source = 'geojs.io';
+                    geo = {
+                        ip: g.ip,
+                        country: `${g.country || 'N/A'}${g.country_code ? ' (' + g.country_code + ')' : ''}`,
+                        region: g.region || 'N/A',
+                        city: g.city || 'N/A',
+                        zip: 'N/A',
+                        isp: g.organization_name || 'N/A',
+                        asn: g.asn ? `AS${g.asn}` : 'N/A',
+                        tz: g.timezone || 'N/A',
+                        lat: g.latitude ?? 'N/A',
+                        lon: g.longitude ?? 'N/A',
+                        proxy: 'N/A', vpn: 'N/A', tor: 'N/A', hosting: 'N/A'
+                    };
+                }
+            }
+
+            if (!geo) {
+                out.innerHTML = '<div class="tool-result rounded-2xl p-5 bg-obsidian/60 border border-red-500/40 text-red-400">Could not fetch IP details. Disable strict ad-blockers/VPN or retry.</div>';
                 return;
             }
 
@@ -2543,6 +2444,7 @@ END:VCARD`;
             const tzMatch = geo.tz !== 'N/A' && geo.tz === sysTz;
             const isPrivateWebRTC = webrtcIp !== 'N/A' && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(webrtcIp);
             const hasWebRTCLeak = webrtcIp !== 'N/A' && !isPrivateWebRTC && webrtcIp !== geo.ip;
+
             let disguise = 100;
             if (!tzMatch) disguise -= 20;
             if (hasWebRTCLeak) disguise -= 25;
@@ -2553,26 +2455,25 @@ END:VCARD`;
             disguise = Math.max(0, Math.min(100, disguise));
             badge.innerHTML = `<i class="fa-solid fa-user-secret"></i> Disguise: ${disguise}%`;
 
-            const now = new Date();
             out.innerHTML = [
                 kvCard('Overview & IP Quality', 'fa-shield-halved', [
-                    ['IP Address', geo.ip, 'text-cyanNeon font-bold'],
-                    ['WebRTC', webrtcIp, webrtcIp !== 'N/A' && webrtcIp !== geo.ip ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
-                    ['DNS Leak', 'N/A (Backend needed)', 'text-slate-400'],
+                    ['Primary IP', geo.ip, 'text-cyanNeon font-bold'],
+                    ['IPv4 / IPv6', `${detected.ipv4 || geo.ip} / ${detected.ipv6 || 'None'}`, 'text-slate-200'],
+                    ['WebRTC', webrtcIp, hasWebRTCLeak ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
+                    ['Source', source, 'text-slate-400'],
                     ['ISP', geo.isp, 'text-emeraldNeon'],
                     ['Data Center IP', geo.hosting, geo.hosting === 'Found' ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
-                    ['Proxy / VPN', `${geo.proxy} / ${geo.vpn}`, geo.proxy === 'Yes' || geo.vpn === 'Yes' ? 'text-amber-300 font-bold' : 'text-slate-200'],
-                    ['Tor', geo.tor, geo.tor === 'Yes' ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
+                    ['Proxy / VPN', `${geo.proxy} / ${geo.vpn}`, (geo.proxy === 'Yes' || geo.vpn === 'Yes') ? 'text-amber-300 font-bold' : 'text-slate-200'],
                     ['Timezone Match', tzMatch ? 'Matched' : 'Mismatch', tzMatch ? 'text-emeraldNeon' : 'text-amber-300 font-bold']
                 ]),
-                kvCard('Geo Location & Coordinates', 'fa-location-dot', [
+                kvCard('Geo Location (IP Approx.)', 'fa-location-dot', [
                     ['Country', geo.country],
                     ['Region / State', geo.region],
                     ['City', geo.city],
                     ['Postal Code', geo.zip],
                     ['Timezone', `${geo.tz} (Browser: ${sysTz})`],
                     ['Coordinates', `${geo.lat}, ${geo.lon}`],
-                    ['Local Time', now.toLocaleString()]
+                    ['Local Time', new Date().toLocaleString()]
                 ]),
                 kvCard('Network & RDAP Registry', 'fa-server', [
                     ['ASN / Org', geo.asn],
