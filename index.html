@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -119,6 +119,43 @@
             background-size: 40px 40px;
         }
 
+
+        .ticker-viewport {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 96%, transparent 100%);
+        }
+        .ticker-track {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            will-change: transform;
+            animation: tickerSlideLeft 20s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+        .ticker-group {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .ticker-sep {
+            margin: 0 12px;
+            color: #00f0ff;
+            font-weight: 700;
+        }
+        html.light-theme .ticker-sep {
+            color: #0284c7;
+        }
+        @keyframes tickerSlideLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
         .cursor-blink { animation: blink 1s step-end infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
@@ -184,49 +221,46 @@
         html.light-theme .lang-item { color: #0f172a; }
         html.light-theme .lang-item:hover { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
 
-        /* Light Mode - Improved Dynamic Contrast */
-        html.light-theme body { background-color: #f0f4f8 !important; color: #0f172a !important; }
+        /* Light Mode - Calm, Eye-Friendly Slate & Warm Paper */
+        html.light-theme body { background-color: #e9edf2 !important; color: #1e293b !important; }
         html.light-theme .bg-grid {
             background-image:
-                linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+                linear-gradient(to right, rgba(30, 41, 59, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.04) 1px, transparent 1px);
         }
         html.light-theme .glass {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border-color: rgba(15, 23, 42, 0.1) !important;
-            box-shadow: 0 12px 32px -12px rgba(2, 132, 199, 0.15);
+            background: rgba(248, 250, 252, 0.92) !important;
+            border-color: rgba(148, 163, 184, 0.35) !important;
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
         }
-        html.light-theme .bg-cardDark { background-color: #ffffff !important; }
-        html.light-theme .text-slate-200 { color: #0f172a !important; }
+        html.light-theme .bg-cardDark { background-color: #f8fafc !important; }
+        html.light-theme .text-slate-200 { color: #1e293b !important; }
         html.light-theme .text-slate-300,
-        html.light-theme .text-slate-400 { color: #334155 !important; }
-        html.light-theme .text-slate-500 { color: #475569 !important; }
+        html.light-theme .text-slate-400 { color: #475569 !important; }
+        html.light-theme .text-slate-500 { color: #64748b !important; }
         html.light-theme .border-slate-800,
         html.light-theme .border-slate-800\/70,
         html.light-theme .border-slate-800\/80 { border-color: #cbd5e1 !important; }
-        html.light-theme .font-mileast { color: #0f172a !important; }
+        html.light-theme .font-mileast { color: #1e293b !important; }
         html.light-theme a[href="#contact"].border {
-            color: #0f172a !important; border-color: #94a3b8 !important; background-color: #ffffff !important;
+            color: #1e293b !important; border-color: #94a3b8 !important; background-color: #f8fafc !important;
         }
         html.light-theme .hero-name-glow {
-            background: linear-gradient(90deg, #0284c7, #059669);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent !important;
+            color: #0f766e !important;
             text-shadow: none !important;
             animation: none !important;
         }
-        html.light-theme .text-cyanNeon { color: #0284c7 !important; }
-        html.light-theme .text-emeraldNeon { color: #059669 !important; }
-        html.light-theme .text-amber-300 { color: #b45309 !important; }
-        html.light-theme .text-purple-400 { color: #7c3aed !important; }
+        html.light-theme .text-cyanNeon { color: #0369a1 !important; }
+        html.light-theme .text-emeraldNeon { color: #0f766e !important; }
+        html.light-theme .text-amber-300 { color: #92400e !important; }
+        html.light-theme .text-purple-400 { color: #5b21b6 !important; }
         html.light-theme .bg-slate-900,
         html.light-theme .bg-slate-900\/50,
         html.light-theme .bg-slate-900\/60,
         html.light-theme .bg-slate-900\/70,
         html.light-theme .bg-slate-900\/80 {
-            background-color: #f1f5f9 !important;
-            color: #0f172a !important;
+            background-color: #e2e8f0 !important;
+            color: #1e293b !important;
             border-color: #cbd5e1 !important;
         }
         html.light-theme .bg-slate-800,
@@ -238,6 +272,7 @@
         html.light-theme #terminal-shell .text-slate-300,
         html.light-theme #terminal-shell .text-slate-400 { color: #cbd5e1 !important; }
         html.light-theme .skill-track { background-color: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+        html.light-theme .skill-github { background-color: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
         html.light-theme input.tool-input,
         html.light-theme select.tool-input,
         html.light-theme textarea.tool-input,
@@ -269,9 +304,16 @@
         }
         html.light-theme #translate-popover { background: rgba(255, 255, 255, 0.98) !important; border-color: #cbd5e1 !important; }
 
-        #home { padding-bottom: 12px !important; gap: 16px !important; }
+        #home { padding-bottom: 6px !important; gap: 10px !important; }
         #stats { padding-top: 4px !important; padding-bottom: 4px !important; }
-        #terminal { padding-top: 16px !important; }
+        #terminal { padding-top: 10px !important; }
+
+        section[id] { padding-top: 10px !important; padding-bottom: 10px !important; }
+        #home { padding-top: 22px !important; padding-bottom: 12px !important; }
+        #stats { padding-top: 4px !important; padding-bottom: 6px !important; }
+        #skills .mb-10, #projects .mb-10 { margin-bottom: 12px !important; }
+        footer { margin-top: 8px !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+
     
         #home pre, #home code {
             padding-left: 0 !important;
@@ -283,6 +325,16 @@
             max-width: 100% !important;
         }
 
+
+        .neon-outline {
+            position: relative;
+            border: 1.5px solid rgba(0, 240, 255, 0.55) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22), 0 10px 28px -10px rgba(0, 240, 255, 0.22) !important;
+        }
+        html.light-theme .neon-outline {
+            border: 1.5px solid rgba(2, 132, 199, 0.55) !important;
+            box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.22), 0 10px 24px -12px rgba(2, 132, 199, 0.25) !important;
+        }
     </style>
   </head>
   <body class="bg-obsidian text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-cyanNeon/30 selection:text-cyanNeon">
@@ -318,7 +370,10 @@
     <!-- Navbar -->
     <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#home" class="font-mileast font-extrabold text-base sm:text-lg tracking-[0.14em]">...</a>
+        <a href="#home" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono">
+          <i class="fa-solid fa-terminal"></i>
+          <span>SYSTEM ONLINE</span>
+        </a>
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
           <a href="#home" class="nav-link text-cyanNeon transition-colors hover:text-cyanNeon">Home</a>
           <a href="#tools" class="nav-link text-slate-400 transition-colors hover:text-cyanNeon">Tools</a>
@@ -351,7 +406,7 @@
               <div id="google_translate_element" class="hidden">
               </div>
             </div>
-            <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-slate-800 hover:border-cyanNeon/50 text-cyanNeon transition-all hover:bg-cyanNeon/10">
+            <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-cyanNeon/30 hover:border-cyanNeon/60 text-cyanNeon transition-all hover:bg-cyanNeon/10">
               <i class="fa-solid fa-sun hidden" id="theme-icon-sun">
               </i>
               <i class="fa-solid fa-moon" id="theme-icon-moon">
@@ -374,38 +429,34 @@
       </header>
       <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Hero -->
-        <section id="home" class="pt-12 pb-8 md:pt-20 md:pb-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-          <div class="w-full lg:w-3/5 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs font-mono">
-              <i class="fa-solid fa-terminal">
-              </i>
-              <span>SYSTEM ONLINE</span>
-            </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+        <section id="home" class="pt-4 pb-2 md:pt-6 md:pb-6 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-8">
+          <div class="w-full lg:w-3/5 space-y-2.5 pt-1">
+            <h1 class="mt-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-none tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
               Hi, I'm <span class="hero-name-glow">Tawhid</span>
             </h1>
-            <div class="h-9 flex items-center font-mono text-lg sm:text-xl text-emeraldNeon">
-              <span class="text-slate-500 mr-2">$</span>
-              <span id="typed-text">
-              </span>
-              <span class="cursor-blink text-cyanNeon font-bold ml-1">_</span>
+            <div class="h-6 flex items-center font-mono text-xs sm:text-sm text-emeraldNeon w-full max-w-2xl">
+              <span class="text-cyanNeon font-bold mr-2 shrink-0">$</span>
+              <div id="ticker-viewport" class="ticker-viewport">
+                <div id="ticker-track" class="ticker-track"></div>
+              </div>
+              <span class="cursor-blink text-cyanNeon font-bold ml-1.5 shrink-0">_</span>
             </div>
-            <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p class="text-slate-400 text-[12px] sm:text-[13px] leading-relaxed max-w-2xl" style="font-family: 'Plus Jakarta Sans', sans-serif;">
               Python developer building Security &amp; CLI tools (Termux &amp; Kali Linux) | Digital Content &amp; Video Creator since 2019
             </p>
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#tools" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#tools" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
                 <i class="fa-solid fa-screwdriver-wrench">
                 </i>
                 Open Tools
               </a>
-              <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-semibold text-sm transition-all flex items-center gap-2">
+              <a href="#contact" class="px-5 py-2.5 rounded-xl border border-slate-700 hover:border-cyanNeon text-slate-200 hover:text-cyanNeon font-semibold text-sm transition-all flex items-center gap-2">
                 <i class="fa-solid fa-paper-plane">
                 </i>
                 Contact Me
               </a>
             </div>
-            <div class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardDark border border-slate-800 text-xs font-mono text-emeraldNeon">
+            <div class="lg:hidden inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cardDark border border-slate-800 text-xs font-mono text-emeraldNeon">
               <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse">
               </span>
               <span id="hero-clock-mobile">--:--:-- --</span>
@@ -413,32 +464,27 @@
             </div>
           </div>
           <div class="w-full lg:w-2/5 flex justify-center">
-            <div class="relative w-full max-w-sm rounded-2xl glass p-4 sm:p-6 border border-cyanNeon/20 shadow-2xl shadow-cyanNeon/5 overflow-hidden">
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full bg-red-500">
-                  </span>
-                  <span class="w-3 h-3 rounded-full bg-yellow-500">
-                  </span>
-                  <span class="w-3 h-3 rounded-full bg-emeraldNeon">
-                  </span>
+            <div class="relative w-full max-w-sm rounded-2xl glass neon-outline p-3.5 sm:p-4 shadow-2xl shadow-cyanNeon/5 overflow-hidden">
+              <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon"></span>
                 </div>
                 <span class="font-mono text-xs text-slate-500">tawhid_profile.py</span>
               </div>
-              <pre class="font-mono text-[11px] sm:text-sm leading-relaxed text-slate-300 whitespace-pre-wrap break-words text-left w-full !m-0 !p-0 !pl-0 !ml-0"><code class="block w-full !m-0 !p-0 !pl-0 !ml-0"><span class="text-cyanNeon">class</span> <span class="text-emeraldNeon">Developer</span>:
-  name = <span class="text-amber-300">"Tawhid"</span>
-  location = <span class="text-amber-300">"Bangladesh"</span>
-  since = <span class="text-purple-400">2019</span>
-  stack = [
-    <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Termux"</span>,
-    <span class="text-amber-300">"Kali Linux"</span>, <span class="text-amber-300">"Bash"</span>
-  ]
-  focus = <span class="text-amber-300">"CLI Security Tools"</span></code></pre>
-              <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+              <div class="font-mono text-[11px] sm:text-[13px] leading-snug text-slate-300 text-left space-y-0.5">
+                <div><span class="text-cyanNeon">class</span> <span class="text-emeraldNeon">Developer</span>:</div>
+                <div class="pl-3">name = <span class="text-amber-300">"Tawhid"</span></div>
+                <div class="pl-3">location = <span class="text-amber-300">"Bangladesh"</span></div>
+                <div class="pl-3">since = <span class="text-purple-400">2019</span></div>
+                <div class="pl-3">stack = [<span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Termux"</span>, <span class="text-amber-300">"Kali Linux"</span>, <span class="text-amber-300">"Bash"</span>]</div>
+                <div class="pl-3">focus = <span class="text-amber-300">"CLI Security Tools"</span></div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
                 <span class="text-slate-400">STATUS</span>
                 <span class="text-emeraldNeon flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping">
-                  </span>
+                  <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping"></span>
                   Available for Collabs
                 </span>
               </div>
@@ -447,61 +493,62 @@
         </section>
         <!-- Stats -->
         <section id="stats" class="py-4 md:py-6">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="40" data-decimals="0" data-suffix="M+">0</div>
-              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Views breakdown</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 items-stretch">
+            <div class="glass neon-outline rounded-xl p-2.5 sm:p-4 text-center hover:border-cyanNeon/60 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-xl sm:text-3xl font-mono font-bold text-cyanNeon counter whitespace-nowrap" data-target="60" data-decimals="0" data-suffix="M+">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-tight">Views breakdown</div>
             </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="7" data-decimals="0" data-suffix="+">0</div>
-              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">Years Active (Since 2019)</div>
+            <div class="glass neon-outline rounded-xl p-2.5 sm:p-4 text-center hover:border-emeraldNeon/60 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-xl sm:text-3xl font-mono font-bold text-emeraldNeon counter whitespace-nowrap" data-target="7" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-tight">Years Active (Since 2019)</div>
             </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-cyanNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-              <div class="text-3xl sm:text-4xl font-mono font-bold text-cyanNeon counter" data-target="15" data-decimals="0" data-suffix="+">0</div>
-              <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">CLI &amp; GitHub Scripts</div>
+            <div class="glass neon-outline rounded-xl p-2.5 sm:p-4 text-center hover:border-cyanNeon/60 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-xl sm:text-3xl font-mono font-bold text-cyanNeon counter whitespace-nowrap" data-target="15" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-tight">CLI &amp; GitHub Scripts</div>
             </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center border border-slate-800 hover:border-emeraldNeon/40 transition-all flex flex-col justify-center overflow-hidden">
-              <div class="text-3xl sm:text-4xl font-mono font-bold text-emeraldNeon counter" data-target="30" data-decimals="0" data-suffix="+">0</div>
-              <div class="text-[11px] sm:text-sm text-slate-400 mt-1 leading-snug break-words">handled about 30+ page with successful growth</div>
+            <div class="glass neon-outline rounded-xl p-2.5 sm:p-4 text-center hover:border-emeraldNeon/60 transition-all flex flex-col justify-center overflow-hidden">
+              <div class="text-xl sm:text-3xl font-mono font-bold text-emeraldNeon counter whitespace-nowrap" data-target="30" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-tight">30+ Pages Growth</div>
             </div>
           </div>
         </section>
         <!-- Tools -->
-        <section id="tools" class="py-12 md:py-16">
-          <div class="mb-6">
+        <section id="tools" class="py-5 md:py-7">
+          <div class="mb-2">
             <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
               <i class="fa-solid fa-screwdriver-wrench text-cyanNeon text-xl">
               </i> Tools
             </h2>
           </div>
-          <div class="flex flex-wrap gap-2 mb-6" id="tool-tabs">
-            <button data-tool="gen" class="tool-tab active px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">Card Generator</button>
-            <button data-tool="bin" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">BIN Checker</button>
-            <button data-tool="luhn" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Card Validator</button>
-            <button data-tool="addr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Fake Address</button>
-            <button data-tool="age" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Age Calculator</button>
-            <button data-tool="pass" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Password Gen</button>
-            <button data-tool="qr" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">QR Generator</button>
-            <button data-tool="ip" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">IP &amp; Device</button>
-            <button data-tool="img" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Image Tool</button>
-            <button data-tool="text" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Text &amp; Words</button>
-            <button data-tool="temp" class="tool-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Temp Mail</button>
+          <div class="grid grid-cols-4 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 mb-3" id="tool-tabs">
+            <button data-tool="gen" class="tool-tab active px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all truncate">Card Gen</button>
+            <button data-tool="bin" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">BIN Check</button>
+            <button data-tool="luhn" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Validator</button>
+            <button data-tool="addr" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Address</button>
+            <button data-tool="age" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Age Calc</button>
+            <button data-tool="pass" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Password</button>
+            <button data-tool="qr" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">QR Gen</button>
+            <button data-tool="ip" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">IP Info</button>
+            <button data-tool="img" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Image</button>
+            <button data-tool="text" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Text</button>
+            <button data-tool="temp" class="tool-tab px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all truncate">Temp Mail</button>
+            <a href="#terminal" class="px-1.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-emeraldNeon hover:border-emeraldNeon transition-all truncate text-center">Shell</a>
           </div>
-          <div class="glass rounded-2xl p-6 sm:p-8 border border-slate-800">
+          <div class="glass neon-outline rounded-2xl p-3.5 sm:p-6">
             <!-- 1. Card Generator -->
-            <div id="tool-gen" class="tool-panel space-y-5">
-              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+            <div id="tool-gen" class="tool-panel space-y-2.5">
+              <h3 class="text-lg font-bold flex items-center gap-2 text-slate-200">
                 <i class="fa-regular fa-credit-card text-emeraldNeon">
                 </i> Card Generator
               </h3>
               <div>
-                <label for="gen-bin" class="block text-xs font-mono text-slate-400 mb-2">BIN</label>
-                <input id="gen-bin" type="text" inputmode="text" maxlength="16" placeholder="556338" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                <label for="gen-bin" class="block text-[11px] font-mono text-slate-400 mb-1">BIN</label>
+                <input id="gen-bin" type="text" inputmode="text" maxlength="16" placeholder="556338" class="tool-input w-full px-3 py-2 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
               </div>
-              <div class="grid grid-cols-2 gap-4">
+              <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label for="gen-month" class="block text-xs font-mono text-slate-400 mb-2">Month</label>
-                  <select id="gen-month" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
+                  <label for="gen-month" class="block text-[11px] font-mono text-slate-400 mb-1">Month</label>
+                  <select id="gen-month" class="tool-input w-full px-3 py-2 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon outline-none text-sm font-mono transition-colors">
                     <option value="random">Random</option>
                     <option value="01">01</option>
                     <option value="02">02</option>
@@ -578,7 +625,7 @@
                     <div id="luhn-result" class="tool-result hidden rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs sm:text-sm space-y-3 max-h-80 overflow-y-auto">
                     </div>
                   </div>
-                  <!-- 4. Fake Address Generator -->
+                  <!-- 4. Fake Address Generator (100 Countries + No-Repeat Unique Engine) -->
                   <div id="tool-addr" class="tool-panel hidden space-y-5">
                     <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
                       <i class="fa-solid fa-location-dot text-cyanNeon">
@@ -586,15 +633,7 @@
                       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
                         <div>
                           <label for="addr-country" class="block text-xs font-mono text-slate-400 mb-2">Select Country</label>
-                          <select id="addr-country" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono">
-                            <option value="US">United States (USA)</option>
-                            <option value="GB">United Kingdom (UK)</option>
-                            <option value="BD">Bangladesh (BD)</option>
-                            <option value="IN">India (IN)</option>
-                            <option value="CA">Canada (CA)</option>
-                            <option value="AU">Australia (AU)</option>
-                            <option value="DE">Germany (DE)</option>
-                          </select>
+                          <select id="addr-country" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm font-mono"></select>
                         </div>
                         <div>
                           <label for="addr-gender" class="block text-xs font-mono text-slate-400 mb-2">Gender</label>
@@ -690,302 +729,288 @@
                                           </div>
                                           <div id="ip-result" class="hidden space-y-4 font-mono text-xs sm:text-sm"></div>
                                         </div>
-                                        <!-- 9. Image Compressor -->
+                                        <!-- 9. Image Resizer & Compressor -->
                                         <div id="tool-img" class="tool-panel hidden space-y-5">
                                           <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
-                                            <i class="fa-regular fa-image text-emeraldNeon">
-                                            </i> Image Compressor</h3>
-                                            <input id="img-file" type="file" accept="image/*" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-xs font-mono">
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                              <div>
-                                                <label for="img-format" class="block text-xs font-mono text-slate-400 mb-2">Output Format</label>
-                                                <select id="img-format" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
-                                                  <option value="image/webp">.webp</option>
-                                                  <option value="image/jpeg">.jpg</option>
-                                                  <option value="image/png">.png</option>
-                                                </select>
-                                              </div>
-                                              <div>
-                                                <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
-                                                  <span>Quality</span>
-                                                  <span id="img-qual-val" class="text-cyanNeon font-bold">80%</span>
-                                                </div>
-                                                <input id="img-quality" type="range" min="10" max="100" value="80" oninput="document.getElementById('img-qual-val').textContent=this.value+'%'" class="custom-slider mt-3">
-                                              </div>
+                                            <i class="fa-regular fa-image text-emeraldNeon"></i> Image Resizer &amp; Compressor
+                                          </h3>
+                                          <input id="img-file" type="file" accept="image/*" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-xs font-mono">
+                                          <div class="grid grid-cols-3 gap-3">
+                                            <div>
+                                              <label for="img-width" class="block text-xs font-mono text-slate-400 mb-2">Width</label>
+                                              <input id="img-width" type="number" min="1" placeholder="Auto" class="tool-input w-full px-3 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
                                             </div>
-                                            <button onclick="compressImage()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Compress</button>
-                                            <div id="img-result" class="hidden tool-result rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs space-y-3">
+                                            <div>
+                                              <label for="img-height" class="block text-xs font-mono text-slate-400 mb-2">Height</label>
+                                              <input id="img-height" type="number" min="1" placeholder="Auto" class="tool-input w-full px-3 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                            </div>
+                                            <div>
+                                              <label for="img-unit" class="block text-xs font-mono text-slate-400 mb-2">Unit</label>
+                                              <select id="img-unit" class="tool-input w-full px-3 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                                <option value="px">px</option>
+                                                <option value="cm">cm</option>
+                                                <option value="mm">mm</option>
+                                              </select>
                                             </div>
                                           </div>
-                                          <!-- 10. Text & Words -->
-                                          <div id="tool-text" class="tool-panel hidden space-y-5">
+                                          <div class="grid grid-cols-2 gap-3">
+                                            <div>
+                                              <label for="img-target-size" class="block text-xs font-mono text-slate-400 mb-2">Target Size (Optional)</label>
+                                              <input id="img-target-size" type="number" min="1" step="any" placeholder="e.g. 50 or 100" class="tool-input w-full px-3 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                            </div>
+                                            <div>
+                                              <label for="img-size-unit" class="block text-xs font-mono text-slate-400 mb-2">Size Unit</label>
+                                              <select id="img-size-unit" class="tool-input w-full px-3 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                                <option value="KB">KB</option>
+                                                <option value="MB">MB</option>
+                                              </select>
+                                            </div>
+                                          </div>
+                                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                            <div>
+                                              <label for="img-format" class="block text-xs font-mono text-slate-400 mb-2">Output Format</label>
+                                              <select id="img-format" class="tool-input w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-slate-800 text-sm font-mono">
+                                                <option value="image/jpeg">.jpg</option>
+                                                <option value="image/webp">.webp</option>
+                                                <option value="image/png">.png</option>
+                                              </select>
+                                            </div>
+                                            <div>
+                                              <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                                                <span>Quality (if Target blank)</span>
+                                                <span id="img-qual-val" class="text-cyanNeon font-bold">80%</span>
+                                              </div>
+                                              <input id="img-quality" type="range" min="10" max="100" value="80" oninput="document.getElementById('img-qual-val').textContent=this.value+'%'" class="custom-slider mt-3">
+                                            </div>
+                                          </div>
+                                          <button onclick="compressImage()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Resize &amp; Compress</button>
+                                          <div id="img-result" class="hidden tool-result rounded-xl p-5 bg-obsidian/60 border border-slate-800 font-mono text-xs space-y-3"></div>
+                                        </div>
+                                        <!-- 10. Text & Words -->
+                                        <div id="tool-text" class="tool-panel hidden space-y-5">
+                                          <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
+                                            <i class="fa-solid fa-font text-emeraldNeon">
+                                            </i> Text Case &amp; Word Counter</h3>
+                                            <textarea id="txt-input" rows="5" oninput="updateTextStats()" placeholder="Paste or type your text here..." class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm">
+                                            </textarea>
+                                            <div class="grid grid-cols-4 gap-1.5 sm:gap-3 text-center font-mono">
+                                              <div class="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                <div id="st-words" class="text-base sm:text-xl font-bold text-cyanNeon">0</div>
+                                                <div class="text-[10px] sm:text-xs text-slate-400 truncate">Words</div>
+                                              </div>
+                                              <div class="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                <div id="st-chars" class="text-base sm:text-xl font-bold text-emeraldNeon">0</div>
+                                                <div class="text-[10px] sm:text-xs text-slate-400 truncate">Chars</div>
+                                              </div>
+                                              <div class="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                <div id="st-sents" class="text-base sm:text-xl font-bold text-cyanNeon">0</div>
+                                                <div class="text-[10px] sm:text-xs text-slate-400 truncate">Sentences</div>
+                                              </div>
+                                              <div class="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                                <div id="st-lines" class="text-base sm:text-xl font-bold text-emeraldNeon">0</div>
+                                                <div class="text-[10px] sm:text-xs text-slate-400 truncate">Lines</div>
+                                              </div>
+                                            </div>
+                                            <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                                              <button onclick="transformText('upper')" class="px-1.5 py-2 sm:px-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-[10px] sm:text-xs font-mono truncate">UPPERCASE</button>
+                                              <button onclick="transformText('lower')" class="px-1.5 py-2 sm:px-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-[10px] sm:text-xs font-mono truncate">lowercase</button>
+                                              <button onclick="transformText('title')" class="px-1.5 py-2 sm:px-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-[10px] sm:text-xs font-mono truncate">Title Case</button>
+                                              <button onclick="copyText(document.getElementById('txt-input').value, 'Text copied!')" class="px-1.5 py-2 sm:px-3 rounded-xl border border-slate-700 hover:border-emeraldNeon text-[10px] sm:text-xs font-mono truncate">Copy Text</button>
+                                            </div>
+                                          </div>
+                                          <!-- 11. Temp Mail -->
+                                          <div id="tool-temp" class="tool-panel hidden space-y-5">
                                             <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
-                                              <i class="fa-solid fa-font text-emeraldNeon">
-                                              </i> Text Case &amp; Word Counter</h3>
-                                              <textarea id="txt-input" rows="5" oninput="updateTextStats()" placeholder="Paste or type your text here..." class="tool-input w-full p-4 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon outline-none text-sm">
-                                              </textarea>
-                                              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
-                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                                                  <div id="st-words" class="text-xl font-bold text-cyanNeon">0</div>
-                                                  <div class="text-slate-400">Words</div>
+                                              <i class="fa-solid fa-envelope-open-text text-cyanNeon">
+                                              </i> Temp Mail</h3>
+                                              <div class="flex flex-wrap gap-3">
+                                                <button onclick="createTempMail()" id="tm-create-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Create New Temp Mail</button>
+                                                <button onclick="checkTempInbox()" id="tm-refresh-btn" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-slate-200 font-mono font-semibold text-xs sm:text-sm transition-colors">
+                                                  <i class="fa-solid fa-rotate mr-1">
+                                                  </i> Check Inbox</button>
                                                 </div>
-                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                                                  <div id="st-chars" class="text-xl font-bold text-emeraldNeon">0</div>
-                                                  <div class="text-slate-400">Chars</div>
-                                                </div>
-                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                                                  <div id="st-sents" class="text-xl font-bold text-cyanNeon">0</div>
-                                                  <div class="text-slate-400">Sentences</div>
-                                                </div>
-                                                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                                                  <div id="st-lines" class="text-xl font-bold text-emeraldNeon">0</div>
-                                                  <div class="text-slate-400">Lines</div>
-                                                </div>
-                                              </div>
-                                              <div class="flex flex-wrap gap-2">
-                                                <button onclick="transformText('upper')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">UPPERCASE</button>
-                                                <button onclick="transformText('lower')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">lowercase</button>
-                                                <button onclick="transformText('title')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono">Title Case</button>
-                                                <button onclick="copyText(document.getElementById('txt-input').value, 'Text copied!')" class="px-4 py-2 rounded-xl border border-slate-700 hover:border-emeraldNeon text-xs font-mono">Copy Text</button>
-                                              </div>
-                                            </div>
-                                            <!-- 11. Temp Mail -->
-                                            <div id="tool-temp" class="tool-panel hidden space-y-5">
-                                              <h3 class="text-xl font-bold flex items-center gap-2.5 text-slate-200">
-                                                <i class="fa-solid fa-envelope-open-text text-cyanNeon">
-                                                </i> Temp Mail</h3>
-                                                <div class="flex flex-wrap gap-3">
-                                                  <button onclick="createTempMail()" id="tm-create-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm">Create New Temp Mail</button>
-                                                  <button onclick="checkTempInbox()" id="tm-refresh-btn" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-slate-200 font-mono font-semibold text-xs sm:text-sm transition-colors">
-                                                    <i class="fa-solid fa-rotate mr-1">
-                                                    </i> Check Inbox</button>
-                                                  </div>
-                                                  <div id="tm-address-box" class="hidden tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-3 font-mono">
-                                                    <div class="overflow-hidden">
-                                                      <div class="text-xs text-slate-400">Active Temp Email</div>
-                                                      <div id="tm-email" class="text-xs sm:text-sm font-semibold text-emeraldNeon break-all">
-                                                      </div>
+                                                <div id="tm-address-box" class="hidden tool-result rounded-xl p-4 bg-obsidian/60 border border-slate-800 flex items-center justify-between gap-3 font-mono">
+                                                  <div class="overflow-hidden">
+                                                    <div class="text-xs text-slate-400">Active Temp Email</div>
+                                                    <div id="tm-email" class="text-xs sm:text-sm font-semibold text-emeraldNeon break-all">
                                                     </div>
-                                                    <button onclick="copyText(document.getElementById('tm-email').textContent, 'Temp email copied!')" class="px-4 py-2 rounded-lg bg-cyanNeon text-obsidian font-bold text-xs shrink-0">Copy</button>
                                                   </div>
-                                                  <div id="tm-status" class="hidden text-xs font-mono text-slate-400">
-                                                  </div>
-                                                  <div id="tm-inbox" class="space-y-3">
-                                                  </div>
+                                                  <button onclick="copyText(document.getElementById('tm-email').textContent, 'Temp email copied!')" class="px-4 py-2 rounded-lg bg-cyanNeon text-obsidian font-bold text-xs shrink-0">Copy</button>
+                                                </div>
+                                                <div id="tm-status" class="hidden text-xs font-mono text-slate-400">
+                                                </div>
+                                                <div id="tm-inbox" class="space-y-3">
                                                 </div>
                                               </div>
-                                            </section>
-                                            <!-- Terminal -->
-                                            <section id="terminal" class="pt-4 pb-14 md:pt-8 md:pb-16">
-                                              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
-                                                <div>
-                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                                                    <i class="fa-solid fa-terminal text-cyanNeon text-xl">
-                                                    </i> Interactive Terminal
-                                                  </h2>
-                                                  <p class="text-slate-400 text-sm mt-1">Check commands here — <code class="text-emeraldNeon font-mono">help</code>, <code class="text-emeraldNeon font-mono">whoami</code>, <code class="text-emeraldNeon font-mono">skills</code>, <code class="text-emeraldNeon font-mono">projects</code>, <code class="text-emeraldNeon font-mono">socials</code>, <code class="text-emeraldNeon font-mono">clear</code>
-                                                </p>
-                                              </div>
-                                              <div class="flex flex-wrap gap-2">
-                                                <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">help</button>
-                                                <button onclick="runQuickCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emeraldNeon text-xs font-mono text-emeraldNeon transition-colors">whoami</button>
-                                                <button onclick="runQuickCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">projects</button>
-                                                <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 text-xs font-mono text-red-400 transition-colors">clear</button>
-                                              </div>
-                                            </div>
-                                            <div id="terminal-shell" class="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#05070b]">
-                                              <div class="px-4 py-3 bg-[#0d111a] border-b border-slate-800 flex items-center justify-between">
-                                                <div class="flex items-center gap-2">
-                                                  <span class="w-3 h-3 rounded-full bg-red-500/80">
-                                                  </span>
-                                                  <span class="w-3 h-3 rounded-full bg-yellow-500/80">
-                                                  </span>
-                                                  <span class="w-3 h-3 rounded-full bg-emeraldNeon/80">
-                                                  </span>
-                                                </div>
-                                                <div class="text-xs font-mono text-slate-400">guest@t4wh1d-kali:~</div>
-                                                <div class="text-xs font-mono text-emeraldNeon">bash</div>
-                                              </div>
-                                              <div id="terminal-output" class="p-4 sm:p-6 font-mono text-xs sm:text-sm space-y-2 h-80 overflow-y-auto text-slate-300">
-                                                <div class="text-cyanNeon">Welcome to Interactive Shell v2.0</div>
-                                                <div class="text-slate-400">Type <span class="text-emeraldNeon">help</span> to see available commands.</div>
-                                                <div class="border-b border-slate-800/80 my-2">
-                                                </div>
-                                              </div>
-                                              <form id="terminal-form" class="px-4 sm:px-6 py-3 bg-[#090d14] border-t border-slate-800 flex items-center gap-2">
-                                                <span class="font-mono text-xs sm:text-sm text-emeraldNeon whitespace-nowrap">tawhid@termux:~$</span>
-                                                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm text-cyanNeon placeholder-slate-600">
-                                              </form>
                                             </div>
                                           </section>
-                                          <!-- Projects -->
-                                          <section id="projects" class="py-12 md:py-16">
-                                            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                                          <!-- Terminal -->
+                                          <section id="terminal" class="py-5 md:py-7">
+                                            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
                                               <div>
                                                 <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                                                  <i class="fa-solid fa-folder-open text-cyanNeon text-xl">
-                                                  </i> Projects &amp; Pages
+                                                  <i class="fa-solid fa-terminal text-cyanNeon text-xl">
+                                                  </i> Interactive Terminal
                                                 </h2>
-                                                <p class="text-slate-400 text-sm mt-1">Click any card for details.</p>
+                                                <p class="text-slate-400 text-sm mt-1">Check commands here — <code class="text-emeraldNeon font-mono">help</code>, <code class="text-emeraldNeon font-mono">whoami</code>, <code class="text-emeraldNeon font-mono">skills</code>, <code class="text-emeraldNeon font-mono">projects</code>, <code class="text-emeraldNeon font-mono">socials</code>, <code class="text-emeraldNeon font-mono">clear</code>
+                                              </p>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2">
+                                              <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">help</button>
+                                              <button onclick="runQuickCmd('whoami')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emeraldNeon text-xs font-mono text-emeraldNeon transition-colors">whoami</button>
+                                              <button onclick="runQuickCmd('projects')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyanNeon text-xs font-mono text-cyanNeon transition-colors">projects</button>
+                                              <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-400 text-xs font-mono text-red-400 transition-colors">clear</button>
+                                            </div>
+                                          </div>
+                                          <div id="terminal-shell" class="neon-outline rounded-2xl overflow-hidden shadow-2xl bg-[#05070b]">
+                                            <div class="px-4 py-3 bg-[#0d111a] border-b border-slate-800 flex items-center justify-between">
+                                              <div class="flex items-center gap-2">
+                                                <span class="w-3 h-3 rounded-full bg-red-500/80">
+                                                </span>
+                                                <span class="w-3 h-3 rounded-full bg-yellow-500/80">
+                                                </span>
+                                                <span class="w-3 h-3 rounded-full bg-emeraldNeon/80">
+                                                </span>
                                               </div>
-                                              <div id="project-filters" class="flex flex-wrap gap-2">
-                                                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">All</button>
-                                                <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Python/CLI</button>
-                                                <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Web</button>
-                                                <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Content</button>
+                                              <div class="text-xs font-mono text-slate-400">guest@t4wh1d-kali:~</div>
+                                              <div class="text-xs font-mono text-emeraldNeon">bash</div>
+                                            </div>
+                                            <div id="terminal-output" class="p-3 sm:p-4 font-mono text-xs sm:text-sm space-y-1.5 h-36 sm:h-44 overflow-y-auto text-slate-300">
+                                              <div class="text-cyanNeon">Welcome to Interactive Shell v2.0</div>
+                                              <div class="text-slate-400">Type <span class="text-emeraldNeon">help</span> to see available commands.</div>
+                                              <div class="border-b border-slate-800/80 my-2">
                                               </div>
                                             </div>
-                                            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            </div>
-                                          </section>
-                                          <!-- Skills -->
-                                          <section id="skills" class="py-12 md:py-16">
-                                            <div class="mb-10">
+                                            <form id="terminal-form" class="px-4 sm:px-6 py-3 bg-[#090d14] border-t border-slate-800 flex items-center gap-2">
+                                              <span class="font-mono text-xs sm:text-sm text-emeraldNeon whitespace-nowrap">tawhid@termux:~$</span>
+                                              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm text-cyanNeon placeholder-slate-600">
+                                            </form>
+                                          </div>
+                                        </section>
+                                        <!-- Projects -->
+                                        <section id="projects" class="py-5 md:py-7">
+                                          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+                                            <div>
                                               <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                                                <i class="fa-solid fa-microchip text-cyanNeon text-xl">
-                                                </i> Skills &amp; Tech Stack
+                                                <i class="fa-solid fa-folder-open text-cyanNeon text-xl">
+                                                </i> Projects &amp; Pages
                                               </h2>
-                                              <p class="text-slate-400 text-sm mt-1">Experienced in HTML, CSS, Python &amp; Social Media strategy.</p>
+                                              <p class="text-slate-400 text-sm mt-1">Click any card for details.</p>
                                             </div>
-                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass rounded-2xl p-6 sm:p-8 border border-slate-800" id="skills-container">
+                                            <div id="project-filters" class="flex flex-wrap gap-2">
+                                              <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyanNeon text-obsidian transition-all">All</button>
+                                              <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Python/CLI</button>
+                                              <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Web</button>
+                                              <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cardDark border border-slate-800 text-slate-300 hover:border-cyanNeon transition-all">Content</button>
                                             </div>
-                                          </section>
-                                          <!-- Contact -->
-                                          <section id="contact" class="py-12 md:py-16">
-                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-                                              <div class="space-y-6">
+                                          </div>
+                                          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                          </div>
+                                        </section>
+                                        <!-- Skills -->
+                                        <section id="skills" class="py-5 md:py-7">
+                                          <div class="mb-3">
+                                            <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                              <i class="fa-solid fa-microchip text-cyanNeon text-xl">
+                                              </i> Skills &amp; Tech Stack
+                                            </h2>
+                                            <p class="text-slate-400 text-sm mt-1">Experienced in HTML, CSS, Python &amp; Social Media strategy.</p>
+                                          </div>
+                                          <div class="grid grid-cols-6 gap-1.5 sm:gap-3 glass neon-outline rounded-2xl px-2.5 py-3 sm:px-5 sm:py-4 place-items-center" id="skills-container">
+                                          </div>
+                                        </section>
+                                        <!-- Contact -->
+                                        <section id="contact" class="py-5 md:py-7">
+                                          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                                            <div>
+                                              <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                                                <i class="fa-solid fa-paper-plane text-cyanNeon text-xl">
+                                                </i> Get In Touch
+                                              </h2>
+                                              <p class="text-slate-400 text-sm sm:text-base mt-1">Reach out for Python/CLI tool collabs, web projects, or content ideas.</p>
+                                            </div>
+                                            <div class="relative neon-outline rounded-2xl shadow-2xl shadow-cyanNeon/10">
+                                              <form id="contact-form" class="glass rounded-3xl p-4 sm:p-5 space-y-2.5">
+                                                <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                                                  <div>
+                                                    <h3 class="text-lg font-bold text-slate-200 leading-tight">Send a Message</h3>
+                                                    <p class="text-xs text-slate-400">Usually replies within 24 hours</p>
+                                                  </div>
+                                                  <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10b981] animate-pulse">
+                                                  </span>
+                                                </div>
                                                 <div>
-                                                  <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                                                    <i class="fa-solid fa-paper-plane text-cyanNeon text-xl">
-                                                    </i> Get In Touch
-                                                  </h2>
-                                                  <p class="text-slate-400 text-sm sm:text-base mt-2">Reach out for Python/CLI tool collabs, web projects, or content ideas.</p>
-                                                </div>
-                                                <div class="space-y-3">
-                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
-                                                    <div class="flex items-center gap-3">
-                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
-                                                        <i class="fa-solid fa-envelope">
-                                                        </i>
-                                                      </div>
-                                                      <div>
-                                                        <div class="text-xs text-slate-400">Email</div>
-                                                        <div class="font-mono text-sm text-slate-200">contact@tawhid.com</div>
-                                                      </div>
-                                                    </div>
-                                                    <button onclick="copyText('contact@tawhid.com', 'Email copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
-                                                  </div>
-                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-emeraldNeon/40 transition-colors">
-                                                    <div class="flex items-center gap-3">
-                                                      <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center">
-                                                        <i class="fa-brands fa-github">
-                                                        </i>
-                                                      </div>
-                                                      <div>
-                                                        <div class="text-xs text-slate-400">GitHub</div>
-                                                        <div class="font-mono text-sm text-slate-200">github.com/tawhid07</div>
-                                                      </div>
-                                                    </div>
-                                                    <button onclick="copyText('https://github.com/tawhid07', 'GitHub URL copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emeraldNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
-                                                  </div>
-                                                  <div class="glass rounded-xl p-4 flex items-center justify-between border border-slate-800 hover:border-cyanNeon/40 transition-colors">
-                                                    <div class="flex items-center gap-3">
-                                                      <div class="w-10 h-10 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center">
-                                                        <i class="fa-brands fa-facebook">
-                                                        </i>
-                                                      </div>
-                                                      <div>
-                                                        <div class="text-xs text-slate-400">Social Media</div>
-                                                        <div class="font-mono text-sm text-slate-200">Content Creator | Growth specialist</div>
-                                                      </div>
-                                                    </div>
-                                                    <button onclick="copyText('Content Creator (T4WH1D BHAI)', 'Copied!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyanNeon hover:text-obsidian text-xs font-mono transition-colors">Copy</button>
+                                                  <label for="c-name" class="block text-xs font-mono text-slate-400 mb-1">Your Name <span class="text-red-500">*</span></label>
+                                                  <div class="relative">
+                                                    <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                    </i>
+                                                    <input id="c-name" type="text" required placeholder="e.g. Rahim" class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
                                                   </div>
                                                 </div>
-                                              </div>
-                                              <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-cyanNeon/40 via-slate-800 to-emeraldNeon/40 shadow-2xl shadow-cyanNeon/10">
-                                                <form id="contact-form" class="glass rounded-3xl p-6 sm:p-8 space-y-5">
-                                                  <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
-                                                    <div>
-                                                      <h3 class="text-lg font-bold text-slate-200">Send a Message</h3>
-                                                      <p class="text-xs text-slate-400 mt-0.5">Usually replies within 24 hours</p>
-                                                    </div>
-                                                    <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_10px_#10b981] animate-pulse">
-                                                    </span>
+                                                <div>
+                                                  <label for="c-email" class="block text-xs font-mono text-slate-400 mb-1">Email Address <span class="text-red-500">*</span></label>
+                                                  <div class="relative">
+                                                    <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
+                                                    </i>
+                                                    <input id="c-email" type="email" required placeholder="you@example.com" class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
                                                   </div>
-                                                  <div>
-                                                    <label for="c-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
-                                                    <div class="relative">
-                                                      <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
-                                                      </i>
-                                                      <input id="c-name" type="text" required placeholder="e.g. Rahim" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
-                                                    </div>
+                                                </div>
+                                                <div>
+                                                  <label for="c-msg" class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+                                                  <div class="relative">
+                                                    <i class="fa-regular fa-comment-dots absolute left-4 top-3 text-slate-500 text-sm">
+                                                    </i>
+                                                    <textarea id="c-msg" rows="3" placeholder="Write your message here..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon focus:ring-2 focus:ring-emeraldNeon/20 outline-none text-sm transition-all resize-none"></textarea>
                                                   </div>
-                                                  <div>
-                                                    <label for="c-email" class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
-                                                    <div class="relative">
-                                                      <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
-                                                      </i>
-                                                      <input id="c-email" type="email" required placeholder="you@example.com" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-cyanNeon focus:ring-2 focus:ring-cyanNeon/20 outline-none text-sm transition-all">
-                                                    </div>
-                                                  </div>
-                                                  <div>
-                                                    <label for="c-msg" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
-                                                    <div class="relative">
-                                                      <i class="fa-regular fa-comment-dots absolute left-4 top-4 text-slate-500 text-sm">
-                                                      </i>
-                                                      <textarea id="c-msg" rows="4" required placeholder="Write your message here..." class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-obsidian/70 border border-slate-800 focus:border-emeraldNeon focus:ring-2 focus:ring-emeraldNeon/20 outline-none text-sm transition-all resize-none">
-                                                      </textarea>
-                                                    </div>
-                                                  </div>
-                                                  <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-95 hover:shadow-lg hover:shadow-cyanNeon/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-                                                    <i class="fa-solid fa-paper-plane">
-                                                    </i> Send Message
-                                                  </button>
-                                                </form>
-                                              </div>
-                                            </div>
-                                          </section>
-                                        </main>
-                                        <footer class="border-t border-slate-800/80 py-8 mt-10">
-                                          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-                                            <div>&copy; <span id="year">2026</span> T4WH1D | ALL RIGHTS RESERVED</div>
-                                            <div class="flex items-center gap-2">
-                                              <span> Built with ♥️ Artist 🇧🇩</span>
+                                                </div>
+                                                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-sm hover:opacity-95 hover:shadow-lg hover:shadow-cyanNeon/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                                  <i class="fa-solid fa-paper-plane">
+                                                  </i> Send Message
+                                                </button>
+                                              </form>
                                             </div>
                                           </div>
-                                        </footer>
-                                        <!-- Modal -->
-                                        <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-                                          <div class="glass w-full max-w-lg rounded-2xl border border-cyanNeon/30 p-6 sm:p-8 relative shadow-2xl">
-                                            <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-colors">
-                                              <i class="fa-solid fa-xmark">
-                                              </i>
-                                            </button>
-                                            <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30 mb-3">
-                                            </div>
-                                            <h3 id="modal-title" class="text-2xl font-bold mb-3">
-                                            </h3>
-                                            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5">
-                                            </p>
-                                            <div class="mb-6">
-                                              <div class="text-xs font-mono text-slate-400 mb-2">TECH / PLATFORM</div>
-                                              <div id="modal-tags" class="flex flex-wrap gap-2">
-                                              </div>
-                                            </div>
-                                            <div class="flex items-center gap-3">
-                                              <a id="modal-link" href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs font-mono hover:opacity-90 transition-all">Discuss / Request Demo</a>
-                                              <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors">Close</button>
-                                            </div>
+                                        </section>
+                                      </main>
+                                      <footer class="border-t border-slate-800/80 py-4 mt-3">
+                                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                                          <div>&copy; <span id="year">2026</span> T4WH1D | ALL RIGHTS RESERVED</div>
+                                          <div class="flex items-center gap-2">
+                                            <span> Built with ♥️ Artist 🇧🇩</span>
                                           </div>
                                         </div>
-                                        <!-- Toast -->
-                                        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldNeon text-obsidian font-semibold text-sm shadow-xl transition-all">
-                                          <i class="fa-solid fa-circle-check">
-                                          </i>
-                                          <span id="toast-msg">Done!</span>
+                                      </footer>
+                                      <!-- Modal -->
+                                      <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+                                        <div class="glass w-full max-w-lg rounded-2xl border border-cyanNeon/30 p-6 sm:p-8 relative shadow-2xl">
+                                          <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-colors">
+                                            <i class="fa-solid fa-xmark">
+                                            </i>
+                                          </button>
+                                          <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30 mb-3">
+                                          </div>
+                                          <h3 id="modal-title" class="text-2xl font-bold mb-3">
+                                          </h3>
+                                          <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5">
+                                          </p>
+                                          <div class="mb-6">
+                                            <div class="text-xs font-mono text-slate-400 mb-2">TECH / PLATFORM</div>
+                                            <div id="modal-tags" class="flex flex-wrap gap-2">
+                                            </div>
+                                          </div>
+                                          <div class="flex items-center gap-3">
+                                            <a id="modal-link" href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold text-xs font-mono hover:opacity-90 transition-all">Discuss / Request Demo</a>
+                                            <button id="modal-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors">Close</button>
+                                          </div>
                                         </div>
-                                        <script>
+                                      </div>
+                                      <!-- Toast -->
+                                      <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldNeon text-obsidian font-semibold text-sm shadow-xl transition-all">
+                                        <i class="fa-solid fa-circle-check">
+                                        </i>
+                                        <span id="toast-msg">Done!</span>
+                                      </div>
+                                      <script>
         const PROJECTS = [
             {
                 id: 'phish-hunter',
@@ -1014,7 +1039,7 @@
                 categoryLabel: 'Content',
                 icon: 'fa-video',
                 shortDesc: 'Creating high-engagement contents including reels, photos and digital storytelling across social platforms',
-                fullDesc: 'Active digital content creator since 2019 focusing on short-form videos, reels, photos, editing workflows, and audience engagement strategies with over 40M+ views across social platforms.',
+                fullDesc: 'Active digital content creator since 2019 focusing on short-form videos, reels, photos, editing workflows, and audience engagement strategies with over 60M+ views across social platforms.',
                 tags: ['Video Editing', 'Reels Creation', 'Content Strategy']
             },
             {
@@ -1030,12 +1055,12 @@
         ];
 
         const SKILLS = [
-            { name: 'Python & CLI Tools', level: 86, color: 'from-cyanNeon to-emeraldNeon' },
-            { name: 'Termux & Kali Linux', level: 98, color: 'from-emeraldNeon to-cyanNeon' },
-            { name: 'Bash / Shell Scripting', level: 78, color: 'from-cyan-400 to-blue-500' },
-            { name: 'HTML / Tailwind / JS', level: 80, color: 'from-purple-400 to-cyanNeon' },
-            { name: 'Video Editing & Reels', level: 100, color: 'from-amber-400 to-emeraldNeon' },
-            { name: 'Git & GitHub', level: 76, color: 'from-cyanNeon to-purple-400' }
+            { name: 'Python & CLI Tools', level: 86, icon: 'fa-brands fa-python', accent: 'text-cyanNeon border-cyanNeon/30 bg-cyanNeon/10' },
+            { name: 'Termux & Kali Linux', level: 98, icon: 'fa-solid fa-terminal', accent: 'text-emeraldNeon border-emeraldNeon/30 bg-emeraldNeon/10' },
+            { name: 'Bash / Shell Scripting', level: 78, icon: 'fa-solid fa-code', accent: 'text-sky-400 border-sky-400/30 bg-sky-400/10' },
+            { name: 'HTML / Tailwind / JS', level: 80, icon: 'fa-brands fa-js', accent: 'text-purple-400 border-purple-400/30 bg-purple-400/10' },
+            { name: 'Video Editing & Reels', level: 100, icon: 'fa-solid fa-film', accent: 'text-amber-300 border-amber-300/30 bg-amber-300/10' },
+            { name: 'Git & GitHub', level: 76, icon: 'fa-brands fa-github', accent: 'skill-github text-slate-200 border-slate-600/50 bg-slate-800/70' }
         ];
 
         // Preloader
@@ -1093,19 +1118,15 @@
         updateBDClock(); setInterval(updateBDClock, 1000);
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Typing
+        // Continuous right-to-left ticker separated by '|'
         const roles = ['Python Tool Developer', 'CLI & Security Enthusiast', 'Digital Content Creator', 'Termux & Kali Linux Builder', 'Page growth strategists'];
-        let roleIdx = 0, charIdx = 0, isDeleting = false;
-        const typedEl = document.getElementById('typed-text');
-        function typeLoop() {
-            const current = roles[roleIdx];
-            typedEl.textContent = isDeleting ? current.substring(0, --charIdx) : current.substring(0, ++charIdx);
-            let speed = isDeleting ? 45 : 85;
-            if (!isDeleting && charIdx === current.length) { speed = 1600; isDeleting = true; }
-            else if (isDeleting && charIdx === 0) { isDeleting = false; roleIdx = (roleIdx + 1) % roles.length; speed = 400; }
-            setTimeout(typeLoop, speed);
+        const tickerTrack = document.getElementById('ticker-track');
+        if (tickerTrack) {
+            const buildGroup = () => roles.map((r) =>
+                `<span>${r}</span><span class="ticker-sep">|</span>`
+            ).join('');
+            tickerTrack.innerHTML = `<div class="ticker-group">${buildGroup()}</div><div class="ticker-group" aria-hidden="true">${buildGroup()}</div>`;
         }
-        typeLoop();
 
         // Tool tabs
         document.querySelectorAll('.tool-tab').forEach(btn => {
@@ -1261,30 +1282,117 @@
             `;
         };
 
-        // Fake Address
-        const ADDR_DATA = {
-            US: { country: 'United States', tz: 'America/New_York', male: ['James','Michael','Robert','John','David','William'], female: ['Mary','Patricia','Jennifer','Linda','Sarah','Jessica'], last: ['Smith','Johnson','Williams','Brown','Jones','Miller'], streets: ['Maple Ave','Oak St','Cedar Ln','Main St','Park Ave','Elm St'], locations: [{ city:'New York', state:'NY', zip:'10001', area:'212' },{ city:'Los Angeles', state:'CA', zip:'90001', area:'213' },{ city:'Chicago', state:'IL', zip:'60601', area:'312' },{ city:'Miami', state:'FL', zip:'33101', area:'305' }], makePhone: l => `+1 (${l.area}) ${Math.floor(200+Math.random()*700)}-${Math.floor(1000+Math.random()*8999)}` },
-            GB: { country: 'United Kingdom', tz: 'Europe/London', male: ['Oliver','George','Harry','Jack','Noah','Thomas'], female: ['Olivia','Amelia','Isla','Ava','Emily','Mia'], last: ['Smith','Jones','Taylor','Brown','Davies','Wilson'], streets: ['High St','Station Rd','Church Ln','London Rd','Victoria Rd'], locations: [{ city:'London', state:'Greater London', zip:'SW1A 1AA', area:'20' },{ city:'Manchester', state:'Greater Manchester', zip:'M1 1AE', area:'161' },{ city:'Leeds', state:'West Yorkshire', zip:'LS1 1UR', area:'113' }], makePhone: l => `+44 ${l.area} ${Math.floor(7000+Math.random()*2999)} ${Math.floor(1000+Math.random()*8999)}` },
-            BD: { country: 'Bangladesh', tz: 'Asia/Dhaka', male: ['Tanvir','Rashed','Arif','Sajid','Rakib','Mehedi'], female: ['Sadia','Nusrat','Farhana','Tania','Lamia','Jannat'], last: ['Ahmed','Rahman','Hasan','Hossain','Islam','Khan'], streets: ['Mirpur Rd','Station Rd','College Rd','Dhanmondi 27','Kazir Dewri'], locations: [{ city:'Dhaka', state:'Dhaka', zip:'1207', area:'17' },{ city:'Chattogram', state:'Chattogram', zip:'4000', area:'18' },{ city:'Sylhet', state:'Sylhet', zip:'3100', area:'19' },{ city:'Jashore', state:'Khulna', zip:'7400', area:'19' }], makePhone: l => `+880 ${l.area}${Math.floor(10000000+Math.random()*89999999)}` },
-            IN: { country: 'India', tz: 'Asia/Kolkata', male: ['Aarav','Vivaan','Aditya','Arjun','Reyansh','Ishaan'], female: ['Aadhya','Diya','Saanvi','Ananya','Kavya','Priya'], last: ['Sharma','Verma','Patel','Singh','Kumar','Gupta'], streets: ['MG Rd','Park St','Station Rd','Nehru Nagar','Civil Lines'], locations: [{ city:'Mumbai', state:'Maharashtra', zip:'400001', area:'98' },{ city:'New Delhi', state:'Delhi', zip:'110001', area:'99' },{ city:'Kolkata', state:'West Bengal', zip:'700001', area:'98' }], makePhone: l => `+91 ${l.area}${Math.floor(10000000+Math.random()*89999999)}` },
-            CA: { country: 'Canada', tz: 'America/Toronto', male: ['Liam','Noah','Oliver','Lucas','Ethan','Jacob'], female: ['Olivia','Emma','Charlotte','Ava','Sophia','Mia'], last: ['Smith','Brown','Tremblay','Martin','Roy','Wilson'], streets: ['Yonge St','Queen St W','Robson St','Jasper Ave','King St'], locations: [{ city:'Toronto', state:'ON', zip:'M5V 2T6', area:'416' },{ city:'Vancouver', state:'BC', zip:'V6B 1A1', area:'604' },{ city:'Calgary', state:'AB', zip:'T2P 1J9', area:'403' }], makePhone: l => `+1 (${l.area}) ${Math.floor(200+Math.random()*700)}-${Math.floor(1000+Math.random()*8999)}` },
-            AU: { country: 'Australia', tz: 'Australia/Sydney', male: ['Oliver','Noah','Jack','William','Leo','Henry'], female: ['Charlotte','Olivia','Amelia','Isla','Mia','Grace'], last: ['Smith','Jones','Williams','Brown','Taylor','White'], streets: ['George St','Collins St','Queen St','Hay St','Oxford St'], locations: [{ city:'Sydney', state:'NSW', zip:'2000', area:'2' },{ city:'Melbourne', state:'VIC', zip:'3000', area:'3' },{ city:'Perth', state:'WA', zip:'6000', area:'8' }], makePhone: () => `+61 4${Math.floor(10+Math.random()*89)} ${Math.floor(100+Math.random()*899)} ${Math.floor(100+Math.random()*899)}` },
-            DE: { country: 'Germany', tz: 'Europe/Berlin', male: ['Lukas','Leon','Finn','Paul','Jonas','Felix'], female: ['Emma','Mia','Hannah','Sofia','Anna','Clara'], last: ['Müller','Schmidt','Schneider','Fischer','Weber','Meyer'], streets: ['Hauptstraße','Bahnhofstraße','Gartenstraße','Schulstraße'], locations: [{ city:'Berlin', state:'Berlin', zip:'10115', area:'30' },{ city:'Munich', state:'Bavaria', zip:'80331', area:'89' },{ city:'Hamburg', state:'Hamburg', zip:'20095', area:'40' }], makePhone: l => `+49 ${l.area} ${Math.floor(1000000+Math.random()*8999999)}` }
+        // Fake Address (100 Countries + No-Repeat Unique Engine)
+        const NAME_POOLS = {
+            en: { male: ['James','Michael','Robert','John','David','William','Oliver','George','Harry','Jack','Noah','Thomas','Liam','Ethan','Lucas','Henry','Daniel','Matthew','Ryan','Nathan','Aaron','Caleb','Dylan','Logan','Mason','Owen','Leo','Samuel','Benjamin','Joseph'], female: ['Mary','Patricia','Jennifer','Linda','Sarah','Jessica','Olivia','Amelia','Isla','Ava','Emily','Mia','Emma','Charlotte','Sophia','Grace','Chloe','Hannah','Zoe','Lily','Ella','Ruby','Sofia','Evelyn','Harper','Aria','Nora','Hazel','Violet','Claire'], last: ['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Wilson','Taylor','Anderson','Thomas','Jackson','White','Harris','Martin','Thompson','Garcia','Martinez','Robinson','Clark','Lewis','Lee','Walker','Hall','Allen','Young','King','Wright','Scott','Green'] },
+            south: { male: ['Tanvir','Rashed','Arif','Sajid','Rakib','Mehedi','Aarav','Vivaan','Aditya','Arjun','Reyansh','Ishaan','Rohan','Karan','Nikhil','Farhan','Imran','Salman','Zain','Hamza','Tariq','Noman','Faisal','Shakib','Rafi','Nayeem','Siam','Ashik','Mizan','Shuvo'], female: ['Sadia','Nusrat','Farhana','Tania','Lamia','Jannat','Aadhya','Diya','Saanvi','Ananya','Kavya','Priya','Neha','Pooja','Ayesha','Zara','Fatima','Maryam','Hina','Sana','Sumaiya','Mim','Raisa','Nabila','Tasmia','Riya','Shreya','Meera','Anika','Fariha'], last: ['Ahmed','Rahman','Hasan','Hossain','Islam','Khan','Sharma','Verma','Patel','Singh','Kumar','Gupta','Chowdhury','Siddiqui','Malik','Qureshi','Sheikh','Das','Roy','Sen','Nair','Reddy','Iyer','Joshi','Mehta','Bhat','Ali','Mahmud','Karim','Haque'] },
+            eu: { male: ['Lukas','Leon','Finn','Paul','Jonas','Felix','Mateo','Luca','Marco','Hugo','Louis','Gabriel','Arthur','Jules','Rafael','Diego','Carlos','Pedro','Jan','Piotr','Kacper','Mikolaj','Niklas','Erik','Anders','Soren','Viktor','Milan','Stefan'], female: ['Emma','Mia','Hannah','Sofia','Anna','Clara','Giulia','Chiara','Elena','Lucia','Camille','Chloe','Ines','Maria','Paula','Beatriz','Julia','Zofia','Maja','Freja','Astrid','Ingrid','Katrin','Petra','Eva','Nina','Sara','Laura','Martina','Alessia'], last: ['Müller','Schmidt','Schneider','Fischer','Weber','Meyer','Rossi','Russo','Ferrari','Esposito','Bianchi','Dubois','Bernard','Laurent','Garcia','Rodriguez','Lopez','Silva','Santos','Ferreira','Nowak','Kowalski','Wisniewski','Jensen','Nielsen','Andersson','Lindqvist','Novak','Horvat','Popov'] },
+            ar: { male: ['Omar','Youssef','Ali','Hassan','Hussein','Ibrahim','Khalid','Tariq','Faisal','Saeed','Rashid','Nasser','Mansour','Salim','Karim','Samir','Bilal','Ziyad','Adel','Waleed','Majid','Bader','Hamad','Yasser','Amr'], female: ['Amina','Layla','Noor','Salma','Yasmine','Huda','Rania','Dina','Reem','Lina','Mona','Sara','Noura','Hessa','Aisha','Mariam','Zahra','Khadija','Farah','Jana','Samar','Lama','Rawan','Maha','Lubna'], last: ['Al-Mansoor','Al-Harbi','Al-Otaibi','Al-Zahrani','Al-Shehri','Al-Ghamdi','Al-Qahtani','Al-Dosari','Hassan','Ibrahim','Mansour','Khoury','Haddad','Nassar','Saleh','Farooq','Abdullah','Khalil','Awad','Taha'] },
+            east: { male: ['Haruto','Ren','Yuto','Sota','Min-jun','Seo-jun','Do-yun','Wei','Jun','Hao','Ming','Chen','Kenji','Takumi','Daiki','Jiro','Hyun','Ji-hoon','Arata','Kaito'], female: ['Yui','Hina','Aoi','Mei','Seo-yeon','Ji-woo','Min-ji','Hana','Ying','Xia','Lin','Fang','Sakura','Akari','Yuna','Eun-ji','Soo-jin','Sora','Mina','Kana'], last: ['Sato','Suzuki','Takahashi','Tanaka','Watanabe','Kim','Lee','Park','Choi','Jung','Wang','Li','Zhang','Liu','Chen','Yang','Huang','Zhao','Wu','Zhou'] },
+            af: { male: ['Kwame','Kofi','Chidi','Emeka','Tunde','Samuel','Joseph','David','Musa','Ibrahim','Abubakar','Sadio','Moussa','Youssef','Amin','Brian','Kevin','Dennis','Daniel','Peter'], female: ['Ama','Abena','Chioma','Ngozi','Funke','Grace','Mercy','Amina','Fatima','Zainab','Mariam','Halima','Brenda','Faith','Hope','Joy','Esther','Ruth','Naomi','Sarah'], last: ['Okafor','Adeyemi','Mensah','Boateng','Diallo','Traore','Kamara','Mwangi','Ochieng','Otieno','Ndlovu','Dlamini','Mokoena','Bekele','Tadesse','Hassan','Musa','Bello','Abubakar','Ibrahim'] }
         };
+
+        const COUNTRIES_100 = [
+            ['US','United States','en','1','New York','NY','10001'],['GB','United Kingdom','en','44','London','Greater London','SW1A 1AA'],
+            ['BD','Bangladesh','south','880','Dhaka','Dhaka','1207'],['IN','India','south','91','Mumbai','Maharashtra','400001'],
+            ['CA','Canada','en','1','Toronto','ON','M5V 2T6'],['AU','Australia','en','61','Sydney','NSW','2000'],
+            ['DE','Germany','eu','49','Berlin','Berlin','10115'],['FR','France','eu','33','Paris','Île-de-France','75001'],
+            ['IT','Italy','eu','39','Rome','Lazio','00100'],['ES','Spain','eu','34','Madrid','Madrid','28001'],
+            ['PT','Portugal','eu','351','Lisbon','Lisbon','1100-148'],['NL','Netherlands','eu','31','Amsterdam','North Holland','1012'],
+            ['BE','Belgium','eu','32','Brussels','Brussels','1000'],['CH','Switzerland','eu','41','Zurich','Zurich','8001'],
+            ['AT','Austria','eu','43','Vienna','Vienna','1010'],['SE','Sweden','eu','46','Stockholm','Stockholm','111 29'],
+            ['NO','Norway','eu','47','Oslo','Oslo','0150'],['DK','Denmark','eu','45','Copenhagen','Capital','1050'],
+            ['FI','Finland','eu','358','Helsinki','Uusimaa','00100'],['IE','Ireland','en','353','Dublin','Leinster','D01'],
+            ['PL','Poland','eu','48','Warsaw','Mazovia','00-001'],['CZ','Czechia','eu','420','Prague','Prague','110 00'],
+            ['SK','Slovakia','eu','421','Bratislava','Bratislava','811 01'],['HU','Hungary','eu','36','Budapest','Budapest','1051'],
+            ['RO','Romania','eu','40','Bucharest','Bucharest','010011'],['BG','Bulgaria','eu','359','Sofia','Sofia','1000'],
+            ['GR','Greece','eu','30','Athens','Attica','105 57'],['HR','Croatia','eu','385','Zagreb','Zagreb','10000'],
+            ['RS','Serbia','eu','381','Belgrade','Belgrade','11000'],['UA','Ukraine','eu','380','Kyiv','Kyiv','01001'],
+            ['RU','Russia','eu','7','Moscow','Moscow','101000'],['TR','Turkey','ar','90','Istanbul','Istanbul','34000'],
+            ['PK','Pakistan','south','92','Karachi','Sindh','74000'],['LK','Sri Lanka','south','94','Colombo','Western','00100'],
+            ['NP','Nepal','south','977','Kathmandu','Bagmati','44600'],['BT','Bhutan','south','975','Thimphu','Thimphu','11001'],
+            ['MV','Maldives','south','960','Malé','Malé','20002'],['AF','Afghanistan','south','93','Kabul','Kabul','1001'],
+            ['CN','China','east','86','Shanghai','Shanghai','200000'],['JP','Japan','east','81','Tokyo','Tokyo','100-0001'],
+            ['KR','South Korea','east','82','Seoul','Seoul','04524'],['TW','Taiwan','east','886','Taipei','Taipei','100'],
+            ['HK','Hong Kong','east','852','Central','Hong Kong Island','999077'],['SG','Singapore','en','65','Singapore','Central','018956'],
+            ['MY','Malaysia','south','60','Kuala Lumpur','Wilayah','50050'],['ID','Indonesia','south','62','Jakarta','Jakarta','10110'],
+            ['TH','Thailand','east','66','Bangkok','Bangkok','10100'],['VN','Vietnam','east','84','Hanoi','Hanoi','100000'],
+            ['PH','Philippines','en','63','Manila','Metro Manila','1000'],['MM','Myanmar','east','95','Yangon','Yangon','11181'],
+            ['KH','Cambodia','east','855','Phnom Penh','Phnom Penh','12000'],['LA','Laos','east','856','Vientiane','Vientiane','01000'],
+            ['AE','UAE','ar','971','Dubai','Dubai','00000'],['SA','Saudi Arabia','ar','966','Riyadh','Riyadh','11564'],
+            ['QA','Qatar','ar','974','Doha','Doha','00000'],['KW','Kuwait','ar','965','Kuwait City','Al Asimah','13001'],
+            ['BH','Bahrain','ar','973','Manama','Capital','317'],['OM','Oman','ar','968','Muscat','Muscat','100'],
+            ['JO','Jordan','ar','962','Amman','Amman','11118'],['LB','Lebanon','ar','961','Beirut','Beirut','1100'],
+            ['IQ','Iraq','ar','964','Baghdad','Baghdad','10001'],['IR','Iran','ar','98','Tehran','Tehran','11369'],
+            ['EG','Egypt','ar','20','Cairo','Cairo','11511'],['MA','Morocco','ar','212','Casablanca','Casablanca','20000'],
+            ['DZ','Algeria','ar','213','Algiers','Algiers','16000'],['TN','Tunisia','ar','216','Tunis','Tunis','1000'],
+            ['LY','Libya','ar','218','Tripoli','Tripoli','00000'],['SD','Sudan','ar','249','Khartoum','Khartoum','11111'],
+            ['ZA','South Africa','af','27','Johannesburg','Gauteng','2000'],['NG','Nigeria','af','234','Lagos','Lagos','100001'],
+            ['KE','Kenya','af','254','Nairobi','Nairobi','00100'],['GH','Ghana','af','233','Accra','Greater Accra','GA-184'],
+            ['ET','Ethiopia','af','251','Addis Ababa','Addis Ababa','1000'],['TZ','Tanzania','af','255','Dar es Salaam','Dar es Salaam','11101'],
+            ['UG','Uganda','af','256','Kampala','Central','00256'],['SN','Senegal','af','221','Dakar','Dakar','12500'],
+            ['CM','Cameroon','af','237','Douala','Littoral','00237'],['CI','Ivory Coast','af','225','Abidjan','Lagunes','01 BP'],
+            ['ZM','Zambia','af','260','Lusaka','Lusaka','10101'],['ZW','Zimbabwe','af','263','Harare','Harare','00263'],
+            ['BW','Botswana','af','267','Gaborone','South-East','0000'],['NA','Namibia','af','264','Windhoek','Khomas','10005'],
+            ['BR','Brazil','eu','55','São Paulo','SP','01000-000'],['MX','Mexico','eu','52','Mexico City','CDMX','06000'],
+            ['AR','Argentina','eu','54','Buenos Aires','CABA','C1000'],['CO','Colombia','eu','57','Bogotá','DC','110111'],
+            ['CL','Chile','eu','56','Santiago','RM','8320000'],['PE','Peru','eu','51','Lima','Lima','15001'],
+            ['VE','Venezuela','eu','58','Caracas','DC','1010'],['EC','Ecuador','eu','593','Quito','Pichincha','170150'],
+            ['UY','Uruguay','eu','598','Montevideo','Montevideo','11000'],['PY','Paraguay','eu','595','Asunción','Asunción','1209'],
+            ['BO','Bolivia','eu','591','La Paz','La Paz','0000'],['CR','Costa Rica','eu','506','San José','San José','10101'],
+            ['PA','Panama','eu','507','Panama City','Panama','0801'],['DO','Dominican Republic','eu','1','Santo Domingo','DN','10101'],
+            ['CU','Cuba','eu','53','Havana','La Habana','10100'],['JM','Jamaica','en','1','Kingston','Surrey','JMAKN01'],
+            ['NZ','New Zealand','en','64','Auckland','Auckland','1010'],['IL','Israel','ar','972','Tel Aviv','Tel Aviv','61000']
+        ];
+
+        const STREETS_POOL = ['Oak St','Maple Ave','Main St','Park Rd','Cedar Ln','Pine St','Station Rd','River Rd','Elm St','Sunset Blvd','High St','Victoria Rd','Lakeview Dr','Hilltop Ave','Market St','College Rd','Garden St','Greenway Blvd','Harbor View','Central Ave'];
+
+        (function populateCountries() {
+            const sel = document.getElementById('addr-country');
+            if (!sel) return;
+            sel.innerHTML = COUNTRIES_100.map(([code, name]) => `<option value="${code}">${name} (${code})</option>`).join('');
+        })();
+
+        const usedNames = new Set();
+        const usedAddresses = new Set();
         let lastGeneratedAddressText = '';
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
         window.generateFakeAddress = () => {
-            const d = ADDR_DATA[document.getElementById('addr-country').value];
+            const code = document.getElementById('addr-country').value;
+            const c = COUNTRIES_100.find(x => x[0] === code) || COUNTRIES_100[0];
+            const [, country, poolKey, dial, city, state, baseZip] = c;
+            const pool = NAME_POOLS[poolKey] || NAME_POOLS.en;
             const gSel = document.getElementById('addr-gender').value;
             const gender = gSel === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : gSel;
-            const firstName = pick(d[gender]), lastName = pick(d.last), loc = pick(d.locations);
+
+            let fullName = '';
+            for (let i = 0; i < 60; i++) {
+                const fn = pick(pool[gender]), ln = pick(pool.last);
+                const candidate = `${fn} ${ln}`;
+                if (!usedNames.has(candidate)) { fullName = candidate; break; }
+            }
+            if (!fullName) { usedNames.clear(); fullName = `${pick(pool[gender])} ${pick(pool.last)}`; }
+            usedNames.add(fullName);
+
+            let street = '';
+            for (let i = 0; i < 60; i++) {
+                const candidate = `${Math.floor(10 + Math.random() * 980)} ${pick(STREETS_POOL)}`;
+                if (!usedAddresses.has(candidate)) { street = candidate; break; }
+            }
+            if (!street) { usedAddresses.clear(); street = `${Math.floor(10 + Math.random() * 980)} ${pick(STREETS_POOL)}`; }
+            usedAddresses.add(street);
+
+            const [firstName, lastName] = fullName.split(' ');
             const year = new Date().getFullYear() - Math.floor(18 + Math.random() * 35);
-            const dob = `${year}-${String(Math.floor(1+Math.random()*12)).padStart(2,'0')}-${String(Math.floor(1+Math.random()*28)).padStart(2,'0')}`;
+            const dob = `${year}-${String(Math.floor(1 + Math.random() * 12)).padStart(2,'0')}-${String(Math.floor(1 + Math.random() * 28)).padStart(2,'0')}`;
+            const phone = `+${dial} ${Math.floor(100 + Math.random() * 899)}-${Math.floor(100 + Math.random() * 899)}-${Math.floor(1000 + Math.random() * 8999)}`;
+            const email = `${firstName.toLowerCase().replace(/[^a-z]/g,'')}.${lastName.toLowerCase().replace(/[^a-z]/g,'')}${Math.floor(100 + Math.random() * 899)}@gmail.com`;
+
             const items = [
-                ['Full Name', `${firstName} ${lastName}`], ['Gender', gender.toUpperCase()], ['Date of Birth', dob],
-                ['Email', `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(10+Math.random()*89)}@gmail.com`],
-                ['Mobile Number', d.makePhone(loc)], ['Street', `${Math.floor(1+Math.random()*900)} ${pick(d.streets)}`],
-                ['City', loc.city], ['State', loc.state], ['Postal Code', loc.zip], ['Country', d.country]
+                ['Full Name', fullName], ['Gender', gender.toUpperCase()], ['Date of Birth', dob],
+                ['Email', email], ['Mobile Number', phone], ['Street', street],
+                ['City', city], ['State', state], ['Postal Code', baseZip], ['Country', country]
             ];
             lastGeneratedAddressText = items.map(([k, v]) => `${k}: ${v}`).join('\n');
             document.getElementById('addr-fields').innerHTML = items.map(([k, v]) => `
@@ -1491,12 +1599,17 @@
             const [webrtcIp, rdap] = await Promise.all([detectWebRTCIP(), fetchRdap(geo.ip)]);
             const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'N/A';
             const tzMatch = geo.tz !== 'N/A' && geo.tz === sysTz;
-            let disguise = 0;
-            if (geo.proxy === 'Yes' || geo.vpn === 'Yes' || geo.hosting === 'Found') disguise += 40;
-            else disguise += 15;
-            if (!tzMatch) disguise += 20;
-            if (webrtcIp !== 'N/A' && webrtcIp !== geo.ip) disguise += 20;
-            badge.innerHTML = `<i class="fa-solid fa-user-secret"></i> Disguise: ${Math.min(100, disguise)}%`;
+            const isPrivateWebRTC = webrtcIp !== 'N/A' && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(webrtcIp);
+            const hasWebRTCLeak = webrtcIp !== 'N/A' && !isPrivateWebRTC && webrtcIp !== geo.ip;
+            let disguise = 100;
+            if (!tzMatch) disguise -= 20;
+            if (hasWebRTCLeak) disguise -= 25;
+            if (geo.proxy === 'Yes') disguise -= 15;
+            if (geo.vpn === 'Yes') disguise -= 10;
+            if (geo.tor === 'Yes') disguise -= 15;
+            if (geo.hosting === 'Found') disguise -= 15;
+            disguise = Math.max(0, Math.min(100, disguise));
+            badge.innerHTML = `<i class="fa-solid fa-user-secret"></i> Disguise: ${disguise}%`;
 
             const now = new Date();
             out.innerHTML = [
@@ -1510,48 +1623,107 @@
                     ['Tor', geo.tor, geo.tor === 'Yes' ? 'text-red-400 font-bold' : 'text-emeraldNeon'],
                     ['Timezone Match', tzMatch ? 'Matched' : 'Mismatch', tzMatch ? 'text-emeraldNeon' : 'text-amber-300 font-bold']
                 ]),
-                kvCard('Location & ASN / RDAP', 'fa-location-dot', [
+                kvCard('Geo Location & Coordinates', 'fa-location-dot', [
                     ['Country', geo.country],
-                    ['Region', geo.region],
+                    ['Region / State', geo.region],
                     ['City', geo.city],
-                    ['ZIP', geo.zip],
+                    ['Postal Code', geo.zip],
+                    ['Timezone', `${geo.tz} (Browser: ${sysTz})`],
                     ['Coordinates', `${geo.lat}, ${geo.lon}`],
-                    ['Autonomous System', geo.asn],
-                    ['IP Range', (rdap && rdap.range) || 'N/A'],
-                    ['Network Owner', (rdap && rdap.owner) || 'N/A'],
-                    ['Abuse Contact', (rdap && rdap.abuse) || 'N/A']
+                    ['Local Time', now.toLocaleString()]
                 ]),
-                kvCard('Time & Browser Fingerprint', 'fa-desktop', [
-                    ['IP Zone', geo.tz],
-                    ['System Zone', sysTz],
-                    ['Local Time', now.toLocaleString()],
-                    ['Language', (navigator.languages || [navigator.language]).join(', ')],
+                kvCard('Network & RDAP Registry', 'fa-server', [
+                    ['ASN / Org', geo.asn],
+                    ['IP Range', rdap ? rdap.range : 'N/A'],
+                    ['Owner', rdap ? rdap.owner : 'N/A'],
+                    ['Abuse Contact', rdap ? rdap.abuse : 'N/A']
+                ]),
+                kvCard('Browser & Device Fingerprint', 'fa-desktop', [
                     ['Platform', navigator.platform || 'N/A'],
-                    ['Screen', `${window.screen.width} × ${window.screen.height}`],
-                    ['Hardware', `CPU ${navigator.hardwareConcurrency || '?'}, RAM ${navigator.deviceMemory || '?'} GB`],
-                    ['WebGL', getWebGLInfo()],
+                    ['Language', navigator.language || 'N/A'],
+                    ['Screen', `${screen.width} × ${screen.height}`],
+                    ['WebGL Renderer', getWebGLInfo()],
                     ['Canvas Hash', getCanvasHash()]
                 ])
             ].join('');
         };
 
-        // Image Compressor
+        // Image Resizer & Compressor (px/cm/mm + Manual Target KB/MB + Quality)
         window.compressImage = () => {
             const file = document.getElementById('img-file').files[0];
             const out = document.getElementById('img-result');
             if (!file) { showToast('Select an image first'); return; }
+
             const format = document.getElementById('img-format').value;
-            const quality = parseInt(document.getElementById('img-quality').value, 10) / 100;
+            const baseQuality = parseInt(document.getElementById('img-quality').value, 10) / 100;
+            const unit = document.getElementById('img-unit').value;
+            const rawW = parseFloat(document.getElementById('img-width').value);
+            const rawH = parseFloat(document.getElementById('img-height').value);
+            const targetVal = parseFloat(document.getElementById('img-target-size').value);
+            const sizeUnit = document.getElementById('img-size-unit').value;
+            const targetBytes = (targetVal > 0) ? targetVal * (sizeUnit === 'MB' ? 1024 * 1024 : 1024) : null;
+
+            const toPx = (val) => {
+                if (!val || val <= 0) return null;
+                if (unit === 'cm') return Math.round(val * 37.7952755906);
+                if (unit === 'mm') return Math.round(val * 3.77952755906);
+                return Math.round(val);
+            };
+
+            const getBytes = (dataUrl) => {
+                const b64 = dataUrl.split(',')[1] || '';
+                const pad = b64.endsWith('==') ? 2 : (b64.endsWith('=') ? 1 : 0);
+                return Math.floor(b64.length * 0.75) - pad;
+            };
+
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
                 img.onload = () => {
+                    let targetW = toPx(rawW);
+                    let targetH = toPx(rawH);
+
+                    if (targetW && !targetH) targetH = Math.round((img.height / img.width) * targetW);
+                    else if (!targetW && targetH) targetW = Math.round((img.width / img.height) * targetH);
+                    else if (!targetW && !targetH) { targetW = img.width; targetH = img.height; }
+
                     const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    canvas.getContext('2d').drawImage(img, 0, 0);
-                    const dataUrl = canvas.toDataURL(format, quality);
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    canvas.getContext('2d').drawImage(img, 0, 0, targetW, targetH);
+
+                    let usedFormat = format;
+                    let usedQuality = baseQuality;
+                    let dataUrl = canvas.toDataURL(usedFormat, usedQuality);
+
+                    if (targetBytes) {
+                        if (usedFormat === 'image/png') usedFormat = 'image/jpeg';
+                        let low = 0.05, high = 1.0;
+                        let bestUrl = canvas.toDataURL(usedFormat, low);
+                        for (let i = 0; i < 10; i++) {
+                            const mid = (low + high) / 2;
+                            const candidate = canvas.toDataURL(usedFormat, mid);
+                            if (getBytes(candidate) <= targetBytes) {
+                                bestUrl = candidate;
+                                usedQuality = mid;
+                                low = mid;
+                            } else {
+                                high = mid;
+                            }
+                        }
+                        dataUrl = bestUrl;
+                    }
+
+                    const newKB = (getBytes(dataUrl) / 1024).toFixed(1);
+                    const ext = usedFormat.split('/')[1];
                     out.classList.remove('hidden');
-                    out.innerHTML = `<div class="flex justify-between"><span>Original: <b>${(file.size/1024).toFixed(1)} KB</b></span><span class="text-emeraldNeon">New: <b>${((dataUrl.length*0.75)/1024).toFixed(1)} KB</b></span></div><a href="${dataUrl}" download="compressed.${format.split('/')[1]}" class="inline-block px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold">Download</a>`;
+                    out.innerHTML = `<div class="flex flex-wrap justify-between gap-2">
+                        <span>Size: <b>${targetW} × ${targetH} px</b></span>
+                        <span>Original: <b>${(file.size/1024).toFixed(1)} KB</b></span>
+                        <span class="text-emeraldNeon">New: <b>${newKB} KB</b></span>
+                    </div>
+                    <div class="text-slate-400">Used Quality: <b class="text-cyanNeon">${Math.round(usedQuality * 100)}%</b>${targetBytes ? ` (Target: ${targetVal} ${sizeUnit})` : ''}</div>
+                    <a href="${dataUrl}" download="resized.${ext}" class="inline-block px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-emeraldNeon text-obsidian font-bold">Download</a>`;
                 };
                 img.src = e.target.result;
             };
@@ -1658,7 +1830,7 @@
             skills: () => `<span class="text-cyanNeon">Stack:</span> Python | Termux | Kali Linux | Bash/Shell | HTML/CSS/JS | Git/GitHub`,
             projects: () => `<div class="text-cyanNeon">1.</div> Premium Phishing link checker
 <div class="text-cyanNeon">2.</div> Customised terminal banner
-<div class="text-cyanNeon">3.</div> Content Creator (40M+ views)
+<div class="text-cyanNeon">3.</div> Content Creator (60M+ views)
 <div class="text-cyanNeon">4.</div> Dynamic Portfolio + 11 Tools`,
             socials: () => `<div><span class="text-emeraldNeon">Email:</span> contact@tawhid.com</div><div><span class="text-emeraldNeon">GitHub:</span> github.com/tawhid07</div>`
         };
@@ -1677,18 +1849,14 @@
         function renderProjects(filter = 'all') {
             const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
             projectsGrid.innerHTML = list.map(p => `
-                <article onclick="openProjectModal('${p.id}')" class="cursor-pointer glass rounded-2xl p-6 border border-slate-800 hover:border-cyanNeon/50 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-11 h-11 rounded-xl bg-cyanNeon/10 text-cyanNeon flex items-center justify-center group-hover:bg-cyanNeon group-hover:text-obsidian transition-colors"><i class="fa-solid ${p.icon} text-lg"></i></div>
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-emeraldNeon/10 text-emeraldNeon border border-emeraldNeon/30">${p.categoryLabel}</span>
-                        </div>
-                        <h3 class="text-lg font-bold group-hover:text-cyanNeon transition-colors mb-2">${p.title}</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">${p.shortDesc}</p>
+                <article onclick="openProjectModal('${p.id}')" class="cursor-pointer glass neon-outline rounded-2xl p-4 sm:p-5 hover:border-cyanNeon/60 hover:-translate-y-1 transition-all duration-300 group flex flex-col gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-cyanNeon/10 text-cyanNeon flex items-center justify-center group-hover:bg-cyanNeon group-hover:text-obsidian transition-colors"><i class="fa-solid ${p.icon} text-base"></i></div>
+                        <h3 class="text-base sm:text-lg font-bold group-hover:text-cyanNeon transition-colors leading-snug">${p.title}</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
-                        ${p.tags.slice(0, 3).map(t => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900/80 text-slate-300">${t}</span>`).join('')}
-                        <span class="ml-auto text-xs font-mono text-cyanNeon flex items-center gap-1">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                    <div class="flex items-end justify-between gap-3">
+                        <p class="text-slate-400 text-sm leading-relaxed flex-1">${p.shortDesc}</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono text-cyanNeon whitespace-nowrap shrink-0 pb-0.5">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
                     </div>
                 </article>`).join('');
         }
@@ -1718,10 +1886,9 @@
 
         // Skills & Counters
         document.getElementById('skills-container').innerHTML = SKILLS.map(s => `
-            <div>
-                <div class="flex justify-between text-sm font-mono mb-2"><span class="text-slate-200">${s.name}</span><span class="text-cyanNeon">${s.level}%</span></div>
-                <div class="skill-track w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                    <div class="skill-bar h-full rounded-full bg-gradient-to-r ${s.color} transition-all duration-1000 ease-out" data-level="${s.level}" style="width: 0%"></div>
+            <div title="${s.name}" class="flex items-center justify-center w-full group">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border ${s.accent} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <i class="${s.icon} text-lg sm:text-xl"></i>
                 </div>
             </div>`).join('');
 
@@ -1739,11 +1906,7 @@
             obs.disconnect();
         }, { threshold: 0.3 }).observe(document.getElementById('stats'));
 
-        new IntersectionObserver((entries, obs) => {
-            if (!entries[0].isIntersecting) return;
-            document.querySelectorAll('.skill-bar').forEach(bar => bar.style.width = bar.dataset.level + '%');
-            obs.disconnect();
-        }, { threshold: 0.25 }).observe(document.getElementById('skills'));
+
 
         // Toast & Copy
         function showToast(msg) {
@@ -1822,6 +1985,9 @@
             new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
         }
     </script>
-                                        <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-                                      </body>
-                                    </html>
+ 
+ <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+ 	</script>
+   </body>
+ </html>
+ 
